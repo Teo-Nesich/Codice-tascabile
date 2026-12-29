@@ -81,7 +81,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 15:50</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:02</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -1335,6 +1335,241 @@ addEventListener('message',e=>{
 });
 })();
 </script>
+<style>
+.bub{max-width:92%;padding:12px 14px;border-radius:18px;margin:10px 0}
+.bub small{display:block;font-weight:700;margin-bottom:2px}
+.bub.boss{background:var(--card);border:1px solid var(--ln);border-bottom-left-radius:4px}
+.bub.me{background:var(--ac);color:var(--bg);margin-left:auto;border-bottom-right-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me:empty{display:none}
+.bub.model{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1px solid var(--ok)}
+.bub :not(pre)>code{font:.86em 'JetBrains Mono',monospace;background:var(--bg);border-radius:6px;padding:1px 5px}
+.bub pre{background:#191c38;border-radius:10px;padding:10px 12px;margin-top:8px}
+.iv textarea{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--ln);background:var(--card);color:var(--tx);padding:12px;font:16px/1.5 Figtree,system-ui,sans-serif}
+.big{display:block;width:100%;margin:8px 0;padding:14px;border-radius:16px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-weight:700;text-align:left;cursor:pointer}
+.big small{display:block;font-weight:400;color:var(--mu)}
+.big.go{background:var(--ac);border-color:var(--ac);color:var(--bg);text-align:center}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate .big{text-align:center;font-size:14px;padding:12px 4px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pick button{border:2px solid var(--ln);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:var(--bg)}
+</style>
+<script type="text/plain" id="d-quiz">
+## html
+Q| Mi spieghi a cosa serve HTML e in cosa è diverso da CSS e JavaScript?
+A| HTML definisce la struttura e il contenuto della pagina. CSS ne decide l'aspetto e JavaScript il comportamento. Come in una casa: muri, arredamento e impianto elettrico.
+F| HTML è un linguaggio di programmazione?
+R| No, è un linguaggio di marcatura: descrive il contenuto ma non ha condizioni né cicli.
+Q| Che cos'è l'HTML semantico e perché dovrei preoccuparmene?
+A| È usare tag che dicono il ruolo del contenuto, come `header`, `nav`, `main`, `article` e `footer`. Aiuta accessibilità, motori di ricerca e leggibilità del codice.
+F| Quando usi un `div`?
+R| Quando mi serve solo un contenitore e nessun tag semantico descrive meglio quella parte.
+Q| Che differenza c'è tra `id` e `class`?
+A| L'`id` identifica un solo elemento nella pagina. La `class` si può ripetere su molti elementi e un elemento può averne più di una.
+F| Quale dei due ha più peso nel CSS?
+R| L'`id`: è più specifico di una classe.
+Q| In un form, che differenza c'è tra GET e POST?
+A| Con GET i dati finiscono nell'indirizzo, va bene per ricerche e filtri. Con POST viaggiano nel corpo della richiesta, si usa per salvare o inviare dati riservati.
+F| Con POST i dati sono automaticamente al sicuro?
+R| No. Non si vedono nell'URL, ma per proteggerli serve HTTPS, e il server deve sempre controllarli.
+Q| A cosa serve l'attributo `alt` di un'immagine?
+A| Descrive l'immagine a parole: la legge il lettore di schermo e compare se l'immagine non si carica.
+## css
+Q| Mi descrivi il box model?
+A| Ogni elemento è una scatola fatta di contenuto, `padding` (spazio interno), `border` e `margin` (spazio esterno).
+F| A cosa serve `box-sizing: border-box`?
+R| Fa sì che larghezza e altezza includano padding e bordo, così le misure sono prevedibili.
+Q| Flexbox o Grid: quando scegli uno e quando l'altro?
+A| Flexbox per disporre elementi in una direzione, riga o colonna, come un menu. Grid per layout su righe e colonne, come una galleria.
+F| Come centri un elemento in orizzontale e verticale?
+R| Sul contenitore: `display: flex; justify-content: center; align-items: center;`, dando al contenitore un'altezza.
+Q| Due regole CSS colpiscono lo stesso elemento: quale vince?
+C| p { color: black; }
+C| .nota { color: green; }
+C| <p class="nota">Ciao</p>
+A| Il testo è verde: la classe è più specifica del tag. A parità di specificità vince la regola scritta dopo.
+F| Perché è meglio evitare `!important`?
+R| Scavalca le regole normali e rende difficile capire e correggere il codice.
+Q| Come rendi un sito adatto al telefono?
+A| Imposto il meta `viewport`, parto dal layout per telefono, uso unità relative, Flexbox o Grid e aggiungo media query per gli schermi più grandi.
+F| Che differenza c'è tra `rem` ed `em`?
+R| `rem` si basa sul font della pagina, `em` su quello dell'elemento.
+Q| Che differenza c'è tra `position: relative` e `absolute`?
+A| `relative` sposta l'elemento rispetto al suo posto, che resta occupato. `absolute` lo toglie dal flusso e lo posiziona rispetto al primo antenato posizionato.
+## js
+Q| Che differenza c'è tra `let`, `const` e `var`?
+A| `const` non si può riassegnare, `let` sì, ed entrambe valgono nel blocco. `var` è la vecchia forma, vale nella funzione ed è meglio evitarla.
+F| Posso modificare un array dichiarato con `const`?
+R| Sì: posso aggiungere o cambiare elementi, non posso assegnare un altro array a quel nome.
+Q| Cosa stampa questo codice, e perché?
+C| console.log(0 == "0");
+C| console.log(0 === "0");
+A| Prima `true`, poi `false`. `==` converte i tipi prima di confrontare, `===` confronta anche il tipo.
+Q| Che differenza c'è tra `map`, `filter` e `forEach`?
+A| `map` restituisce un nuovo array trasformato, `filter` un nuovo array con gli elementi che passano il test, `forEach` esegue un'azione e non restituisce nulla.
+F| E `find`?
+R| Restituisce il primo elemento che soddisfa la condizione, oppure `undefined`.
+Q| Cos'è una closure? Fammi un esempio.
+A| Una funzione che ricorda le variabili del posto in cui è nata. Per esempio un contatore: la funzione interna continua ad aumentare `n` anche se quella esterna è già terminata.
+Q| In che ordine vengono stampati questi messaggi?
+C| console.log("A");
+C| setTimeout(() => console.log("B"), 0);
+C| console.log("C");
+A| A, C, B. Il timer, anche a zero, viene eseguito dopo che il codice in corso è finito.
+Q| A cosa servono `async` e `await`?
+A| A scrivere in modo leggibile le operazioni che richiedono tempo, come una richiesta di rete. `await` aspetta una Promise senza bloccare la pagina.
+F| Se `fetch` riceve un errore 404, va nel `catch`?
+R| No, non da solo: bisogna controllare `res.ok`.
+## ts
+Q| Perché usare TypeScript invece di JavaScript?
+A| Perché i tipi fanno scoprire molti errori mentre scrivo, l'editor suggerisce meglio e il codice è più chiaro, soprattutto nei progetti grandi.
+F| I tipi controllano anche i dati che arrivano dal server?
+R| No, spariscono quando il codice diventa JavaScript: quei dati vanno verificati a mano.
+Q| Che differenza c'è tra `interface` e `type`?
+A| Entrambi descrivono la forma dei dati. `interface` si estende e si unisce facilmente, `type` può anche descrivere unioni, come `number | string`.
+Q| Che differenza c'è tra `any` e `unknown`?
+A| `any` spegne i controlli. `unknown` accetta qualsiasi valore ma obbliga a verificarne il tipo prima di usarlo, quindi è più sicuro.
+Q| Cosa sono i generics?
+A| Tipi segnaposto che si decidono al momento dell'uso, così scrivo codice riutilizzabile senza perdere i controlli, per esempio `primo<T>(lista: T[])`.
+Q| Questo codice dà errore? Perché?
+C| let eta = 25;
+C| eta = "venti";
+A| Sì: TypeScript ha dedotto che `eta` è un numero, quindi non accetta un testo.
+F| Come permetteresti entrambi?
+R| Con una union: `let eta: number | string = 25;`
+## php
+Q| Che differenza c'è tra PHP e JavaScript nel browser?
+A| PHP gira sul server e prepara la risposta prima di inviarla. JavaScript nel browser gira sul dispositivo dell'utente.
+Q| Cos'è una SQL injection e come la eviti?
+A| È quando un utente inserisce comandi SQL al posto dei dati. La evito con le query preparate di PDO, che tengono separati comando e valori.
+F| E l'XSS?
+R| È l'inserimento di script nelle pagine. Si previene rendendo innocuo l'output, per esempio con `htmlspecialchars`.
+Q| Come salvi le password?
+A| Mai in chiaro: salvo l'hash creato con `password_hash` e al login controllo con `password_verify`.
+Q| Che differenza c'è tra `public`, `protected` e `private`?
+A| `public` è accessibile ovunque, `protected` dalla classe e dalle figlie, `private` solo dalla classe stessa.
+F| Che differenza c'è tra interfaccia e trait?
+R| L'interfaccia è un contratto che elenca i metodi richiesti, il trait fornisce codice già scritto da riusare.
+Q| Cosa stampa questo codice?
+C| $nome = "Anna";
+C| echo 'Ciao $nome';
+A| Stampa `Ciao $nome`: tra apici singoli le variabili non vengono sostituite, tra virgolette doppie sì.
+## laravel
+Q| Mi spieghi il pattern MVC in Laravel?
+A| Il Model gestisce i dati, la View mostra la pagina e il Controller riceve la richiesta e collega le due parti.
+F| Che percorso fa una richiesta?
+R| Arriva alla rotta, passa dai middleware, va al controller, che usa i model e restituisce una vista o dei dati.
+Q| Cos'è una migrazione e perché è utile?
+A| Un file che descrive le modifiche al database. Tutto il team ottiene la stessa struttura e si può tornare indietro.
+Q| Cos'è il problema N+1 e come lo risolvi?
+A| Succede quando per una lista faccio una query in più per ogni elemento, per esempio per l'autore di ogni post. Lo risolvo caricando la relazione in anticipo con `with`.
+Q| A cosa serve `@csrf` in un form?
+A| Aggiunge un token segreto che impedisce a un altro sito di inviare richieste a nome dell'utente.
+F| Dove controlli i dati del form?
+R| Sul server, con `$request->validate()` o con una Form Request.
+Q| Cos'è un middleware? Fammi un esempio.
+A| Un filtro tra la richiesta e il controller. Per esempio `auth` lascia passare solo gli utenti che hanno fatto l'accesso.
+## react
+Q| Che differenza c'è tra props e state?
+A| Le props arrivano dal genitore e il componente non le modifica. Lo state è la memoria interna: quando cambia, il componente viene ridisegnato.
+F| Due componenti devono condividere un dato: come fai?
+R| Sposto lo state nel genitore comune e lo passo tramite props, oppure uso il context.
+Q| A cosa serve la `key` in una lista?
+A| Permette a React di riconoscere ogni elemento quando la lista cambia. Deve essere stabile e unica.
+F| Va bene usare l'indice?
+R| Solo se la lista non cambia ordine e non si tolgono o inseriscono elementi.
+Q| Quando usi `useEffect`?
+A| Per sincronizzarmi con qualcosa di esterno a React, come un timer, una richiesta o un evento del browser.
+F| A cosa serve la funzione che restituisci?
+R| A fare pulizia, per esempio fermare un timer.
+Q| Perché questo pulsante non aggiorna lo schermo?
+C| let n = 0;
+C| return <button onClick={() => n++}>{n}</button>;
+A| Perché `n` è una variabile normale: React non sa che è cambiata. Serve `useState`.
+Q| Cosa sono gli hook e quali regole hanno?
+A| Funzioni che iniziano con `use`. Vanno chiamati in cima a un componente o a un altro hook, mai dentro condizioni o cicli.
+## angular
+Q| Da cosa è composto un componente Angular?
+A| Da una classe TypeScript con la logica, un template HTML e gli stili, collegati dal decoratore `@Component`.
+Q| Che tipi di binding conosci?
+A| Interpolazione `{{ }}`, proprietà `[ ]`, evento `( )` e a due vie `[( )]`.
+F| Cosa serve per usare `ngModel`?
+R| Importare `FormsModule` nel componente.
+Q| Cosa sono i signals?
+A| Valori che avvisano Angular quando cambiano, così aggiorna solo ciò che serve. Si leggono con le parentesi e si modificano con `set` o `update`.
+F| E `computed`?
+R| Un valore calcolato da altri signals, che si aggiorna da solo.
+Q| Cos'è la dependency injection?
+A| Invece di creare un servizio con `new`, il componente lo richiede, per esempio con `inject`, e Angular lo fornisce.
+Q| Perché una chiamata con `HttpClient` non parte?
+C| this.http.get("/api/utenti");
+A| Perché restituisce un Observable: la richiesta parte solo quando qualcuno si iscrive con `subscribe`.
+</script>
+<script>
+(()=>{
+const NAMES={html:'HTML',css:'CSS',js:'JavaScript',ts:'TypeScript',php:'PHP',laravel:'Laravel',react:'React',angular:'Angular'};
+const ROLES=[['front','Frontend junior','HTML, CSS, JavaScript, TypeScript',['html','css','js','ts']],['react','Sviluppatore React','JavaScript, TypeScript, React, CSS',['js','ts','react','css']],['angular','Sviluppatore Angular','JavaScript, TypeScript, Angular, HTML',['js','ts','angular','html']],['back','Backend PHP e Laravel','PHP, Laravel',['php','laravel']],['full','Full stack','Domande su tutti gli argomenti',Object.keys(NAMES)]];
+const Q=[];let t,q;
+for(const l of document.getElementById('d-quiz').textContent.split('\n')){
+  if(l.startsWith('## ')){t=l.slice(3);continue}
+  const k=l.slice(0,2),v=l.slice(3);
+  if(k==='Q|'){q={t,q:v,c:[],a:'',f:'',r:''};Q.push(q)}
+  else if(k==='C|')q.c.push(v);else if(k==='A|')q.a=v;else if(k==='F|')q.f=v;else if(k==='R|')q.r=v;
+}
+let S=null,len=10;
+try{const v=JSON.parse(localStorage.getItem('codice-colloquio'));if(v&&v.ids.every(i=>Q[i]))S=v}catch(e){}
+const keep=()=>{try{localStorage.setItem('codice-colloquio',JSON.stringify(S))}catch(e){}};
+const fmt=s=>s.split(/(`[^`]+`)/).map(p=>p[0]==='`'?'<code>'+esc(p.slice(1,-1))+'</code>':esc(p)).join('');
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(keys){
+  // a turno da ogni argomento, così il colloquio li tocca tutti
+  const pools=mix(keys.map(k=>mix(Q.map((x,i)=>i).filter(i=>Q[i].t===k)))),ids=[];
+  while(ids.length<len&&pools.some(p=>p.length))for(const p of pools)if(p.length&&ids.length<len)ids.push(p.pop());
+  begin(ids);
+}
+function begin(ids){S={ids,n:0,votes:[],shown:false,deep:false,draft:''};keep();draw();scrollTo(0,0)}
+function draw(){
+  const app=document.getElementById('app');app.removeAttribute('style');
+  const top='<div style="display:flex;gap:12px;align-items:center"><button class="try" data-home style="font-size:14px;padding:7px 14px">← Indietro</button><h2 style="margin:0">Colloquio</h2></div><div class="iv">';
+  if(!S){
+    app.innerHTML=top+`<div class="bub boss"><small>Esaminatore</small>Buongiorno! Per quale posizione si candida? Risponda come in un colloquio vero, meglio se ad alta voce.</div>
+    <div class="pick" role="group" aria-label="Numero di domande">${[5,10,15].map(n=>`<button data-len="${n}" aria-pressed="${n===len}">${n} domande</button>`).join('')}</div>
+    ${ROLES.map(r=>`<button class="big" data-role="${r[0]}">${r[1]}<small>${r[2]}</small></button>`).join('')}
+    <h3>Oppure un solo argomento</h3><div class="pick">${Object.entries(NAMES).map(([k,n])=>`<button data-one="${k}">${n}</button>`).join('')}</div></div>`;return;
+  }
+  if(S.n>=S.ids.length){
+    const tot=S.votes.reduce((a,b)=>a+b,0),pct=Math.round(100*tot/(2*S.ids.length)),weak=S.ids.filter((_,i)=>S.votes[i]<2);
+    const msg=pct>=80?'Ottimo colloquio: risposte solide. La richiameremo presto!':pct>=50?'Buona base. Ripassi i punti qui sotto e si ripresenti: ci è vicino.':'Serve ancora un po\' di studio. È normale: ripassi e riprovi.';
+    const by={};S.ids.forEach((id,i)=>{const k=Q[id].t;by[k]=by[k]||[0,0];by[k][0]+=S.votes[i];by[k][1]+=2});
+    app.innerHTML=top+`<div class="bub boss"><small>Esaminatore</small>${msg}</div><h1>${pct}%</h1><p class="mu">In base ai voti che si è dato</p>
+    <ul>${Object.entries(by).map(([k,v])=>`<li>${NAMES[k]}: ${v[0]} su ${v[1]} punti</li>`).join('')}</ul>
+    ${weak.length?'<h3>Da ripassare</h3>'+weak.map(id=>`<button class="big" data-go="${Q[id].t}">${fmt(Q[id].q)}<small>Apri ${NAMES[Q[id].t]}</small></button>`).join('')+'<button class="big go" data-again>Ripeti solo queste domande</button>':''}
+    <button class="big go" data-new>Nuovo colloquio</button></div>`;return;
+  }
+  const x=Q[S.ids[S.n]];
+  app.innerHTML=top+`<p class="mu">Domanda ${S.n+1} di ${S.ids.length}, ${NAMES[x.t]}</p>
+  <div class="bub boss"><small>Esaminatore</small>${fmt(x.q)}${x.c.length?'<pre><code>'+hlCode(x.c.join('\n'))+'</code></pre>':''}</div>`+
+  (!S.shown?`<textarea id="ans" aria-label="La tua risposta" placeholder="Scrivi qui la risposta, oppure dilla a voce">${esc(S.draft)}</textarea><button class="big go" data-show>Ho risposto</button>`
+  :`<div class="bub me">${esc(S.draft)}</div><div class="bub model"><small>Una buona risposta</small>${fmt(x.a)}</div>`+
+   (x.f?`<div class="bub boss"><small>Esaminatore</small>${fmt(x.f)}</div>`+(S.deep?`<div class="bub model"><small>Una buona risposta</small>${fmt(x.r)}</div>`:'<button class="big" data-deep>Ho risposto anche a questa</button>'):'')+
+   `<p><b>Come è andata?</b></p><div class="rate"><button class="big" data-v="2">✅ Bene</button><button class="big" data-v="1">🤏 A metà</button><button class="big" data-v="0">❌ Non la sapevo</button></div>`)+
+  '<button class="big" data-new style="text-align:center;margin-top:20px">Interrompi il colloquio</button></div>';
+  const a=document.getElementById('ans');if(a)a.oninput=()=>{S.draft=a.value;keep()};
+}
+window.showInterview=draw;
+document.getElementById('app').addEventListener('click',e=>{
+  const b=e.target.closest('.iv button');if(!b||b.dataset.go)return;const d=b.dataset;
+  if(d.len){len=+d.len;draw()}
+  else if(d.role)start(ROLES.find(r=>r[0]===d.role)[3]);
+  else if(d.one)start([d.one]);
+  else if('show' in d){S.shown=true;keep();draw()}
+  else if('deep' in d){S.deep=true;keep();draw()}
+  else if(d.v){S.votes[S.n]=+d.v;S.n++;S.shown=S.deep=false;S.draft='';keep();draw();scrollTo(0,0)}
+  else if('again' in d)begin(mix(S.ids.filter((_,i)=>S.votes[i]<2)));
+  else if('new' in d){S=null;keep();draw();scrollTo(0,0)}
+});
+})();
+</script>
 <script>
 (()=>{
 const T=[['html','HTML','HTML','#d9532c','La struttura delle pagine'],['css','CSS','CSS','#2a6fd6','Stile e layout'],['js','JavaScript','JS','#9a7b00','La logica nel browser'],['ts','TypeScript','TS','#2f74c0','JavaScript con i tipi'],['php','PHP','PHP','#66699f','Il linguaggio lato server'],['laravel','Laravel','LA','#e0392b','Framework PHP'],['react','React','RE','#10809c','Interfacce a componenti'],['angular','Angular','NG','#b8175c','Framework completo']];
@@ -1378,7 +1613,7 @@ let openIdx=null,query='';
 function home(){
   const tot=T.reduce((a,t)=>a+D[t[0]].length,0),fatti=T.reduce((a,t)=>a+count(t[0]),0);
   app.removeAttribute('style');
-  app.innerHTML=`<header class="hero"><h1>Codice<br>Tascabile</h1><div class="meter" aria-hidden="true">${T.map(([id])=>{const p=100*count(id)/D[id].length;return `<i style="flex:${D[id].length};${sty(id)}"><b style="width:${p}%" ${p?'data-on':''}></b></i>`}).join('')}</div><p>${fatti} di ${tot} concetti studiati</p><button class="openEd" data-go="editor">&lt;/&gt; Apri l'editor</button></header>
+  app.innerHTML=`<header class="hero"><h1>Codice<br>Tascabile</h1><div class="meter" aria-hidden="true">${T.map(([id])=>{const p=100*count(id)/D[id].length;return `<i style="flex:${D[id].length};${sty(id)}"><b style="width:${p}%" ${p?'data-on':''}></b></i>`}).join('')}</div><p>${fatti} di ${tot} concetti studiati</p><button class="openEd" data-go="editor">&lt;/&gt; Apri l'editor</button><button class="openEd" data-go="colloquio" style="margin-top:8px;border-left-color:#2fbf7f">💼 Colloquio di lavoro</button></header>
   <input type="search" id="q" placeholder="Cerca: flexbox, array, rotte…" aria-label="Cerca un concetto"><div id="res"></div>`;
   const q=document.getElementById('q'),res=document.getElementById('res');
   const draw=()=>{
@@ -1399,7 +1634,8 @@ function topic(id){
 }
 function route(){
   const id=location.hash.slice(1);
-  if(id==='editor'){showEditor();scrollTo(0,0)}
+  if(id==='colloquio'){showInterview();scrollTo(0,0)}
+  else if(id==='editor'){showEditor();scrollTo(0,0)}
   else if(D[id]){topic(id);scrollTo(0,0);if(openIdx!==null){const d=app.querySelector(`details[data-k="${openIdx}"]`);if(d){d.open=true;d.scrollIntoView()}openIdx=null}}
   else{home();scrollTo(0,0)}
 }
