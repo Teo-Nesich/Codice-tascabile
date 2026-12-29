@@ -80,7 +80,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 17:25</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 17:40</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -2104,7 +2104,7 @@ window.showBest=id=>{
   <button class="toBest" data-go="${k}">Ripassa ${NAMES[k]}</button>`;
   app.querySelector('.chips [aria-current]').scrollIntoView({block:'nearest',inline:'center'});
 };
-window.markTab=id=>{const cur=id.startsWith('sfid')?'sfide':id.startsWith('pratiche')?'pratiche':['editor','colloquio'].includes(id)?id:'';
+window.markTab=id=>{const cur=id.startsWith('sfid')||id.startsWith('debug')?'sfide':id.startsWith('pratiche')?'pratiche':['editor','colloquio'].includes(id)?id:'';
   document.querySelectorAll('#tabbar a').forEach(a=>a.dataset.tab===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 })();
 </script>
@@ -2221,21 +2221,45 @@ const $=id=>document.getElementById(id);
 let done={},codes={},token=0,timer=0;
 try{done=JSON.parse(localStorage.getItem('codice-sfide'))||{};codes=JSON.parse(localStorage.getItem('codice-sfide-codice'))||{}}catch(e){}
 const store=()=>{try{localStorage.setItem('codice-sfide',JSON.stringify(done));localStorage.setItem('codice-sfide-codice',JSON.stringify(codes))}catch(e){}};
+const switcher=d=>`<div class="seg"><button data-go="sfide" class="${d?'':'on'}">✍️ Scrivi</button><button data-go="sfide-debug" class="${d?'on':''}">🐞 Debug</button></div>`;
+let seen={},cur={};
+try{seen=JSON.parse(localStorage.getItem('codice-debug-viste'))||{};cur=JSON.parse(localStorage.getItem('codice-debug-corrente'))||{}}catch(e){}
+const keepDebug=()=>{try{localStorage.setItem('codice-debug-viste',JSON.stringify(seen));localStorage.setItem('codice-debug-corrente',JSON.stringify(cur))}catch(e){}};
+const bugs=lang=>(window.DEBUG||[]).filter(c=>c.lang===lang);
+function debugList(){
+  const all=window.DEBUG,n=all.filter(c=>done[c.id]).length;
+  $('app').innerHTML=`<div class="brandrow"><h1><small>Trova l'errore</small>Debug</h1></div>${switcher(true)}
+  <p class="mu">Scegli un argomento: ricevi un codice a caso che non hai ancora visto. Risolti: <b>${n} di ${all.length}</b>.</p>`+
+  Object.entries(LANG).map(([k,name])=>{const b=bugs(k),left=b.filter(c=>!seen[c.id]).length;return `<button class="lv" data-go="debug-${k}"><i>🐞</i><span>${name}<small class="mu" style="display:block;font-weight:600">${left?left+' nuovi':'tutti visti'} · ${b.filter(c=>done[c.id]).length} risolti</small></span></button>`}).join('');
+}
+// riprende l'esercizio lasciato a metà, altrimenti ne pesca uno mai visto
+function debugPlay(lang,fresh){
+  const b=bugs(lang);let c=b.find(x=>x.id===cur[lang]);
+  if(fresh||!c||done[c.id]){
+    const pool=b.filter(x=>!seen[x.id]);
+    c=pool[Math.floor(Math.random()*pool.length)];
+  }
+  if(!c){
+    $('app').innerHTML=`${switcher(true)}<section class="study">${LANG[lang]}<b>Visti tutti</b><p style="margin:6px 0 12px">Hai già visto tutti i ${b.length} codici. Se ricominci, torneranno gli stessi.</p><button id="again">Ricomincia da capo</button></section><button class="toBest" data-go="sfide-debug">Scegli un altro argomento</button>`;
+    $('again').onclick=()=>{b.forEach(x=>{delete seen[x.id];delete codes[x.id];delete done[x.id]});delete cur[lang];keepDebug();store();debugPlay(lang,true)};return;
+  }
+  seen[c.id]=1;cur[lang]=c.id;keepDebug();play(c);
+}
 function list(){
   const n=C.filter(c=>done[c.id]).length,next=C.find(c=>!done[c.id]);
-  $('app').innerHTML=`<div class="brandrow"><h1><small>Impara scrivendo</small>Sfide di codice</h1></div>
+  $('app').innerHTML=`<div class="brandrow"><h1><small>Impara scrivendo</small>Sfide di codice</h1></div>${switcher(false)}
   <section class="study">Sfide superate<b>${n} / ${C.length}</b><div class="line"><i style="width:${100*n/C.length}%"></i></div>${next?`<button data-go="sfida-${next.id}">${n?'Prossima sfida':'Inizia'}: ${next.title}</button>`:'Le hai superate tutte, bravo!'}</section>`+
   Object.entries(LANG).map(([k,name])=>`<h2 class="sec">${name}</h2>`+C.filter(c=>c.lang===k).map((c,i)=>`<button class="lv ${done[c.id]?'done':''}" data-go="sfida-${c.id}"><i>${done[c.id]?'✓':i+1}</i>${c.title}</button>`).join('')).join('');
 }
 function play(c){
-  let used=0;const next=C[C.indexOf(c)+1];
-  $('app').innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><button class="try" data-go="sfide" style="font-size:14px;padding:7px 14px">← Sfide</button><b>${LANG[c.lang]}</b></div>
-  <div class="ch"><div class="task"><h2 style="margin:0">${esc(c.title)}</h2><p>${esc(c.task)}</p></div>
+  let used=0;const next=c.debug?null:C[C.indexOf(c)+1];
+  $('app').innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><button class="try" data-go="${c.debug?'sfide-debug':'sfide'}" style="font-size:14px;padding:7px 14px">← ${c.debug?'Debug':'Sfide'}</button><b>${LANG[c.lang]}</b>${c.debug?'<button class="skip" id="skip">Altro codice ›</button>':''}</div>
+  <div class="ch"><div class="task"><h2 style="margin:0">${esc(c.title)}</h2><p>${c.debug?'<b>Dovrebbe:</b> ':''}${esc(c.task)}</p></div>
   ${c.html&&c.lang!=='html'?`<details class="given" style="background:none;border:0"><summary style="padding:8px 0">Vedi l'HTML già pronto</summary><pre><code>${hlCode(c.html.replace(/<style>.*<\/style>/,'').replace(/></g,'>\n<'))}</code></pre></details>`:''}
   <div class="vs"><div class="vtabs"><button class="on">${FILE[c.lang]}</button></div>
   <div class="area"><div class="gut" id="cgut"></div><div class="stack"><pre aria-hidden="true" id="cpaint"></pre><textarea id="csrc" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Il tuo codice"></textarea></div></div>
-  <div class="keys" id="ckeys"></div><div class="status"><span>Scrivi e poi controlla</span><button id="check">✓ Controlla</button></div></div>
-  <div class="tools"><button id="help">💡 Suggerimento (${c.hints.length})</button><button id="reset">Ricomincia</button></div>
+  <div class="keys" id="ckeys"></div><div class="status"><span>${c.debug?'Correggi l\'errore':'Scrivi e poi controlla'}</span><button id="check">✓ Controlla</button></div></div>
+  <div class="tools"><button id="help">💡 ${c.debug?'Indizio':'Suggerimento'} (${c.hints.length})</button><button id="reset">Ricomincia</button></div>
   ${STATIC.includes(c.lang)?'<p class="mu" style="font-size:13.5px">Qui il codice non viene eseguito: il controllo guarda cosa hai scritto.</p>':''}<div id="hints"></div><div id="result" role="status"></div><div id="stage"></div></div>`;
   const src=$('csrc'),sync=()=>{$('cpaint').scrollTop=src.scrollTop;$('cpaint').scrollLeft=src.scrollLeft;$('cgut').scrollTop=src.scrollTop};
   const draw=()=>{$('cpaint').innerHTML=hlCode(src.value)+'\n\n';$('cgut').textContent=src.value.split('\n').map((_,i)=>i+1).join('\n')+'\n\n';sync()};
@@ -2248,10 +2272,11 @@ function play(c){
   $('ckeys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='Tab')insert('  ');else if(k.length===3&&k[1]===' ')insert(k[0]+k[2],1);else insert(k)};
   $('help').onclick=()=>{
     const b=$('help');
-    if(used<c.hints.length){$('hints').insertAdjacentHTML('beforeend',`<div class="hint"><b>Suggerimento ${used+1}.</b> ${esc(c.hints[used])}</div>`);used++;b.textContent=used<c.hints.length?`💡 Suggerimento (${c.hints.length-used})`:'👀 Mostra la soluzione'}
+    if(used<c.hints.length){$('hints').insertAdjacentHTML('beforeend',`<div class="hint"><b>${c.debug?'Indizio':'Suggerimento'} ${used+1}.</b> ${esc(c.hints[used])}</div>`);used++;b.textContent=used<c.hints.length?`💡 ${c.debug?'Indizio':'Suggerimento'} (${c.hints.length-used})`:'👀 Mostra la soluzione'}
     else{$('hints').insertAdjacentHTML('beforeend',`<div class="hint"><b>Soluzione.</b> Leggila, poi prova a riscriverla da solo.<pre><code>${hlCode(c.sol)}</code></pre></div>`);b.remove()}
   };
   $('reset').onclick=()=>{src.value=c.start;changed();$('result').innerHTML=$('stage').innerHTML=''};
+  if(c.debug)$('skip').onclick=()=>{debugPlay(c.lang,true);scrollTo(0,0)};
   $('check').onclick=()=>run(c,src.value,next);
 }
 function party(){
@@ -2265,6 +2290,11 @@ function show(results,error,c,next){
   const ok=!error&&results.length&&results.every(r=>r[1]);
   if(ok){done[c.id]=true;store();party()}
   $('result').innerHTML=`<div class="res ${ok?'ok':''}"><b>${ok?'🎉 Corretto! Sfida superata.':'❌ Non ancora. Guarda cosa manca:'}</b><ul>${results.map(r=>`<li>${r[1]?'✅':'❌'} ${esc(r[0])}</li>`).join('')}</ul>${error?`<p>Errore nel codice: <code>${esc(error)}</code>${/Ciclo infinito/.test(error)?'':'<br>Controlla parentesi e virgolette.'}</p>`:''}${ok&&next?`<button class="toBest" data-go="sfida-${next.id}">Prossima sfida: ${esc(next.title)}</button>`:ok?'<button class="toBest" data-go="sfide">Torna alle sfide</button>':'<p>Correggi e controlla di nuovo, oppure chiedi un suggerimento.</p>'}</div>`;
+  if(c.debug&&ok){
+    $('result').querySelector('.toBest')?.remove();
+    $('result').querySelector('.res').insertAdjacentHTML('beforeend',`<p><b>Cos'era sbagliato:</b> ${esc(c.why)}</p><button class="toBest" id="nuovo">Prossimo codice</button>`);
+    $('nuovo').onclick=()=>{debugPlay(c.lang,true);scrollTo(0,0)};
+  }
   $('result').scrollIntoView({block:'nearest'});
 }
 function run(c,code,next){
@@ -2278,13 +2308,15 @@ function run(c,code,next){
   }
   stage.innerHTML='<iframe sandbox="allow-scripts" title="Anteprima"></iframe>';
   const O='<scr'+'ipt>',E='<\/scr'+'ipt>';
+  // funzioni di aiuto per i controlli, visibili solo dentro l'anteprima
+  const HELP='const q=(d,s)=>d.querySelector(s),qa=(d,s)=>[...d.querySelectorAll(s)],txt=(d,s)=>d.querySelector(s)?.textContent.trim(),R="rgb(255, 0, 0)",BL="rgb(0, 0, 255)",fn=(n,f)=>{try{return f()}catch(e){return false}},tap=async(r,w)=>{r.querySelector("button")?.click();await w()};';
   let fn=c.test.toString();
-  const harness=O+`(()=>{const L=[];let err="";console.log=(...a)=>L.length<500&&L.push(a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" "));onerror=m=>{err=err||String(m)};addEventListener("load",()=>setTimeout(()=>{let r=[];try{r=(${fn})(document,L,s=>getComputedStyle(document.querySelector(s)))}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")},30))})()`+E;
+  const harness=O+`(()=>{${HELP}const L=[];let err="";console.log=(...a)=>L.length<500&&L.push(a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" "));onerror=m=>{err=err||String(m)};addEventListener("load",()=>setTimeout(()=>{let r=[];try{r=(${fn})(document,L,s=>getComputedStyle(document.querySelector(s)))}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")},30))})()`+E;
   const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
   const lib=u=>'<scr'+'ipt src="'+CDN+u+'" onerror="parent.postMessage({sfida:\''+t+'\',r:[],err:\'non riesco a scaricare la libreria, controlla la connessione\'},\'*\')">'+E;
   const lit=JSON.stringify(code).replace(/</g,'\\u003c');
   // TypeScript e React: traduzione, esecuzione e controllo dopo il caricamento delle librerie
-  const boot=body=>O+`(()=>{let err="";onerror=m=>{err=err||String(m)};const wait=()=>new Promise(r=>setTimeout(r,40));addEventListener("load",async()=>{let r=[];const code=${lit};try{${body}}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")})})()`+E;
+  const boot=body=>O+`(()=>{${HELP}let err="";onerror=m=>{err=err||String(m)};const wait=()=>new Promise(r=>setTimeout(r,40));addEventListener("load",async()=>{let r=[];const code=${lit};try{${body}}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")})})()`+E;
   const special=c.lang==='ts'?lib('typescript/5.4.5/typescript.min.js')+boot(`const out=ts.transpileModule(code.replace(/^\\s*export\\s+/gm,""),{compilerOptions:{target:ts.ScriptTarget.ES2022},reportDiagnostics:true});if(out.diagnostics.length)throw new Error(ts.flattenDiagnosticMessageText(out.diagnostics[0].messageText," "));const run=document.createElement("script");run.textContent=guardLoops(out.outputText);document.body.append(run);r=(${fn})(code)`)
    :c.lang==='react'?lib('react/18.3.1/umd/react.development.js')+lib('react-dom/18.3.1/umd/react-dom.development.js')+lib('babel-standalone/7.23.5/babel.min.js')+'<div id="root"></div>'+boot(`const src=code.replace(/^\\s*import[^\\n]*$/gm,"").replace(/^\\s*export\\s+(default\\s+)?/gm,"");const js=Babel.transform(src,{presets:["react"]}).code;const App=new Function("React","const {useState,useEffect,useRef}=React;"+guardLoops(js)+"\\nreturn App")(React);const root=document.getElementById("root");ReactDOM.createRoot(root).render(React.createElement(App));await wait();await wait();r=await (${fn})(root,wait,code)`)
    :'';
@@ -2298,8 +2330,134 @@ let onResult=null;
 addEventListener('message',e=>{const f=document.querySelector('#stage iframe');if(f&&e.source===f.contentWindow&&e.data?.sfida===f.dataset.t&&onResult)onResult(e.data)});
 window.showChallenge=hash=>{
   $('app').removeAttribute('style');clearTimeout(timer);
+  if(hash==='sfide-debug')return debugList();
+  if(hash.startsWith('debug-')&&LANG[hash.slice(6)])return debugPlay(hash.slice(6));
   const c=C.find(c=>'sfida-'+c.id===hash);c?play(c):list();
 };
+})();
+</script>
+<script>
+// Esercizi di debug: B(argomento, titolo, cosa dovrebbe fare, codice sbagliato, indizi, codice corretto, spiegazione, controllo, html)
+(()=>{
+const D=[],count={};
+const B=(lang,title,task,start,hints,sol,why,test,html)=>{count[lang]=(count[lang]||0)+1;D.push({id:'d-'+lang+count[lang],debug:true,lang,title,task,start,hints,sol,why,test,html})};
+const q=(d,s)=>d.querySelector(s),qa=(d,s)=>[...d.querySelectorAll(s)],txt=(d,s)=>d.querySelector(s)?.textContent.trim();
+// ---------- HTML
+B('html','Il titolo contagioso','Solo "Benvenuto" deve essere un titolo, la frase sotto deve essere normale.','<h1>Benvenuto\n<p>Questa è la mia pagina.</p>',['Guarda la prima riga.','Un tag è rimasto aperto.'],'<h1>Benvenuto</h1>\n<p>Questa è la mia pagina.</p>','Senza </h1> il browser considera parte del titolo anche quello che segue. Ogni tag aperto va chiuso.',
+ d=>[['Il titolo contiene solo "Benvenuto"',txt(d,'h1')==='Benvenuto'],['Il paragrafo è fuori dal titolo',!!q(d,'p')&&!q(d,'h1 p')]]);
+B('html','Il link muto','Toccando il link si deve aprire https://example.com','<a src="https://example.com">Visita il sito</a>',['Guarda l\'attributo del link.','Il link usa un nome diverso da quello delle immagini.'],'<a href="https://example.com">Visita il sito</a>','src serve a immagini e script. La destinazione di un link si scrive in href.',
+ d=>[['Il link porta a https://example.com',q(d,'a')?.getAttribute('href')==='https://example.com'],['Il link ha un testo',!!txt(d,'a')]]);
+B('html','L\'immagine scambiata','Deve comparire l\'immagine cane.png, descritta come "Il mio cane".','<img src="Il mio cane" alt="cane.png">',['Guarda i due attributi.','I valori sono al posto sbagliato.'],'<img src="cane.png" alt="Il mio cane">','src contiene il file da caricare, alt la descrizione per chi non vede l\'immagine.',
+ d=>[['src è il file cane.png',q(d,'img')?.getAttribute('src')==='cane.png'],['alt è la descrizione',q(d,'img')?.getAttribute('alt')==='Il mio cane']]);
+B('html','La lista sparita','Serve un elenco numerato con tre passaggi.','<ul>\n  <li>Studia</li>\n  <li>Prova</li>\n  <li>Ripeti</li>\n</ul>',['Il codice non ha errori di scrittura: rileggi la richiesta.','È il tipo di elenco.'],'<ol>\n  <li>Studia</li>\n  <li>Prova</li>\n  <li>Ripeti</li>\n</ol>','ul crea un elenco con i puntini, ol un elenco numerato.',
+ d=>[['È un elenco numerato ol',!!q(d,'ol')],['Ha tre voci',qa(d,'ol > li').length===3]]);
+B('html','L\'etichetta scollegata','Toccando la scritta "Nome" si deve attivare la casella.','<label for="name">Nome</label>\n<input id="nome">',['Confronta le due righe.','Due valori dovrebbero essere identici.'],'<label for="nome">Nome</label>\n<input id="nome">','Il for della label deve essere uguale, lettera per lettera, all\'id del campo.',
+ d=>[['La label è collegata alla casella',(q(d,'input')?.labels.length||0)>0]]);
+B('html','Il pulsante che invia','Il pulsante "Annulla" non deve inviare il modulo.','<form>\n  <input name="email">\n  <button>Annulla</button>\n</form>',['Guarda il pulsante.','Dentro un form i pulsanti hanno un comportamento predefinito.'],'<form>\n  <input name="email">\n  <button type="button">Annulla</button>\n</form>','Dentro un form, un button senza type vale submit. Per evitare l\'invio serve type="button".',
+ d=>[['"Annulla" non invia il form',q(d,'button')?.type==='button'],['Il pulsante è ancora nel form',!!q(d,'form button')]]);
+B('html','La tabella storta','Le intestazioni "Nome" ed "Età" devono essere nella stessa riga.','<table>\n  <tr><th>Nome</th></tr>\n  <tr><th>Età</th></tr>\n</table>',['Conta le righe.','Ogni tr è una riga diversa.'],'<table>\n  <tr><th>Nome</th><th>Età</th></tr>\n</table>','tr è la riga, th e td sono le celle: le celle affiancate stanno nello stesso tr.',
+ d=>[['C\'è una sola riga',qa(d,'tr').length===1],['Ci sono due intestazioni',qa(d,'th').length===2]]);
+B('html','Due gemelli','Ogni paragrafo deve usare la classe "nota", non lo stesso id.','<p id="nota">Primo avviso</p>\n<p id="nota">Secondo avviso</p>',['Guarda gli attributi.','Un id non si può ripetere.'],'<p class="nota">Primo avviso</p>\n<p class="nota">Secondo avviso</p>','L\'id identifica un solo elemento nella pagina. Per un gruppo di elementi si usa class.',
+ d=>[['Due paragrafi con classe nota',qa(d,'p.nota').length===2],['Nessun id ripetuto',qa(d,'#nota').length===0]]);
+// ---------- CSS
+const R='rgb(255, 0, 0)',BL='rgb(0, 0, 255)';
+B('css','Il colore ignorato','Il titolo deve essere rosso.','h1 {\n  colour: red;\n}',['Guarda il nome della proprietà.','È un errore di ortografia.'],'h1 {\n  color: red;\n}','Il CSS non segnala errori: una proprietà scritta male viene semplicemente ignorata.',
+ (d,L,cs)=>[['Il titolo è rosso',cs('h1').color===R]],'<h1>Titolo</h1>');
+B('css','Il punto mancante','La scheda deve avere lo sfondo blu.','card {\n  background: blue;\n}',['Guarda il selettore.','Manca un simbolo davanti al nome.'],'.card {\n  background: blue;\n}','Senza il punto, card cerca un tag <card>. Le classi si selezionano con .nome.',
+ (d,L,cs)=>[['Lo sfondo è blu',cs('.card').backgroundColor===BL]],'<div class="card">Scheda</div>');
+B('css','La regola a metà','Il paragrafo deve essere rosso e grande 24px.','p {\n  color: red\n  font-size: 24px;\n}',['Guarda la fine delle righe.','Manca un separatore.'],'p {\n  color: red;\n  font-size: 24px;\n}','Senza il punto e virgola le due righe diventano un\'unica dichiarazione non valida.',
+ (d,L,cs)=>[['Il testo è rosso',cs('p').color===R],['È grande 24px',cs('p').fontSize==='24px']],'<p>Ciao</p>');
+B('css','Lo spazio dalla parte sbagliata','Lo spazio di 20px deve stare dentro il riquadro, attorno al testo.','.box {\n  margin: 20px;\n}',['La proprietà è quella giusta?','Dentro e fuori hanno due nomi diversi.'],'.box {\n  padding: 20px;\n}','margin è lo spazio fuori dal bordo, padding quello dentro.',
+ (d,L,cs)=>[['Spazio interno di 20px',cs('.box').paddingTop==='20px'],['Niente margine da 20px',cs('.box').marginTop!=='20px']],'<div class="box">Testo</div>');
+B('css','La fila che non si forma','Le tre voci devono stare in riga.','.menu {\n  justify-content: space-between;\n}',['Manca qualcosa nella regola.','justify-content funziona solo con un certo display.'],'.menu {\n  display: flex;\n  justify-content: space-between;\n}','Le proprietà di Flexbox hanno effetto solo se il contenitore ha display: flex.',
+ (d,L,cs)=>[['Il menu usa Flexbox',cs('.menu').display==='flex'],['Le voci sono distribuite',cs('.menu').justifyContent==='space-between']],'<div class="menu"><div>A</div><div>B</div><div>C</div></div>');
+B('css','L\'unità dimenticata','Il quadrato deve essere largo e alto 100px.','.quadrato {\n  width: 100;\n  height: 100;\n  background: red;\n}',['Guarda i numeri.','Ai numeri manca qualcosa.'],'.quadrato {\n  width: 100px;\n  height: 100px;\n  background: red;\n}','Le misure diverse da zero vogliono un\'unità, come px, % o rem.',
+ (d,L,cs)=>[['Largo 100px',cs('.quadrato').width==='100px'],['Alto 100px',cs('.quadrato').height==='100px']],'<div class="quadrato"></div>');
+B('css','La regola che vince','Il pulsante deve essere blu.','#invia {\n  background: red;\n}\nbutton {\n  background: blue;\n}',['Ci sono due regole per lo stesso pulsante.','Un selettore è più forte dell\'altro.'],'#invia {\n  background: blue;\n}','Un id è più specifico di un nome di tag, quindi vince anche se è scritto prima.',
+ (d,L,cs)=>[['Il pulsante è blu',cs('button').backgroundColor===BL]],'<button id="invia">Invia</button>');
+B('css','La classe con lo spazio','Il box che ha entrambe le classi deve diventare rosso.','.box .attivo {\n  background: red;\n}',['Guarda il selettore.','Uno spazio cambia il significato.'],'.box.attivo {\n  background: red;\n}','.box .attivo cerca un figlio; .box.attivo cerca un elemento con tutte e due le classi.',
+ (d,L,cs)=>[['Il box attivo è rosso',cs('.box').backgroundColor===R]],'<div class="box attivo">Attivo</div>');
+// ---------- JavaScript
+const fn=(n,f)=>{try{return f()}catch(e){return false}};
+B('js','La somma che incolla','somma("2", "3") deve dare il numero 5.','function somma(a, b) {\n  return a + b;\n}',['I valori arrivano tra virgolette.','Con i testi il + li unisce.'],'function somma(a, b) {\n  return Number(a) + Number(b);\n}','"2" + "3" dà "23". Prima di sommare, i testi vanno convertiti con Number().',
+ ()=>[['somma("2","3") dà 5',typeof somma==='function'&&somma('2','3')===5],['somma(10,1) dà 11',typeof somma==='function'&&somma(10,1)===11]]);
+B('js','L\'ultimo dimenticato','La console deve mostrare tutti i numeri della lista.','const numeri = [4, 8, 15];\nfor (let i = 0; i < numeri.length - 1; i++) {\n  console.log(numeri[i]);\n}',['Guarda la condizione del for.','Il ciclo si ferma troppo presto.'],'const numeri = [4, 8, 15];\nfor (let i = 0; i < numeri.length; i++) {\n  console.log(numeri[i]);\n}','Gli indici vanno da 0 a length - 1: con i < length si leggono tutti.',
+ (d,L)=>[['Mostra 4, 8 e 15',L.join()==='4,8,15']]);
+B('js','Assegnare o confrontare','verifica(5) deve dire "no", solo verifica(10) deve dire "dieci".','function verifica(n) {\n  if (n = 10) {\n    return "dieci";\n  }\n  return "no";\n}',['Guarda dentro le parentesi dell\'if.','Un solo = non confronta.'],'function verifica(n) {\n  if (n === 10) {\n    return "dieci";\n  }\n  return "no";\n}','= assegna un valore, === confronta. Con = la condizione qui era sempre vera.',
+ ()=>[['verifica(5) dà "no"',typeof verifica==='function'&&verifica(5)==='no'],['verifica(10) dà "dieci"',typeof verifica==='function'&&verifica(10)==='dieci']]);
+B('js','Il ritorno perduto','La console deve mostrare 16.','function quadrato(n) {\n  n * n;\n}\nconsole.log(quadrato(4));',['La console mostra undefined: perché?','La funzione calcola ma non consegna.'],'function quadrato(n) {\n  return n * n;\n}\nconsole.log(quadrato(4));','Senza return una funzione restituisce undefined.',
+ (d,L)=>[['Mostra 16',L.join()==='16']]);
+B('js','La costante testarda','Il totale finale deve essere 6.','const totale = 0;\nfor (const n of [1, 2, 3]) {\n  totale += n;\n}\nconsole.log(totale);',['Leggi il messaggio di errore.','Una variabile deve poter cambiare.'],'let totale = 0;\nfor (const n of [1, 2, 3]) {\n  totale += n;\n}\nconsole.log(totale);','Una const non si può riassegnare: se il valore cambia si usa let.',
+ (d,L)=>[['Mostra 6',L.join()==='6']]);
+B('js','Il click immediato','Il messaggio deve cambiare solo quando tocchi il pulsante.','const b = document.querySelector("#b");\nconst msg = document.querySelector("#msg");\n\nfunction saluta() {\n  msg.textContent = "Ciao!";\n}\n\nb.addEventListener("click", saluta());',['Guarda l\'ultima riga.','La funzione viene eseguita subito.'],'const b = document.querySelector("#b");\nconst msg = document.querySelector("#msg");\n\nfunction saluta() {\n  msg.textContent = "Ciao!";\n}\n\nb.addEventListener("click", saluta);','saluta() esegue la funzione subito. A addEventListener si passa la funzione, senza parentesi.',
+ d=>{const m=q(d,'#msg'),a=m.textContent;q(d,'#b').click();return [['Prima del tocco non saluta',a!=='Ciao!'],['Dopo il tocco saluta',m.textContent==='Ciao!']]},'<button id="b">Saluta</button><p id="msg">...</p>');
+B('js','Il ciclo senza fine','La console deve mostrare 3, 2, 1.','let n = 3;\nwhile (n > 0) {\n  console.log(n);\n}',['Guarda cosa succede a n.','La condizione resta sempre vera.'],'let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}','Dentro un while qualcosa deve avvicinare la condizione a diventare falsa.',
+ (d,L)=>[['Mostra 3, 2, 1',L.join()==='3,2,1']]);
+B('js','La lista vuota','raddoppia([1, 2]) deve dare [2, 4].','function raddoppia(lista) {\n  return lista.map(x => {\n    x * 2;\n  });\n}',['Guarda la funzione dentro map.','Con le graffe serve una parola in più.'],'function raddoppia(lista) {\n  return lista.map(x => {\n    return x * 2;\n  });\n}','Una funzione freccia con le graffe restituisce qualcosa solo se scrivi return.',
+ ()=>[['raddoppia([1,2]) dà [2,4]',typeof raddoppia==='function'&&JSON.stringify(raddoppia([1,2]))==='[2,4]']]);
+// ---------- TypeScript
+B('ts','Il tipo sbagliato','eta deve essere dichiarata come numero.','let eta: string = 30;',['Guarda il tipo dopo i due punti.','30 non è un testo.'],'let eta: number = 30;','Il tipo deve descrivere il valore: in un progetto vero il compilatore segnalerebbe questo errore.',
+ code=>[['eta è di tipo number',/\beta\s*:\s*number\b/.test(code)],['eta vale 30',typeof eta==='number'&&eta===30]]);
+B('ts','Il campo mancante','L\'oggetto deve rispettare l\'interface: età 25.','interface Utente {\n  nome: string;\n  eta: number;\n}\n\nconst utente: Utente = { nome: "Luca" };',['Confronta interface e oggetto.','Manca una proprietà obbligatoria.'],'interface Utente {\n  nome: string;\n  eta: number;\n}\n\nconst utente: Utente = { nome: "Luca", eta: 25 };','Tutte le proprietà di un\'interface sono obbligatorie, tranne quelle con il punto interrogativo.',
+ ()=>[['utente ha il nome',typeof utente==='object'&&utente.nome==='Luca'],['utente ha età 25',typeof utente==='object'&&utente.eta===25]]);
+B('ts','La parentesi persa','saluta("Eva") deve restituire "Ciao Eva".','function saluta(nome: string: string {\n  return "Ciao " + nome;\n}',['Guarda la prima riga.','Una parentesi non si chiude.'],'function saluta(nome: string): string {\n  return "Ciao " + nome;\n}','Il tipo restituito si scrive dopo la parentesi che chiude i parametri.',
+ ()=>[['saluta("Eva") dà "Ciao Eva"',typeof saluta==='function'&&saluta('Eva')==='Ciao Eva']]);
+B('ts','Il valore proibito','colore deve avere uno dei valori ammessi: verde.','type Colore = "rosso" | "verde";\nlet colore: Colore = "Verde";',['Confronta i testi lettera per lettera.','Le maiuscole contano.'],'type Colore = "rosso" | "verde";\nlet colore: Colore = "verde";','"Verde" e "verde" sono valori diversi: il tipo accetta solo quelli elencati.',
+ ()=>[['colore vale "verde"',typeof colore==='string'&&colore==='verde']]);
+B('ts','Forse non c\'è','lunghezza() deve restituire 0 quando non le passi nulla.','function lunghezza(testo?: string): number {\n  return testo.length;\n}',['Il parametro ha un punto interrogativo.','Cosa succede se manca?'],'function lunghezza(testo?: string): number {\n  return testo?.length ?? 0;\n}','Un parametro opzionale può essere undefined: va gestito con ?. e ??, o con un if.',
+ ()=>[['lunghezza() dà 0',fn(1,()=>lunghezza()===0)],['lunghezza("ciao") dà 4',fn(1,()=>lunghezza('ciao')===4)]]);
+B('ts','La lista di testi','aggiungi deve accettare un numero in una lista di numeri.','function aggiungi(lista: string[], n: number): number[] {\n  return [...lista, n];\n}',['Guarda i tipi dei parametri.','Il tipo della lista non torna con quello restituito.'],'function aggiungi(lista: number[], n: number): number[] {\n  return [...lista, n];\n}','number[] è una lista di numeri: ingresso e uscita devono essere coerenti.',
+ code=>[['lista è di tipo number[]',/lista\s*:\s*(number\[\]|Array<number>)/.test(code)],['aggiungi([1], 2) dà [1,2]',typeof aggiungi==='function'&&JSON.stringify(aggiungi([1],2))==='[1,2]']]);
+B('ts','Il generico a metà','primo([7, 8]) deve restituire 7.','function primo<T>(lista: T[]): T {\n  return lista[1];\n}',['I tipi sono corretti.','Guarda quale posizione viene letta.'],'function primo<T>(lista: T[]): T {\n  return lista[0];\n}','Le posizioni partono da 0. I tipi giusti non garantiscono che la logica sia giusta.',
+ ()=>[['primo([7,8]) dà 7',typeof primo==='function'&&primo([7,8])===7],['primo(["a"]) dà "a"',typeof primo==='function'&&primo(['a'])==='a']]);
+B('ts','Numero travestito','doppio("4") deve restituire 8.','function doppio(x: string | number): number {\n  if (typeof x === "number") {\n    return x * 2;\n  }\n  return x.length * 2;\n}',['Guarda il caso in cui x è un testo.','La lunghezza non è il valore.'],'function doppio(x: string | number): number {\n  if (typeof x === "number") {\n    return x * 2;\n  }\n  return Number(x) * 2;\n}','Dopo il controllo con typeof qui x è un testo: per usarne il valore va convertito con Number().',
+ ()=>[['doppio("4") dà 8',typeof doppio==='function'&&doppio('4')===8],['doppio(5) dà 10',typeof doppio==='function'&&doppio(5)===10]]);
+// ---------- React
+const tap=async(root,wait)=>{root.querySelector('button')?.click();await wait()};
+B('react','Il contatore immobile','Il numero deve aumentare a ogni tocco.','function App() {\n  let n = 0;\n  return <button onClick={() => { n = n + 1; }}>{n}</button>;\n}',['Il valore cambia, lo schermo no.','React deve sapere che il dato è cambiato.'],'function App() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{n}</button>;\n}','Una variabile normale non ridisegna il componente: serve lo stato con useState.',
+ async(root,wait)=>{await tap(root,wait);await tap(root,wait);return [['Dopo due tocchi mostra 2',txt(root,'button')==='2']]});
+B('react','Il nome letterale','Il paragrafo deve mostrare Marta.','function App() {\n  const nome = "Marta";\n  return <p>nome</p>;\n}',['Guarda dentro il paragrafo.','Manca il modo di dire "questa è una variabile".'],'function App() {\n  const nome = "Marta";\n  return <p>{nome}</p>;\n}','In JSX il testo è testo: per inserire un valore servono le parentesi graffe.',
+ async root=>[['Mostra Marta',txt(root,'p')==='Marta']]);
+B('react','Due fratelli soli','Devono comparire il titolo e il paragrafo.','function App() {\n  return (\n    <h1>Titolo</h1>\n    <p>Testo</p>\n  );\n}',['Il return restituisce troppe cose.','Serve un unico contenitore.'],'function App() {\n  return (\n    <>\n      <h1>Titolo</h1>\n      <p>Testo</p>\n    </>\n  );\n}','Un componente restituisce un solo elemento: si racchiude tutto in un div o in <>...</>.',
+ async root=>[['C\'è il titolo',!!q(root,'h1')],['C\'è il paragrafo',!!q(root,'p')]]);
+B('react','Il setter impaziente','All\'inizio deve mostrare 0 e al tocco 1.','function App() {\n  const [n, setN] = useState(0);\n  return <button onClick={setN(n + 1)}>{n}</button>;\n}',['Guarda cosa c\'è in onClick.','Viene chiamato mentre disegna, non al click.'],'function App() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{n}</button>;\n}','onClick vuole una funzione. setN(n + 1) la esegue subito e crea un ciclo di ridisegni.',
+ async(root,wait)=>{const a=txt(root,'button');await tap(root,wait);return [['All\'inizio mostra 0',a==='0'],['Dopo un tocco mostra 1',txt(root,'button')==='1']]});
+B('react','La lista anonima','Ogni voce deve avere una key.','function App() {\n  const voci = ["a", "b"];\n  return <ul>{voci.map(v => <li>{v}</li>)}</ul>;\n}',['Funziona, ma React si lamenta.','Manca un attributo su ogni li.'],'function App() {\n  const voci = ["a", "b"];\n  return <ul>{voci.map(v => <li key={v}>{v}</li>)}</ul>;\n}','La key permette a React di riconoscere ogni elemento quando la lista cambia.',
+ async(root,wait,code)=>[['Ci sono due voci',root.querySelectorAll('li').length===2],['Ogni voce ha una key',/<li[^>]*key=\{/.test(code)]]);
+B('react','La casella bloccata','Quello che scrivi deve comparire sotto.','function App() {\n  const [testo, setTesto] = useState("");\n  return (\n    <div>\n      <input value={testo} />\n      <p>{testo}</p>\n    </div>\n  );\n}',['La casella non accetta lettere.','Manca la reazione alla digitazione.'],'function App() {\n  const [testo, setTesto] = useState("");\n  return (\n    <div>\n      <input value={testo} onChange={e => setTesto(e.target.value)} />\n      <p>{testo}</p>\n    </div>\n  );\n}','Un input con value è controllato: senza onChange il valore non può cambiare.',
+ async(root,wait,code)=>{const i=q(root,'input');if(i){Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'ok');i.dispatchEvent(new Event('input',{bubbles:true}));await wait()}return [['Hai gestito onChange',/onChange=\{/.test(code)],['Aggiorni lo stato',/setTesto\(\s*\w+\.target\.value/.test(code)]]});
+B('react','La classe ignorata','Il paragrafo deve avere la classe "avviso".','function App() {\n  return <p class="avviso">Attenzione</p>;\n}',['Guarda l\'attributo.','In JSX ha un nome diverso dall\'HTML.'],'function App() {\n  return <p className="avviso">Attenzione</p>;\n}','In JSX si scrive className, perché class è una parola riservata di JavaScript.',
+ async(root,wait,code)=>[['Il paragrafo ha la classe avviso',q(root,'p')?.className==='avviso'],['Usi className',/className=/.test(code)]]);
+B('react','La prop dimenticata','Deve comparire "Ciao Nico".','function Saluto({ nome }) {\n  return <h2>Ciao {nome}</h2>;\n}\n\nfunction App() {\n  return <Saluto name="Nico" />;\n}',['Confronta i due componenti.','I nomi della prop non coincidono.'],'function Saluto({ nome }) {\n  return <h2>Ciao {nome}</h2>;\n}\n\nfunction App() {\n  return <Saluto nome="Nico" />;\n}','Il nome della prop passata dal genitore deve essere lo stesso letto dal figlio.',
+ async root=>[['Mostra "Ciao Nico"',txt(root,'h2')==='Ciao Nico']]);
+// ---------- Angular (controllo sul testo)
+B('angular','Le graffe a metà','Il template deve mostrare il valore di titolo.','<h1>{ titolo }</h1>',['Guarda le parentesi.','Ne servono di più.'],'<h1>{{ titolo }}</h1>','In Angular per mostrare un valore servono le doppie graffe.',[['Usi {{ titolo }}',/\{\{\s*titolo\s*\}\}/]]);
+B('angular','Il click di un altro','Il pulsante deve chiamare salva() al tocco.','<button onClick="salva()">Salva</button>',['Guarda il nome dell\'evento.','Angular usa le parentesi tonde.'],'<button (click)="salva()">Salva</button>','Gli eventi in Angular si scrivono (nomeEvento).',[['Usi (click)="salva()"',/\(click\)\s*=\s*["']salva\(\)["']/]]);
+B('angular','La proprietà di testo','La src deve prendere il valore della proprietà foto.','<img src="foto" alt="Profilo">',['Così legge la parola "foto".','Servono le parentesi quadre.'],'<img [src]="foto" alt="Profilo">','[src] collega l\'attributo a una proprietà della classe; senza parentesi è testo fisso.',[['Colleghi [src] a foto',/\[src\]\s*=\s*["']foto["']|src\s*=\s*["']\{\{\s*foto\s*\}\}["']/]]);
+B('angular','Il signal senza parentesi','Il template deve mostrare il valore del signal conta.','conta = signal(5);\n\n// template\n<p>{{ conta }}</p>',['Guarda il template.','Un signal va letto come una funzione.'],'conta = signal(5);\n\n// template\n<p>{{ conta() }}</p>','Il valore di un signal si legge chiamandolo: conta().',[['Leggi conta() nel template',/\{\{\s*conta\(\)\s*\}\}/]]);
+B('angular','Il ciclo senza traccia','La lista deve essere valida per Angular.','@for (libro of libri) {\n  <li>{{ libro }}</li>\n}',['Guarda dentro le parentesi.','Manca una parte obbligatoria.'],'@for (libro of libri; track libro) {\n  <li>{{ libro }}</li>\n}','Con @for è obbligatorio indicare track, per riconoscere gli elementi.',[['Hai aggiunto track',/@for\s*\(\s*libro\s+of\s+libri\s*;\s*track\s+[\w$.]+\s*\)/]]);
+B('angular','Il signal sovrascritto','aumenta() deve cambiare il valore del signal.','conta = signal(0);\n\naumenta() {\n  this.conta = this.conta() + 1;\n}',['Guarda cosa fa aumenta().','Il signal viene rimpiazzato da un numero.'],'conta = signal(0);\n\naumenta() {\n  this.conta.set(this.conta() + 1);\n}','Un signal si aggiorna con set() o update(), senza riassegnare la proprietà.',[['Aggiorni con set o update',/this\.conta\.(set\s*\(\s*this\.conta\(\)\s*\+\s*1\s*\)|update\s*\()/]]);
+B('angular','La classe nascosta','Il componente deve potere essere usato come <app-menu>.','@Component({\n  select: "app-menu",\n  template: "<nav></nav>",\n})\nexport class Menu {}',['Guarda le proprietà del decoratore.','Un nome è incompleto.'],'@Component({\n  selector: "app-menu",\n  template: "<nav></nav>",\n})\nexport class Menu {}','La proprietà che dà il nome al tag è selector.',[['Usi selector: "app-menu"',/\bselector\s*:\s*["']app-menu["']/]]);
+B('angular','Il this dimenticato','saluta() deve restituire il nome della classe.','export class Utente {\n  nome = "Ivo";\n\n  saluta() {\n    return "Ciao " + nome;\n  }\n}',['Guarda dentro il metodo.','Le proprietà della classe si raggiungono in un modo preciso.'],'export class Utente {\n  nome = "Ivo";\n\n  saluta() {\n    return "Ciao " + this.nome;\n  }\n}','Dentro i metodi le proprietà si leggono con this.',[['Usi this.nome',/["']Ciao ["']\s*\+\s*this\.nome|\$\{\s*this\.nome\s*\}/]]);
+// ---------- PHP (controllo sul testo)
+B('php','Il punto e virgola','Il codice deve stampare Ciao e poi Mondo.','<?php\necho "Ciao"\necho "Mondo";',['Guarda la fine delle righe.','Manca un segno.'],'<?php\necho "Ciao";\necho "Mondo";','In PHP ogni istruzione termina con il punto e virgola.',[['La prima riga termina con ;',/echo\s+["']Ciao["']\s*;/],['Stampa anche Mondo',/echo\s+["']Mondo["']\s*;/]]);
+B('php','La variabile senza dollaro','Deve stampare il nome.','<?php\n$nome = "Lia";\necho nome;',['Guarda la riga di stampa.','Alla variabile manca il suo simbolo.'],'<?php\n$nome = "Lia";\necho $nome;','Le variabili PHP iniziano sempre con $.',[['Stampi $nome',/echo\s+\$nome\s*;/]]);
+B('php','Gli apici sbagliati','Deve stampare il valore di $citta nella frase.','<?php\n$citta = "Roma";\necho \'Vivo a $citta\';',['Guarda il tipo di virgolette.','Un tipo non sostituisce le variabili.'],'<?php\n$citta = "Roma";\necho "Vivo a $citta";','Solo le virgolette doppie sostituiscono le variabili dentro il testo.',[['La variabile viene sostituita',/echo\s+("Vivo a \{?\$citta\}?"|'Vivo a '\s*\.\s*\$citta)\s*;/]]);
+B('php','Il più che non unisce','Deve unire i due testi.','<?php\n$a = "Buon";\n$b = "giorno";\necho $a + $b;',['Guarda l\'operatore.','PHP unisce i testi con un altro simbolo.'],'<?php\n$a = "Buon";\n$b = "giorno";\necho $a . $b;','In PHP i testi si uniscono con il punto; il + è solo per i numeri.',[['Unisci con il punto',/echo\s+(\$a\s*\.\s*\$b|"\{?\$a\}?\{\$b\}")\s*;/]]);
+B('php','La chiave errata','Deve stampare l\'età dell\'utente.','<?php\n$utente = ["nome" => "Ugo", "eta" => 33];\necho $utente["età"];',['Confronta le chiavi.','La chiave deve essere identica.'],'<?php\n$utente = ["nome" => "Ugo", "eta" => 33];\necho $utente["eta"];','Le chiavi di un array devono coincidere carattere per carattere, accenti compresi.',[['Leggi la chiave eta',/echo\s+\$utente\[\s*["']eta["']\s*\]\s*;/]]);
+B('php','La funzione muta','doppio(4) deve restituire 8.','<?php\nfunction doppio($n) {\n  $n * 2;\n}\necho doppio(4);',['Guarda dentro la funzione.','Il risultato non esce.'],'<?php\nfunction doppio($n) {\n  return $n * 2;\n}\necho doppio(4);','Senza return la funzione restituisce null.',[['La funzione restituisce il doppio',/return\s+(\$n\s*\*\s*2|2\s*\*\s*\$n)\s*;/]]);
+B('php','Il ciclo di troppo','Deve stampare i tre elementi senza uscire dall\'array.','<?php\n$v = [1, 2, 3];\nfor ($i = 0; $i <= count($v); $i++) {\n  echo $v[$i];\n}',['Guarda la condizione.','Fa un giro in più.'],'<?php\n$v = [1, 2, 3];\nfor ($i = 0; $i < count($v); $i++) {\n  echo $v[$i];\n}','Con 3 elementi gli indici sono 0, 1 e 2: la condizione giusta è < count().',[['Il ciclo si ferma prima di count',/\$i\s*<\s*count\(\s*\$v\s*\)|foreach\s*\(\s*\$v\s+as/]]);
+B('php','Il confronto distratto','Solo se $voto è 10 deve stampare Ottimo.','<?php\n$voto = 6;\nif ($voto = 10) {\n  echo "Ottimo";\n}',['Guarda la condizione.','Un solo segno assegna.'],'<?php\n$voto = 6;\nif ($voto === 10) {\n  echo "Ottimo";\n}','= assegna, == e === confrontano.',[['Confronti senza assegnare',/if\s*\(\s*(\$voto\s*={2,3}\s*10|10\s*={2,3}\s*\$voto)\s*\)/]]);
+// ---------- Laravel (controllo sul testo)
+B('laravel','Il verbo sbagliato','La rotta deve ricevere l\'invio di un modulo.','Route::get(\'/contatti\', [ContattoController::class, \'salva\']);',['Guarda il metodo della rotta.','I moduli inviano con un altro verbo.'],'Route::post(\'/contatti\', [ContattoController::class, \'salva\']);','Per ricevere i dati di un modulo si usa Route::post.',[['Usi Route::post',/Route::post\s*\(\s*["']\/?contatti["']/]]);
+B('laravel','Il modulo senza gettone','Il modulo deve essere accettato da Laravel.','<form method="POST" action="/post">\n  <input name="titolo">\n  <button>Salva</button>\n</form>',['L\'invio dà errore 419.','Manca una direttiva di sicurezza.'],'<form method="POST" action="/post">\n  @csrf\n  <input name="titolo">\n  <button>Salva</button>\n</form>','@csrf aggiunge il gettone che protegge i moduli: senza, Laravel rifiuta la richiesta.',[['C\'è @csrf dentro il form',/<form[^>]*>[\s\S]*@csrf[\s\S]*<\/form>/]]);
+B('laravel','La variabile non passata','La vista deve ricevere $libri.','public function index()\n{\n  $libri = Libro::all();\n  return view(\'libri\');\n}',['La vista dice che $libri non esiste.','Guarda il return.'],'public function index()\n{\n  $libri = Libro::all();\n  return view(\'libri\', compact(\'libri\'));\n}','Le variabili del controller arrivano alla vista solo se le passi.',[['Passi libri alla vista',/view\s*\(\s*["']libri["']\s*,\s*(compact\s*\(\s*["']libri["']|\[\s*["']libri["']\s*=>)|->with\s*\(\s*["']libri["']/]]);
+B('laravel','Il campo bloccato','Si deve poter salvare il titolo con Post::create().','class Post extends Model\n{\n  protected $fillable = [];\n}',['create() rifiuta il campo.','La lista dei campi permessi è vuota.'],'class Post extends Model\n{\n  protected $fillable = [\'titolo\'];\n}','$fillable elenca i campi che si possono riempire in blocco.',[['titolo è in $fillable',/\$fillable\s*=\s*\[[^\]]*["']titolo["']/]]);
+B('laravel','La freccia sbagliata','La vista deve stampare il nome dell\'utente.','<p>{{ $utente.nome }}</p>',['Guarda come si legge il campo.','PHP non usa il punto per le proprietà.'],'<p>{{ $utente->nome }}</p>','In PHP le proprietà di un oggetto si leggono con ->.',[['Usi $utente->nome',/\{\{\s*\$utente->nome\s*\}\}/]]);
+B('laravel','La direttiva aperta','Il blocco condizionale deve essere completo.','@if ($post)\n  <h1>{{ $post->titolo }}</h1>',['Guarda la fine.','Una direttiva va chiusa.'],'@if ($post)\n  <h1>{{ $post->titolo }}</h1>\n@endif','Ogni @if di Blade si chiude con @endif.',[['C\'è @endif alla fine',/@if[\s\S]*@endif/]]);
+B('laravel','Il parametro fantasma','La rotta deve passare l\'id alla funzione.','Route::get(\'/post/id\', function ($id) {\n  return Post::find($id);\n});',['Guarda l\'indirizzo.','La parte variabile va racchiusa.'],'Route::get(\'/post/{id}\', function ($id) {\n  return Post::find($id);\n});','Le parti variabili di un indirizzo si scrivono tra graffe.',[['L\'indirizzo usa {id}',/["']\/post\/\{id\}["']/]]);
+B('laravel','La query a metà','Devono arrivare solo i post pubblicati.','$posts = Post::where(\'pubblicato\', true);\n\nforeach ($posts as $post) {\n  echo $post->titolo;\n}',['Guarda la prima riga.','La query è preparata ma non eseguita.'],'$posts = Post::where(\'pubblicato\', true)->get();\n\nforeach ($posts as $post) {\n  echo $post->titolo;\n}','where() costruisce la query; per ottenere i risultati serve get().',[['Esegui la query con get()',/where\([^;]*\)\s*->\s*get\(\)/]]);
+window.DEBUG=D;
 })();
 </script>
 <script>
@@ -2381,7 +2539,7 @@ function topic(id){
 function route(){
   const id=location.hash.slice(1);
   markTab(id);
-  if(id.startsWith('sfid')){showChallenge(id);scrollTo(0,0)}
+  if(id.startsWith('sfid')||id.startsWith('debug')){showChallenge(id);scrollTo(0,0)}
   else if(id.startsWith('pratiche')){showBest(id.slice(9));scrollTo(0,0)}
   else if(id==='colloquio'){showInterview();scrollTo(0,0)}
   else if(id==='editor'){showEditor();scrollTo(0,0)}
@@ -2409,6 +2567,12 @@ addEventListener('hashchange',route);route();
 })();
 </script>
 <style>
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border-radius:16px;padding:4px;margin:0 0 12px}
+.seg button{border:0;border-radius:12px;padding:10px;background:transparent;color:var(--tx);font-weight:700;cursor:pointer}
+.seg button.on{background:#312C51;box-shadow:inset 0 0 0 2px var(--ac)}
+.skip{margin-left:auto;background:transparent;border:1px solid var(--ln);color:var(--tx);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+</style>
+<style>
 .tabbar a i{height:24px;display:grid;place-items:center}
 .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .study{background:var(--card);color:var(--tx)}
@@ -2416,7 +2580,7 @@ addEventListener('hashchange',route);route();
 .study button{background:var(--ac);color:#312C51}
 .nextbtn{background:transparent!important;color:var(--tx)!important;border:2px solid var(--ln)!important}
 .upd button{border:1px solid var(--ln);color:var(--mu)}
-.try[data-go="sfide"],.try[data-home]{background:var(--card);color:var(--tx)}
+.try[data-go="sfide"],.try[data-go="sfide-debug"],.try[data-home]{background:var(--card);color:var(--tx)}
 .status{background:#2c2749;color:var(--mu)}
 .status button{background:var(--ac);color:#312C51;padding:9px 20px}
 .res.ok .toBest{background:var(--ac);border-color:var(--ac);color:#312C51}
