@@ -80,7 +80,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 17:05</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 17:15</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -1212,6 +1212,7 @@ invia() {
 ! Importa `ReactiveFormsModule`. Nelle versioni recenti esistono anche i Signal Forms.
 </script>
 
+<style>.tile .dot.logo{background:#fff;color:#312C51}.tile .dot.logo img{width:72%;height:72%;object-fit:contain}</style>
 <script>
 // Protezione dai cicli infiniti: aggiunge un controllo del tempo dentro for e while
 window.__guardRun=()=>{let s=0;window.__g=()=>{if(!s){s=Date.now();setTimeout(()=>{s=0})}if(Date.now()-s>1500)throw new Error('Ciclo infinito fermato: controlla la condizione del for o del while');return true}};
@@ -2334,6 +2335,9 @@ const count=id=>D[id].filter(c=>done[key(id,c)]).length;
 const app=document.getElementById('app');
 let openIdx=null,query='';
 
+// loghi ufficiali dalla raccolta Devicon; se non si caricano restano le sigle
+const LOGO={html:'html5',css:'css3',js:'javascript',ts:'typescript',php:'php',laravel:'laravel',react:'react',angular:'angular'};
+const logo=id=>`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${LOGO[id]}/${LOGO[id]}-original.svg`;
 function home(){
   const tot=T.reduce((a,t)=>a+D[t[0]].length,0),fatti=T.reduce((a,t)=>a+count(t[0]),0);
   app.removeAttribute('style');
@@ -2345,7 +2349,7 @@ function home(){
   const q=document.getElementById('q'),res=document.getElementById('res');
   const draw=()=>{
     query=q.value;const s=query.trim().toLowerCase();
-    if(!s){res.innerHTML='<h2 class="sec">Argomenti</h2><div class="tiles">'+T.map(([id,n,b])=>`<button class="tile" data-go="${id}" style="${sty(id)}" aria-label="${n}, ${count(id)} di ${D[id].length} studiati"><span class="dot" aria-hidden="true">${b}</span><span>${n}</span><span class="track"><i style="width:${100*count(id)/D[id].length}%"></i></span></button>`).join('')+'</div>';return}
+    if(!s){res.innerHTML='<h2 class="sec">Argomenti</h2><div class="tiles">'+T.map(([id,n,b])=>`<button class="tile" data-go="${id}" style="${sty(id)}" aria-label="${n}, ${count(id)} di ${D[id].length} studiati"><span class="dot logo" aria-hidden="true"><img src="${logo(id)}" alt="" onerror="this.parentNode.textContent='${b}'"></span><span>${n}</span><span class="track"><i style="width:${100*count(id)/D[id].length}%"></i></span></button>`).join('')+'</div>';return}
     const hits=[];T.forEach(([id,n])=>D[id].forEach((c,i)=>{if((c.t+' '+c.raw).toLowerCase().includes(s))hits.push(`<button class="hit" style="${sty(id)}" data-go="${id}" data-i="${i}">${esc(c.t)}<small>${n}</small></button>`)}));
     res.innerHTML=hits.join('')||'<p class="mu">Nessun risultato.</p>';
   };
