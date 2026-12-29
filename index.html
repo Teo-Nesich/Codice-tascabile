@@ -80,7 +80,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:35</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:45</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -1844,7 +1844,7 @@ input::placeholder,textarea::placeholder{color:var(--mu);opacity:.8}
 .bp :not(pre)>code{background:#312C51}
 </style>
 <nav class="tabbar" id="tabbar" aria-label="Sezioni">
-<a href="#" data-tab=""><i aria-hidden="true">⌂</i>Home</a><a href="#editor" data-tab="editor"><i aria-hidden="true">&lt;/&gt;</i>Editor</a><a href="#colloquio" data-tab="colloquio"><i aria-hidden="true">💼</i>Colloquio</a><a href="#pratiche" data-tab="pratiche"><i aria-hidden="true">★</i>Pratiche</a>
+<a href="#" data-tab=""><i aria-hidden="true">⌂</i>Home</a><a href="#editor" data-tab="editor"><i aria-hidden="true">&lt;/&gt;</i>Editor</a><a href="#sfide" data-tab="sfide"><i aria-hidden="true">🎯</i>Sfide</a><a href="#colloquio" data-tab="colloquio"><i aria-hidden="true">💼</i>Colloquio</a><a href="#pratiche" data-tab="pratiche"><i aria-hidden="true">★</i>Pratiche</a>
 </nav>
 <script type="text/plain" id="d-best">
 ## html
@@ -2060,8 +2060,135 @@ window.showBest=id=>{
   <button class="toBest" data-go="${k}">Ripassa ${NAMES[k]}</button>`;
   app.querySelector('.chips [aria-current]').scrollIntoView({block:'nearest',inline:'center'});
 };
-window.markTab=id=>{const cur=id.startsWith('pratiche')?'pratiche':['editor','colloquio'].includes(id)?id:'';
+window.markTab=id=>{const cur=id.startsWith('sfid')?'sfide':id.startsWith('pratiche')?'pratiche':['editor','colloquio'].includes(id)?id:'';
   document.querySelectorAll('#tabbar a').forEach(a=>a.dataset.tab===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+})();
+</script>
+<style>
+.tabbar{grid-template-columns:repeat(5,1fr);gap:2px}.tabbar a{font-size:11px}
+.lv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:18px;padding:12px 14px;margin:8px 0;cursor:pointer;font-weight:700}
+.lv i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#312C51;font-size:14px}
+.lv.done i{background:var(--ok);color:#312C51}
+.task{background:var(--card);border-radius:22px;padding:14px 16px}
+.task p{margin:6px 0 0}
+.hint{background:#F0C38E22;border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;margin:8px 0}
+.res{border-radius:20px;padding:14px 16px;margin:12px 0;border:2px solid var(--accent2);background:#F1AA9B1f}
+.res.ok{border-color:var(--ok);background:#9fd8a81f}
+.res ul{list-style:none;padding:0;margin:8px 0 0}
+.res pre,.task pre,.hint pre{background:#24203f;border-radius:10px;padding:10px 12px;margin-top:8px}
+.given{margin:10px 0}.given summary{cursor:pointer;color:var(--ac);font-weight:700}
+.given pre{background:#24203f;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:12.5px}
+#stage iframe{width:100%;height:220px;border:0;border-radius:16px;background:#fff;color-scheme:light;margin-top:10px}
+.ch textarea{font:16px/24px 'JetBrains Mono',ui-monospace,monospace}
+.ch .area{height:240px;min-height:0}
+</style>
+<script>
+(()=>{
+const S=(id,lang,title,task,start,hints,sol,test,html)=>({id,lang,title,task,start,hints,sol,test,html});
+const LANG={html:'HTML',css:'CSS',js:'JavaScript'};
+const P='<h1>Il mio sito</h1>';
+const C=[
+S('h1','html','Il tuo primo titolo','Crea un titolo grande con scritto Ciao.','',['Il titolo più grande è il tag h1.','Un tag si apre con <nome> e si chiude con </nome>.','Scrivi <h1>, poi la parola, poi </h1>.'],'<h1>Ciao</h1>',
+ d=>[['C\'è un titolo h1',!!d.querySelector('h1')],['Il titolo contiene "Ciao"',/ciao/i.test(d.querySelector('h1')?.textContent)]]),
+S('h2','html','Una parola importante','Scrivi un paragrafo e metti una parola in evidenza come importante.','',['Il paragrafo è il tag p.','Per le parti importanti c\'è il tag strong.','Il tag strong va dentro il p: <p>testo <strong>parola</strong></p>'],'<p>Studiare è <strong>utile</strong>.</p>',
+ d=>[['C\'è un paragrafo',!!d.querySelector('p')],['Dentro il paragrafo c\'è un <strong> con del testo',!!d.querySelector('p strong')?.textContent.trim()]]),
+S('h3','html','Lista della spesa','Crea un elenco puntato con almeno 3 cose da comprare.','',['L\'elenco puntato è il tag ul.','Ogni voce dell\'elenco è un tag li.','Apri <ul>, scrivi tre <li>...</li>, chiudi </ul>.'],'<ul>\n  <li>Pane</li>\n  <li>Latte</li>\n  <li>Uova</li>\n</ul>',
+ d=>[['C\'è un elenco ul',!!d.querySelector('ul')],['Ci sono almeno 3 voci li con del testo',[...d.querySelectorAll('ul > li')].filter(x=>x.textContent.trim()).length>=3]]),
+S('h4','html','Il tuo primo link','Crea un link che porta a un sito (l\'indirizzo inizia con https://).','',['Il link è il tag a.','La destinazione si scrive nell\'attributo href.','<a href="https://...">testo da toccare</a>'],'<a href="https://example.com">Vai al sito</a>',
+ d=>[['C\'è un link a',!!d.querySelector('a')],['href inizia con https://',/^https:\/\/.+/.test(d.querySelector('a')?.getAttribute('href'))],['Il link ha un testo',!!d.querySelector('a')?.textContent.trim()]]),
+S('h5','html','Immagine descritta','Inserisci un\'immagine chiamata gatto.jpg con la sua descrizione. Il file non esiste: va bene così.','',['Il tag è img e non si chiude.','src indica il file, alt lo descrive.','<img src="..." alt="...">'],'<img src="gatto.jpg" alt="Un gatto che dorme">',
+ d=>[['C\'è un\'immagine img',!!d.querySelector('img')],['src è gatto.jpg',d.querySelector('img')?.getAttribute('src')==='gatto.jpg'],['alt descrive l\'immagine',!!d.querySelector('img')?.getAttribute('alt')?.trim()]]),
+S('h6','html','Mini modulo','Crea un modulo con un\'etichetta collegata a un campo email e un pulsante.','<form>\n  \n</form>',['Servono label, input e button.','label si collega con for, che deve essere uguale all\'id del campo.','Il campo è <input type="email" id="email">'],'<form>\n  <label for="email">Email</label>\n  <input type="email" id="email">\n  <button>Invia</button>\n</form>',
+ d=>{const i=d.querySelector('form input[type=email]');return [['C\'è un campo email nel form',!!i],['Una label è collegata al campo',!!i&&i.labels.length>0],['C\'è un pulsante',!!d.querySelector('form button, form input[type=submit]')]]}),
+S('c1','css','Colora il titolo','Fai diventare rosso il titolo.','h1 {\n  \n}\n',['La proprietà per il colore del testo è color.','Il rosso in CSS si scrive red.','Dentro le graffe: color: red;'],'h1 {\n  color: red;\n}',
+ (d,L,cs)=>[['Il titolo è rosso',cs('h1').color==='rgb(255, 0, 0)']],P),
+S('c2','css','La scheda gialla','Dai alla scheda (classe card) uno sfondo giallo e 20px di spazio interno.','',['Una classe si seleziona con il punto: .card','Servono background e padding.','.card { background: ...; padding: ...; }'],'.card {\n  background: yellow;\n  padding: 20px;\n}',
+ (d,L,cs)=>[['Lo sfondo è giallo',cs('.card').backgroundColor==='rgb(255, 255, 0)'],['Lo spazio interno è 20px',cs('.card').paddingTop==='20px'&&cs('.card').paddingLeft==='20px']],'<div class="card">Sono una scheda</div>'),
+S('c3','css','Un bel pulsante','Rendi il pulsante blu, con il testo bianco e gli angoli arrotondati di 10px.','button {\n  \n}\n',['Sfondo: background. Testo: color.','Gli angoli si arrotondano con border-radius.','background: blue; color: white; border-radius: 10px;'],'button {\n  background: blue;\n  color: white;\n  border-radius: 10px;\n}',
+ (d,L,cs)=>[['Sfondo blu',cs('button').backgroundColor==='rgb(0, 0, 255)'],['Testo bianco',cs('button').color==='rgb(255, 255, 255)'],['Angoli di 10px',cs('button').borderTopLeftRadius==='10px']],'<button>Cliccami</button>'),
+S('c4','css','Testo al centro','Centra il paragrafo e scrivilo grande 20px.','',['Il selettore è p.','Le proprietà sono text-align e font-size.','text-align: center; font-size: 20px;'],'p {\n  text-align: center;\n  font-size: 20px;\n}',
+ (d,L,cs)=>[['Il testo è centrato',cs('p').textAlign==='center'],['La grandezza è 20px',cs('p').fontSize==='20px']],'<p>Ciao a tutti!</p>'),
+S('c5','css','Menu in fila','Metti le voci del menu una accanto all\'altra, distanziate di 10px.','.menu {\n  \n}\n',['Serve Flexbox sul contenitore.','display: flex mette i figli in fila.','La distanza si scrive con gap.'],'.menu {\n  display: flex;\n  gap: 10px;\n}',
+ (d,L,cs)=>[['Il menu usa Flexbox',cs('.menu').display==='flex'],['Le voci sono in riga',cs('.menu').flexDirection.startsWith('row')],['La distanza è 10px',cs('.menu').columnGap==='10px']],'<div class="menu"><span>Home</span><span>Corsi</span><span>Contatti</span></div>'),
+S('c6','css','Il quadrato al centro','Centra il quadrato dentro il contenitore, in orizzontale e in verticale.','.contenitore {\n  \n}\n',['Si lavora sul contenitore, non sul quadrato.','Attiva Flexbox con display: flex.','justify-content: center; e align-items: center;'],'.contenitore {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}',
+ d=>{const a=d.querySelector('.contenitore').getBoundingClientRect(),b=d.querySelector('.quadrato').getBoundingClientRect();return [['Centrato in orizzontale',Math.abs((a.left+a.right)-(b.left+b.right))<4],['Centrato in verticale',Math.abs((a.top+a.bottom)-(b.top+b.bottom))<4]]},'<style>.contenitore{height:180px;background:#eee}.quadrato{width:60px;height:60px;background:tomato}</style><div class="contenitore"><div class="quadrato"></div></div>'),
+S('j1','js','Saluta il mondo','Scrivi nella console la frase: Ciao mondo','',['Per scrivere in console c\'è console.log().','Il testo va tra virgolette.','console.log("...");'],'console.log("Ciao mondo");',
+ (d,L)=>[['La console mostra "Ciao mondo"',L.some(x=>x.trim().toLowerCase()==='ciao mondo')]]),
+S('j2','js','La somma','Completa la funzione somma: deve restituire la somma di due numeri.','function somma(a, b) {\n  \n}\n',['La funzione deve restituire un valore, non solo stamparlo.','La parola è return.','return a + b;'],'function somma(a, b) {\n  return a + b;\n}',
+ ()=>[['somma(2, 3) dà 5',typeof somma==='function'&&somma(2,3)===5],['somma(10, -4) dà 6',typeof somma==='function'&&somma(10,-4)===6]]),
+S('j3','js','Pari o dispari','Completa la funzione pari: deve dare true se il numero è pari, altrimenti false.','function pari(n) {\n  \n}\n',['L\'operatore % dà il resto di una divisione.','Un numero pari diviso per 2 ha resto 0.','return n % 2 === 0;'],'function pari(n) {\n  return n % 2 === 0;\n}',
+ ()=>[['pari(4) dà true',typeof pari==='function'&&pari(4)===true],['pari(7) dà false',typeof pari==='function'&&pari(7)===false],['pari(0) dà true',typeof pari==='function'&&pari(0)===true]]),
+S('j4','js','Conta fino a 5','Con un ciclo scrivi in console i numeri da 1 a 5.','',['Ti serve un ciclo for.','Parti da 1 e continua finché i è minore o uguale a 5.','for (let i = 1; i <= 5; i++) { console.log(i); }'],'for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}',
+ (d,L)=>[['La console mostra 1, 2, 3, 4, 5',L.join(',')==='1,2,3,4,5']]),
+S('j5','js','Il pulsante risponde','Quando si tocca il pulsante, il testo deve diventare: Cliccato!','const bottone = document.querySelector("#bottone");\nconst testo = document.querySelector("#testo");\n\n',['Devi ascoltare l\'evento click sul pulsante.','Si usa bottone.addEventListener("click", ...).','Dentro la funzione: testo.textContent = "Cliccato!";'],'const bottone = document.querySelector("#bottone");\nconst testo = document.querySelector("#testo");\n\nbottone.addEventListener("click", () => {\n  testo.textContent = "Cliccato!";\n});',
+ d=>{const t=d.querySelector('#testo'),before=t.textContent;d.querySelector('#bottone').click();return [['Prima del tocco il testo non cambia',before!=='Cliccato!'],['Dopo il tocco il testo è "Cliccato!"',t.textContent==='Cliccato!']]},'<button id="bottone">Toccami</button><p id="testo">In attesa</p>'),
+S('j6','js','Il contapunti','Ogni tocco sul pulsante deve aumentare di 1 il numero.','const bottone = document.querySelector("#bottone");\nconst numero = document.querySelector("#numero");\nlet punti = 0;\n\n',['Ascolta il click come nella sfida precedente.','A ogni click aumenta la variabile con punti++.','Poi mostra il valore: numero.textContent = punti;'],'const bottone = document.querySelector("#bottone");\nconst numero = document.querySelector("#numero");\nlet punti = 0;\n\nbottone.addEventListener("click", () => {\n  punti++;\n  numero.textContent = punti;\n});',
+ d=>{const b=d.querySelector('#bottone'),n=d.querySelector('#numero');b.click();const a=n.textContent;b.click();b.click();return [['Dopo un tocco mostra 1',a==='1'],['Dopo tre tocchi mostra 3',n.textContent==='3']]},'<button id="bottone">+1</button><p id="numero">0</p>'),
+S('j7','js','Il più grande','Completa la funzione: deve restituire il numero più grande della lista.','function massimo(lista) {\n  \n}\n',['Puoi scorrere la lista tenendo da parte il più grande visto finora.','Oppure usa Math.max, che vuole i numeri separati.','Lo spread li separa: return Math.max(...lista);'],'function massimo(lista) {\n  return Math.max(...lista);\n}',
+ ()=>[['massimo([3, 9, 2]) dà 9',typeof massimo==='function'&&massimo([3,9,2])===9],['Funziona anche con numeri negativi',typeof massimo==='function'&&massimo([-8,-2,-5])===-2]])
+];
+window.CHALLENGES=C;
+const $=id=>document.getElementById(id);
+let done={},codes={},token=0,timer=0;
+try{done=JSON.parse(localStorage.getItem('codice-sfide'))||{};codes=JSON.parse(localStorage.getItem('codice-sfide-codice'))||{}}catch(e){}
+const store=()=>{try{localStorage.setItem('codice-sfide',JSON.stringify(done));localStorage.setItem('codice-sfide-codice',JSON.stringify(codes))}catch(e){}};
+function list(){
+  const n=C.filter(c=>done[c.id]).length,next=C.find(c=>!done[c.id]);
+  $('app').innerHTML=`<div class="brandrow"><h1><small>Impara scrivendo</small>Sfide di codice</h1></div>
+  <section class="study">Sfide superate<b>${n} / ${C.length}</b><div class="line"><i style="width:${100*n/C.length}%"></i></div>${next?`<button data-go="sfida-${next.id}">${n?'Prossima sfida':'Inizia'}: ${next.title}</button>`:'Le hai superate tutte, bravo!'}</section>`+
+  Object.entries(LANG).map(([k,name])=>`<h2 class="sec">${name}</h2>`+C.filter(c=>c.lang===k).map((c,i)=>`<button class="lv ${done[c.id]?'done':''}" data-go="sfida-${c.id}"><i>${done[c.id]?'✓':i+1}</i>${c.title}</button>`).join('')).join('');
+}
+function play(c){
+  let used=0;const next=C[C.indexOf(c)+1];
+  $('app').innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><button class="try" data-go="sfide" style="font-size:14px;padding:7px 14px">← Sfide</button><b>${LANG[c.lang]}</b></div>
+  <div class="ch"><div class="task"><h2 style="margin:0">${esc(c.title)}</h2><p>${esc(c.task)}</p></div>
+  ${c.html&&c.lang!=='html'?`<details class="given" style="background:none;border:0"><summary style="padding:8px 0">Vedi l'HTML già pronto</summary><pre><code>${hlCode(c.html.replace(/<style>.*<\/style>/,'').replace(/></g,'>\n<'))}</code></pre></details>`:''}
+  <div class="vs"><div class="vtabs"><button class="on">${{html:'index.html',css:'style.css',js:'script.js'}[c.lang]}</button></div>
+  <div class="area"><div class="gut" id="cgut"></div><div class="stack"><pre aria-hidden="true" id="cpaint"></pre><textarea id="csrc" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Il tuo codice"></textarea></div></div>
+  <div class="keys" id="ckeys"></div><div class="status"><span>Scrivi e poi controlla</span><button id="check">✓ Controlla</button></div></div>
+  <div class="tools"><button id="help">💡 Suggerimento (${c.hints.length})</button><button id="reset">Ricomincia</button></div>
+  <div id="hints"></div><div id="result" role="status"></div><div id="stage"></div></div>`;
+  const src=$('csrc'),sync=()=>{$('cpaint').scrollTop=src.scrollTop;$('cpaint').scrollLeft=src.scrollLeft;$('cgut').scrollTop=src.scrollTop};
+  const draw=()=>{$('cpaint').innerHTML=hlCode(src.value)+'\n\n';$('cgut').textContent=src.value.split('\n').map((_,i)=>i+1).join('\n')+'\n\n';sync()};
+  const changed=()=>{codes[c.id]=src.value;store();draw()};
+  const insert=(t,back=0)=>{src.setRangeText(t,src.selectionStart,src.selectionEnd,'end');if(back)src.selectionStart=src.selectionEnd=src.selectionEnd-back;changed()};
+  src.value=codes[c.id]??c.start;draw();src.oninput=changed;src.onscroll=sync;
+  src.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();insert('  ')}};
+  $('ckeys').innerHTML=['Tab','< >','/','{ }','( )','=','"',';',':','.','#','%','+','=>'].map(k=>`<button data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  $('ckeys').onpointerdown=e=>e.preventDefault();
+  $('ckeys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='Tab')insert('  ');else if(k.length===3&&k[1]===' ')insert(k[0]+k[2],1);else insert(k)};
+  $('help').onclick=()=>{
+    const b=$('help');
+    if(used<c.hints.length){$('hints').insertAdjacentHTML('beforeend',`<div class="hint"><b>Suggerimento ${used+1}.</b> ${esc(c.hints[used])}</div>`);used++;b.textContent=used<c.hints.length?`💡 Suggerimento (${c.hints.length-used})`:'👀 Mostra la soluzione'}
+    else{$('hints').insertAdjacentHTML('beforeend',`<div class="hint"><b>Soluzione.</b> Leggila, poi prova a riscriverla da solo.<pre><code>${hlCode(c.sol)}</code></pre></div>`);b.remove()}
+  };
+  $('reset').onclick=()=>{src.value=c.start;changed();$('result').innerHTML=$('stage').innerHTML=''};
+  $('check').onclick=()=>run(c,src.value,next);
+}
+function show(results,error,c,next){
+  const ok=!error&&results.length&&results.every(r=>r[1]);
+  if(ok){done[c.id]=true;store()}
+  $('result').innerHTML=`<div class="res ${ok?'ok':''}"><b>${ok?'🎉 Corretto! Sfida superata.':'❌ Non ancora. Guarda cosa manca:'}</b><ul>${results.map(r=>`<li>${r[1]?'✅':'❌'} ${esc(r[0])}</li>`).join('')}</ul>${error?`<p>Errore nel codice: <code>${esc(error)}</code><br>Controlla parentesi e virgolette.</p>`:''}${ok&&next?`<button class="toBest" data-go="sfida-${next.id}">Prossima sfida: ${esc(next.title)}</button>`:ok?'<button class="toBest" data-go="sfide">Torna alle sfide</button>':'<p>Correggi e controlla di nuovo, oppure chiedi un suggerimento.</p>'}</div>`;
+  $('result').scrollIntoView({block:'nearest'});
+}
+function run(c,code,next){
+  const t=String(++token),stage=$('stage');clearTimeout(timer);
+  stage.innerHTML='<iframe sandbox="allow-scripts" title="Anteprima"></iframe>';
+  const O='<scr'+'ipt>',E='<\/scr'+'ipt>';
+  let fn=c.test.toString();
+  const harness=O+`(()=>{const L=[];let err="";console.log=(...a)=>L.push(a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" "));onerror=m=>{err=err||String(m)};addEventListener("load",()=>setTimeout(()=>{let r=[];try{r=(${fn})(document,L,s=>getComputedStyle(document.querySelector(s)))}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")},30))})()`+E;
+  const user=c.lang==='html'?code:c.lang==='css'?(c.html||'')+'<style>'+code+'</style>':(c.html||'')+O+code.replace(/<\/script/gi,'<\\/script')+'\n'+E;
+  stage.firstChild.srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif">'+harness+user;
+  stage.firstChild.dataset.t=t;
+  onResult=d=>{clearTimeout(timer);show(d.r,d.err,c,next)};
+  timer=setTimeout(()=>{if($('stage')===stage)show([],'il codice non risponde',c,next)},4000);
+}
+let onResult=null;
+addEventListener('message',e=>{const f=document.querySelector('#stage iframe');if(f&&e.source===f.contentWindow&&e.data?.sfida===f.dataset.t&&onResult)onResult(e.data)});
+window.showChallenge=hash=>{
+  $('app').removeAttribute('style');clearTimeout(timer);
+  const c=C.find(c=>'sfida-'+c.id===hash);c?play(c):list();
+};
 })();
 </script>
 <script>
@@ -2134,7 +2261,8 @@ function topic(id){
 function route(){
   const id=location.hash.slice(1);
   markTab(id);
-  if(id.startsWith('pratiche')){showBest(id.slice(9));scrollTo(0,0)}
+  if(id.startsWith('sfid')){showChallenge(id);scrollTo(0,0)}
+  else if(id.startsWith('pratiche')){showBest(id.slice(9));scrollTo(0,0)}
   else if(id==='colloquio'){showInterview();scrollTo(0,0)}
   else if(id==='editor'){showEditor();scrollTo(0,0)}
   else if(D[id]){topic(id);scrollTo(0,0);if(openIdx!==null){const d=app.querySelector(`details[data-k="${openIdx}"]`);if(d){d.open=true;d.scrollIntoView()}openIdx=null}}
