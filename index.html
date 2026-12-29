@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Codice Tascabile — ripasso di programmazione</title>
 <meta name="claude:search" content="App in italiano per studiare programmazione web: HTML, CSS, JavaScript, TypeScript, PHP, Laravel, React e Angular. Per ogni argomento ci sono i concetti principali riassunti con esempi di codice semplici, ricerca, segno di avanzamento e pulsante copia. Ha anche un editor di codice in stile VS Code per provare gli esempi.">
-<meta name="theme-color" content="#3b3fbf">
+<meta name="theme-color" content="#312C51">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Codice Tascabile">
@@ -14,8 +14,7 @@
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
-:root{--bg:#eef0f8;--card:#fff;--ln:#d9dcea;--tx:#171a33;--mu:#5b607d;--ac:#3b3fbf;--ok:#1f8a5b;--code:#171a23;--codetx:#e6e8ef}
-@media (prefers-color-scheme:dark){:root{--bg:#11132a;--card:#1a1d3a;--ln:#2e3258;--tx:#eef0ff;--mu:#a3a8cc;--ac:#9ea2ff;--ok:#54c791;--code:#0a0c11}}
+:root{--bg:#312C51;--card:#48426D;--ln:#635c8c;--tx:#fff7ef;--mu:#d3cde8;--ac:#F0C38E;--ok:#9fd8a8;--code:#24203f;--codetx:#f3f0ff;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Figtree,system-ui,sans-serif}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
@@ -62,10 +61,10 @@ details.done summary .n::after{content:'✓';font-size:16px}
 .body{padding:0 16px 16px}
 .body p{margin:10px 0}.body ul{padding-left:20px;margin:10px 0}.body li::marker{color:var(--mu)}
 :not(pre)>code{background:var(--bg);border-radius:6px;padding:1px 5px;font:.84em 'JetBrains Mono',monospace;overflow-wrap:anywhere}
-.code{margin:14px 0;background:#191c38;border-radius:14px;overflow:hidden;border-top:5px solid var(--c)}
+.code{margin:14px 0;background:#24203f;border-radius:14px;overflow:hidden;border-top:5px solid var(--c)}
 .cbar{display:flex;justify-content:flex-end;padding:8px 8px 0}
 pre{color:#e8eaff;padding:6px 14px 16px;overflow-x:auto;font:13px/1.65 'JetBrains Mono',ui-monospace,monospace;margin:0;tab-size:2}
-.copy{background:#2d3158;color:#e8eaff;border:0;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer}
+.copy{background:#48426D;color:#e8eaff;border:0;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer}
 .tk-c{color:#8d93bd;font-style:italic}.tk-s{color:#a8e58c}.tk-k{color:#ff9ac1}.tk-n{color:#ffc978}.tk-v{color:#8fd6ff}.tk-t{color:#7fe3d4}
 .tip{background:color-mix(in srgb,var(--c) 13%,var(--card));border-radius:4px 14px 14px 14px;padding:12px 14px;margin-top:12px;font-size:15px}
 .mark{width:100%;margin-top:14px;padding:12px;border-radius:99px;border:2px solid var(--ln);background:transparent;cursor:pointer;font-weight:700}
@@ -81,7 +80,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:22</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:35</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -1214,12 +1213,12 @@ invia() {
 </script>
 
 <style>
-.openEd{width:100%;margin-top:14px;padding:14px;border-radius:14px;border:0;background:#1e1e1e;color:#fff;font:700 15px 'JetBrains Mono',monospace;cursor:pointer;border-left:6px solid #007acc;text-align:left}
-.try{background:#007acc;color:#fff;border:0;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer;margin-right:6px}
-.vs{background:#1e1e1e;color:#d4d4d4;border-radius:12px;overflow:hidden;margin-top:10px}
-.vtabs{display:flex;background:#252526;overflow-x:auto}
-.vtabs button{background:#2d2d2d;color:#a0a0a0;border:0;border-top:2px solid transparent;padding:9px 14px;font:13px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap}
-.vtabs button.on{background:#1e1e1e;color:#fff;border-top-color:#007acc}
+.openEd{width:100%;margin-top:14px;padding:14px;border-radius:14px;border:0;background:#24203f;color:#fff;font:700 15px 'JetBrains Mono',monospace;cursor:pointer;border-left:6px solid #F0C38E;text-align:left}
+.try{background:#F0C38E;color:#312C51;border:0;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer;margin-right:6px}
+.vs{background:#24203f;color:#d4d4d4;border-radius:12px;overflow:hidden;margin-top:10px}
+.vtabs{display:flex;background:#2c2749;overflow-x:auto}
+.vtabs button{background:#35305a;color:#a0a0a0;border:0;border-top:2px solid transparent;padding:9px 14px;font:13px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap}
+.vtabs button.on{background:#24203f;color:#fff;border-top-color:#F0C38E}
 .area{display:flex;height:min(46vh,380px);min-height:240px}
 .gut{padding:10px 8px;text-align:right;color:#858585;overflow:hidden;min-width:38px}
 .gut,.area pre,.area textarea{font:16px/24px 'JetBrains Mono',ui-monospace,monospace;font-variant-ligatures:none;white-space:pre;letter-spacing:0}
@@ -1227,15 +1226,15 @@ invia() {
 .stack pre,.stack textarea{position:absolute;inset:0;margin:0;padding:10px;border:0;overflow:auto;tab-size:2}
 .stack pre{pointer-events:none;overflow:hidden;color:#d4d4d4;border-radius:0}
 .stack textarea{width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:#fff;outline:0}
-.keys{display:flex;gap:4px;overflow-x:auto;background:#252526;padding:6px}
-.keys button{flex:none;min-width:36px;padding:7px;background:#3c3c3c;color:#fff;border:0;border-radius:6px;font:15px 'JetBrains Mono',monospace}
-.status{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#007acc;color:#fff;padding:6px 10px;font-size:13px}
-.status button{background:#fff;color:#005a99;border:0;border-radius:6px;padding:6px 16px;font-weight:700;cursor:pointer}
+.keys{display:flex;gap:4px;overflow-x:auto;background:#2c2749;padding:6px}
+.keys button{flex:none;min-width:36px;padding:7px;background:#48426D;color:#fff;border:0;border-radius:6px;font:15px 'JetBrains Mono',monospace}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#F0C38E;color:#312C51;padding:6px 10px;font-size:13px}
+.status button{background:#312C51;color:#fff;border:0;border-radius:6px;padding:6px 16px;font-weight:700;cursor:pointer}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tools button,.tools a{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none}
 .out h3{margin:16px 0 6px;font-size:15px}
 .out iframe{width:100%;height:280px;border:1px solid var(--ln);border-radius:12px;background:#fff}
-#log{background:#1e1e1e;color:#d4d4d4;border-radius:12px;padding:10px 12px;min-height:60px;font:13px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#log{background:#24203f;color:#d4d4d4;border-radius:12px;padding:10px 12px;min-height:60px;font:13px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 #log .err{color:#f48771}#log .hint{color:#8d93bd}
 </style>
 <script>
@@ -1343,14 +1342,14 @@ addEventListener('message',e=>{
 .bub.me:empty{display:none}
 .bub.model{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1px solid var(--ok)}
 .bub :not(pre)>code{font:.86em 'JetBrains Mono',monospace;background:var(--bg);border-radius:6px;padding:1px 5px}
-.bub pre{background:#191c38;border-radius:10px;padding:10px 12px;margin-top:8px}
+.bub pre{background:#24203f;border-radius:10px;padding:10px 12px;margin-top:8px}
 .iv textarea{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--ln);background:var(--card);color:var(--tx);padding:12px;font:16px/1.5 Figtree,system-ui,sans-serif}
 .big{display:block;width:100%;margin:8px 0;padding:14px;border-radius:16px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-weight:700;text-align:left;cursor:pointer}
 .big small{display:block;font-weight:400;color:var(--mu)}
 .big.go{background:var(--ac);border-color:var(--ac);color:var(--bg);text-align:center}
 .rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .rate .big{text-align:center;font-size:14px;padding:12px 4px}
-.ex{margin:10px 0;background:#191c38;color:#e8eaff;border-radius:14px;padding:10px 14px}
+.ex{margin:10px 0;background:#24203f;color:#e8eaff;border-radius:14px;padding:10px 14px}
 .ex b{font-size:14px;color:#a3a8ff}
 .ex pre{padding:8px 0 4px;overflow-x:auto}
 .pick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -1809,10 +1808,266 @@ document.getElementById('app').addEventListener('click',e=>{
 });
 })();
 </script>
+<style>
+:root{--accent2:#F1AA9B;--deep:#3b355f}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+input[type=search]{background:var(--card);border-color:transparent;color:var(--tx)}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:.8}
+.brandrow{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 12px}
+.brandrow h1{font-size:26px;margin:0;line-height:1.1}
+.brandrow h1 small{display:block;font:400 15px Figtree,system-ui,sans-serif;color:var(--ac)}
+.study{background:var(--ac);color:#312C51;border-radius:28px;padding:18px;box-shadow:0 14px 28px #0003}
+.study b{display:block;font:800 40px/1.1 'Bricolage Grotesque',system-ui,sans-serif}
+.study .line{height:8px;border-radius:8px;background:#312c5133;margin:10px 0 14px;overflow:hidden}
+.study .line i{display:block;height:100%;background:#312C51}
+.study button{background:#48426D;color:#fff;border:0;border-radius:14px;padding:11px 18px;font-weight:700;cursor:pointer;box-shadow:0 8px 16px #312c5155}
+.sec{font-size:15px;margin:18px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--card);border:0;border-radius:20px;padding:10px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:0}
+.tile:active{transform:scale(.95)}
+.tile .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#312C51;font:700 13px 'JetBrains Mono',monospace}
+.tile span:nth-child(2){font-size:11.5px;font-weight:700;white-space:nowrap}
+.tile .track{width:70%;margin:0;height:4px;background:#ffffff26}.tile .track i{display:block;height:100%;background:var(--c)}
+.tabbar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#48426D;border-radius:24px;padding:6px;box-shadow:0 10px 30px #0006;z-index:20}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:18px;color:var(--mu);text-decoration:none;font-size:11.5px;font-weight:700}
+.tabbar a i{font-style:normal;font-size:18px;line-height:1.2}
+.tabbar a[aria-current=page]{background:var(--ac);color:#312C51}
+.toBest{width:100%;margin:12px 0 2px;padding:12px;border-radius:16px;border:2px solid var(--accent2);background:transparent;color:var(--accent2);font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:8px}
+.chips a{flex:none;padding:7px 14px;border-radius:99px;background:var(--card);color:var(--tx);text-decoration:none;font-weight:700;font-size:14px}
+.chips a[aria-current=page]{background:var(--ac);color:#312C51}
+.bp{background:var(--card);border-radius:22px;padding:14px;margin:10px 0}
+.bp h3{margin:0;font-size:17px}.bp p{margin:4px 0 10px;color:var(--mu);font-size:14.5px}
+.bp div{font-size:13px;font-weight:700;margin-top:8px}
+.bp pre{margin-top:4px;border-radius:12px;padding:10px 12px;background:#2a2547;border-left:4px solid #9fd8a8}
+.bp pre.no{border-left-color:var(--accent2);opacity:.85}
+.bp :not(pre)>code{background:#312C51}
+</style>
+<nav class="tabbar" id="tabbar" aria-label="Sezioni">
+<a href="#" data-tab=""><i aria-hidden="true">⌂</i>Home</a><a href="#editor" data-tab="editor"><i aria-hidden="true">&lt;/&gt;</i>Editor</a><a href="#colloquio" data-tab="colloquio"><i aria-hidden="true">💼</i>Colloquio</a><a href="#pratiche" data-tab="pratiche"><i aria-hidden="true">★</i>Pratiche</a>
+</nav>
+<script type="text/plain" id="d-best">
+## html
+T| Usa tag semantici
+D| Il nome del tag spiega a cosa serve quella parte.
+G| <nav>...</nav>
+G| <main>...</main>
+B| <div class="menu">...</div>
+B| <div class="contenuto">...</div>
+T| Descrivi sempre le immagini
+D| Chi non vede l'immagine deve sapere cosa mostra. Se è solo decorativa, lascia `alt=""`.
+G| <img src="torta.jpg" alt="Torta al cioccolato">
+B| <img src="torta.jpg">
+T| Collega ogni label al suo campo
+D| Il campo diventa più facile da toccare e accessibile.
+G| <label for="email">Email</label>
+G| <input id="email" type="email" name="email">
+B| Email <input type="text">
+T| Un solo h1 e titoli in ordine
+D| I titoli sono l'indice della pagina.
+G| <h1>Ricette</h1>
+G| <h2>Dolci</h2>
+B| <h1>Ricette</h1>
+B| <h4>Dolci</h4>
+T| Indica lingua e viewport
+D| Aiuta i lettori di schermo e rende la pagina leggibile sul telefono.
+G| <html lang="it">
+G| <meta name="viewport" content="width=device-width, initial-scale=1">
+B| <html>
+## css
+T| Usa le classi per dare stile
+D| Sono riutilizzabili e facili da sovrascrivere.
+G| .btn-primario { background: tomato; }
+B| #bottone1 { background: tomato !important; }
+T| Attiva border-box
+D| Le misure diventano prevedibili.
+G| * { box-sizing: border-box; }
+B| .box { width: 260px; /* poi sottrai padding a mano */ }
+T| Salva i colori nelle variabili
+D| Cambi il tema da un punto solo.
+G| :root { --accento: #F0C38E; }
+G| .btn { background: var(--accento); }
+B| .btn { background: #F0C38E; }
+B| .tag { background: #F0C38E; }
+T| Parti dal telefono
+D| Scrivi lo stile base per lo schermo piccolo e aggiungi il resto.
+G| .lista { display: grid; }
+G| @media (min-width: 768px) { .lista { grid-template-columns: 1fr 1fr; } }
+B| .lista { width: 1200px; }
+T| Preferisci unità relative per il testo
+D| Rispettano la dimensione scelta dall'utente.
+G| body { font-size: 1rem; }
+B| body { font-size: 11px; }
+## js
+T| Usa const, poi let
+D| Si capisce subito cosa può cambiare.
+G| const iva = 0.22;
+G| let totale = 0;
+B| var iva = 0.22;
+T| Confronta con ===
+D| Eviti conversioni di tipo a sorpresa.
+G| if (voto === 10) {}
+B| if (voto == "10") {}
+T| Dai nomi chiari
+D| Il codice si legge come una frase.
+G| const prezzoTotale = prezzo * quantita;
+B| const x = p * q;
+T| Gestisci gli errori nelle richieste
+D| La rete può sempre fallire.
+G| try {
+G|   const res = await fetch(url);
+G|   if (!res.ok) throw new Error(res.status);
+G| } catch (e) { mostraErrore(); }
+B| const res = await fetch(url);
+T| Inserisci il testo con textContent
+D| Il testo dell'utente non viene eseguito come codice.
+G| out.textContent = commento;
+B| out.innerHTML = commento;
+T| Non modificare i dati originali
+D| Meno sorprese in altre parti del programma.
+G| const nuovi = [...voti, 8];
+B| voti.push(8);
+## ts
+T| Attiva la modalità strict
+D| Trova molti più errori.
+G| { "compilerOptions": { "strict": true } }
+B| { "compilerOptions": { "strict": false } }
+T| Evita any
+D| Con any perdi i controlli.
+G| function leggi(dato: unknown) {}
+B| function leggi(dato: any) {}
+T| Lascia dedurre i tipi ovvi
+D| Meno codice, stessa sicurezza.
+G| const nome = "Ada";
+B| const nome: string = "Ada";
+T| Dai un nome alle forme dei dati
+D| Le definisci una volta e le riusi.
+G| interface Utente { id: number; nome: string }
+G| function mostra(u: Utente) {}
+B| function mostra(u: { id: number; nome: string }) {}
+T| Usa union al posto di testi liberi
+D| I refusi diventano errori visibili.
+G| type Stato = "attesa" | "pagato";
+B| let stato: string;
+## php
+T| Usa query preparate
+D| Proteggono dalla SQL injection.
+G| $q = $pdo->prepare("SELECT * FROM utenti WHERE id = ?");
+G| $q->execute([$id]);
+B| $pdo->query("SELECT * FROM utenti WHERE id = $id");
+T| Proteggi ciò che stampi
+D| Eviti che qualcuno inserisca script.
+G| echo htmlspecialchars($commento);
+B| echo $commento;
+T| Salva solo l'hash delle password
+D| Se il database viene rubato, le password non sono leggibili.
+G| $hash = password_hash($password, PASSWORD_DEFAULT);
+B| $hash = md5($password);
+T| Dichiara i tipi
+D| Gli errori emergono subito.
+G| function totale(float $prezzo, int $pezzi): float {}
+B| function totale($prezzo, $pezzi) {}
+T| Controlla i dati in arrivo
+D| Non fidarti mai di quello che manda il browser.
+G| $email = filter_input(INPUT_POST, "email", FILTER_VALIDATE_EMAIL);
+B| $email = $_POST["email"];
+## laravel
+T| Tieni leggere le rotte
+D| La logica sta nei controller.
+G| Route::get('/posts', [PostController::class, 'index']);
+B| Route::get('/posts', function () { /* 50 righe */ });
+T| Valida con una Form Request
+D| Il controller resta pulito.
+G| public function store(StorePostRequest $request) {
+G|     Post::create($request->validated());
+G| }
+B| Post::create($request->all());
+T| Carica in anticipo le relazioni
+D| Eviti il problema N+1.
+G| $posts = Post::with('user')->get();
+B| $posts = Post::all(); // poi $post->user nel ciclo
+T| Leggi .env solo nella configurazione
+D| Con la configurazione in cache, env() altrove non funziona.
+G| config('services.mappe.key')
+B| env('MAPPE_KEY') // dentro un controller
+T| Usa i nomi delle rotte
+D| Se cambia l'indirizzo, i link restano validi.
+G| <a href="{{ route('posts.show', $post) }}">Leggi</a>
+B| <a href="/posts/{{ $post->id }}">Leggi</a>
+## react
+T| Componenti piccoli
+D| Ognuno fa una cosa sola ed è riutilizzabile.
+G| <Intestazione />
+G| <ListaProdotti />
+B| function App() { /* 500 righe */ }
+T| Non modificare lo state direttamente
+D| React si accorge solo dei nuovi valori.
+G| setLista([...lista, nuovo]);
+B| lista.push(nuovo);
+T| Usa key stabili
+D| React riconosce gli elementi giusti.
+G| <li key={utente.id}>
+B| <li key={Math.random()}>
+T| Calcola invece di duplicare lo state
+D| Due copie dello stesso dato prima o poi non coincidono.
+G| const totale = prezzi.reduce((a, b) => a + b, 0);
+B| const [totale, setTotale] = useState(0);
+B| useEffect(() => setTotale(somma(prezzi)), [prezzi]);
+T| Pulisci gli effect
+D| Eviti timer e ascoltatori dimenticati.
+G| useEffect(() => {
+G|   const id = setInterval(tic, 1000);
+G|   return () => clearInterval(id);
+G| }, []);
+B| useEffect(() => { setInterval(tic, 1000); }, []);
+## angular
+T| Usa i signals per lo stato
+D| Angular aggiorna solo ciò che cambia.
+G| conta = signal(0);
+B| conta = 0; // aggiornato da un timer senza avvisare nessuno
+T| Metti la logica nei servizi
+D| I componenti si occupano della grafica.
+G| private utenti = inject(UtentiService);
+B| private http = inject(HttpClient); // query e calcoli nel componente
+T| Usa track con un id
+D| La lista si aggiorna in modo efficiente.
+G| @for (u of utenti(); track u.id) {}
+B| @for (u of utenti(); track $index) {}
+T| Carica le pagine solo quando servono
+D| L'app parte più velocemente.
+G| { path: "admin", loadComponent: () => import("./admin").then(m => m.Admin) }
+B| { path: "admin", component: Admin }
+T| Tipizza le risposte HTTP
+D| L'editor ti aiuta e scopri prima gli errori.
+G| this.http.get<Utente[]>("/api/utenti")
+B| this.http.get<any>("/api/utenti")
+</script>
+<script>
+(()=>{
+const NAMES={html:'HTML',css:'CSS',js:'JavaScript',ts:'TypeScript',php:'PHP',laravel:'Laravel',react:'React',angular:'Angular'};
+const B={};let t,x;
+for(const l of document.getElementById('d-best').textContent.split('\n')){
+  if(l.startsWith('## ')){t=l.slice(3);B[t]=[];continue}
+  const k=l.slice(0,2),v=l.slice(3);
+  if(k==='T|'){x={t:v,d:'',g:[],b:[]};B[t].push(x)}else if(k==='D|')x.d=v;else if(k==='G|')x.g.push(v);else if(k==='B|')x.b.push(v);
+}
+const fmt=s=>s.split(/(`[^`]+`)/).map(p=>p[0]==='`'?'<code>'+esc(p.slice(1,-1))+'</code>':esc(p)).join('');
+window.showBest=id=>{
+  const app=document.getElementById('app'),k=B[id]?id:'html';app.removeAttribute('style');
+  app.innerHTML=`<div class="brandrow"><h1><small>Come scrivere bene</small>Buone pratiche</h1></div>
+  <div class="chips">${Object.entries(NAMES).map(([i,n])=>`<a href="#pratiche-${i}" ${i===k?'aria-current="page"':''}>${n}</a>`).join('')}</div>
+  ${B[k].map(p=>`<article class="bp"><h3>${esc(p.t)}</h3><p>${fmt(p.d)}</p><div>✅ Fai così</div><pre><code>${hlCode(p.g.join('\n'))}</code></pre><div>🚫 Evita</div><pre class="no"><code>${hlCode(p.b.join('\n'))}</code></pre></article>`).join('')}
+  <button class="toBest" data-go="${k}">Ripassa ${NAMES[k]}</button>`;
+  app.querySelector('.chips [aria-current]').scrollIntoView({block:'nearest',inline:'center'});
+};
+window.markTab=id=>{const cur=id.startsWith('pratiche')?'pratiche':['editor','colloquio'].includes(id)?id:'';
+  document.querySelectorAll('#tabbar a').forEach(a=>a.dataset.tab===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+})();
+</script>
 <script>
 (()=>{
 const T=[['html','HTML','HTML','#d9532c','La struttura delle pagine'],['css','CSS','CSS','#2a6fd6','Stile e layout'],['js','JavaScript','JS','#9a7b00','La logica nel browser'],['ts','TypeScript','TS','#2f74c0','JavaScript con i tipi'],['php','PHP','PHP','#66699f','Il linguaggio lato server'],['laravel','Laravel','LA','#e0392b','Framework PHP'],['react','React','RE','#10809c','Interfacce a componenti'],['angular','Angular','NG','#b8175c','Framework completo']];
-const COL={html:['#c2461f','#fff'],css:['#2456c9','#fff'],js:['#f4cd3f','#1d1a05'],ts:['#1d6c9e','#fff'],php:['#5d50a8','#fff'],laravel:['#c22d29','#fff'],react:['#0b7486','#fff'],angular:['#a8175a','#fff']};
+const COL=Object.fromEntries(['html','css','js','ts','php','laravel','react','angular'].map((k,i)=>[k,[[0,3,4,7].includes(i)?'#F0C38E':'#F1AA9B','#312C51']]));
 const EXT={html:'.html',css:'.css',js:'.js',ts:'.ts',php:'.php',laravel:'php⚙',react:'.jsx',angular:'ng'};
 EXT.laravel='::';EXT.angular='@()';
 const sty=id=>`--c:${COL[id][0]};--on:${COL[id][1]}`;
@@ -1852,12 +2107,15 @@ let openIdx=null,query='';
 function home(){
   const tot=T.reduce((a,t)=>a+D[t[0]].length,0),fatti=T.reduce((a,t)=>a+count(t[0]),0);
   app.removeAttribute('style');
-  app.innerHTML=`<header class="hero"><h1>Codice<br>Tascabile</h1><div class="meter" aria-hidden="true">${T.map(([id])=>{const p=100*count(id)/D[id].length;return `<i style="flex:${D[id].length};${sty(id)}"><b style="width:${p}%" ${p?'data-on':''}></b></i>`}).join('')}</div><p>${fatti} di ${tot} concetti studiati</p><button class="openEd" data-go="editor">&lt;/&gt; Apri l'editor</button><button class="openEd" data-go="colloquio" style="margin-top:8px;border-left-color:#2fbf7f">💼 Colloquio di lavoro</button></header>
+  let last='';try{last=localStorage.getItem('codice-ultimo')||''}catch(e){}
+  const next=T.find(t=>t[0]===last&&count(t[0])<D[t[0]].length)||T.find(t=>count(t[0])<D[t[0]].length)||T[0];
+  app.innerHTML=`<div class="brandrow"><h1><small>Ciao, studiamo?</small>Codice Tascabile</h1></div>
+  <section class="study">Concetti studiati<b>${fatti} / ${tot}</b><div class="line"><i style="width:${100*fatti/tot}%"></i></div><button data-go="${next[0]}">${fatti?'Continua con':'Inizia da'} ${next[1]}</button></section>
   <input type="search" id="q" placeholder="Cerca: flexbox, array, rotte…" aria-label="Cerca un concetto"><div id="res"></div>`;
   const q=document.getElementById('q'),res=document.getElementById('res');
   const draw=()=>{
     query=q.value;const s=query.trim().toLowerCase();
-    if(!s){res.innerHTML='<div class="grid">'+T.map(([id,n,b,col,d])=>`<button class="topic" data-go="${id}" style="${sty(id)}"><span class="ext" aria-hidden="true">${EXT[id]}</span><b>${n}</b><small>${d}</small><span class="track"><i style="display:block;width:${100*count(id)/D[id].length}%"></i></span><small>${count(id)} di ${D[id].length}</small></button>`).join('')+'</div>';return}
+    if(!s){res.innerHTML='<h2 class="sec">Argomenti</h2><div class="tiles">'+T.map(([id,n,b])=>`<button class="tile" data-go="${id}" style="${sty(id)}" aria-label="${n}, ${count(id)} di ${D[id].length} studiati"><span class="dot" aria-hidden="true">${b}</span><span>${n}</span><span class="track"><i style="width:${100*count(id)/D[id].length}%"></i></span></button>`).join('')+'</div>';return}
     const hits=[];T.forEach(([id,n])=>D[id].forEach((c,i)=>{if((c.t+' '+c.raw).toLowerCase().includes(s))hits.push(`<button class="hit" style="${sty(id)}" data-go="${id}" data-i="${i}">${esc(c.t)}<small>${n}</small></button>`)}));
     res.innerHTML=hits.join('')||'<p class="mu">Nessun risultato.</p>';
   };
@@ -1870,10 +2128,14 @@ function topic(id){
   D[id].map((c,k)=>`<details data-k="${k}" class="${done[key(id,c)]?'done':''}"><summary><span class="n">${k+1}</span><span class="t">${esc(c.t)}</span></summary><div class="body">${c.html}<button class="mark">${done[key(id,c)]?'✓ Studiato':'Segna come studiato'}</button></div></details>`).join('')+
   `<button class="nextbtn" style="${sty(nx[0])}" data-go="${nx[0]}">Prossimo argomento: ${nx[1]}</button>`;
   app.dataset.id=id;
+  app.querySelector('.head').insertAdjacentHTML('afterend',`<button class="toBest" data-go="pratiche-${id}">★ Buone pratiche di ${T[i][1]}</button>`);
+  try{localStorage.setItem('codice-ultimo',id)}catch(e){}
 }
 function route(){
   const id=location.hash.slice(1);
-  if(id==='colloquio'){showInterview();scrollTo(0,0)}
+  markTab(id);
+  if(id.startsWith('pratiche')){showBest(id.slice(9));scrollTo(0,0)}
+  else if(id==='colloquio'){showInterview();scrollTo(0,0)}
   else if(id==='editor'){showEditor();scrollTo(0,0)}
   else if(D[id]){topic(id);scrollTo(0,0);if(openIdx!==null){const d=app.querySelector(`details[data-k="${openIdx}"]`);if(d){d.open=true;d.scrollIntoView()}openIdx=null}}
   else{home();scrollTo(0,0)}
