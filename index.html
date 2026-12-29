@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Codice Tascabile — ripasso di programmazione</title>
+<meta name="claude:search" content="App in italiano per studiare programmazione web: HTML, CSS, JavaScript, TypeScript, PHP, Laravel, React e Angular. Per ogni argomento ci sono i concetti principali riassunti con esempi di codice semplici, ricerca, segno di avanzamento e pulsante copia. Ha anche un editor di codice in stile VS Code per provare gli esempi.">
+<meta name="theme-color" content="#3b3fbf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Codice Tascabile">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef0f8;--card:#fff;--ln:#d9dcea;--tx:#171a33;--mu:#5b607d;--ac:#3b3fbf;--ok:#1f8a5b;--code:#171a23;--codetx:#e6e8ef}
+@media (prefers-color-scheme:dark){:root{--bg:#11132a;--card:#1a1d3a;--ln:#2e3258;--tx:#eef0ff;--mu:#a3a8cc;--ac:#9ea2ff;--ok:#54c791;--code:#0a0c11}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Figtree,system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:720px;margin:0 auto;padding:16px}
+h1,h2,.topic b,summary .t{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mu{color:var(--mu)}
+.hero h1{font-size:clamp(40px,13vw,60px);line-height:.95;letter-spacing:-.035em;margin:14px 0 12px;font-weight:800}
+.meter{display:flex;gap:3px;height:12px}
+.meter i{border-radius:3px;background:var(--c);opacity:.22;position:relative;overflow:hidden}
+.meter i b{position:absolute;inset:0 auto 0 0;background:var(--c)}
+.meter i:has(b[data-on]){opacity:1;background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+.hero p{margin:8px 0 0;color:var(--mu)}
+input[type=search]{width:100%;padding:13px 18px;border-radius:99px;border:2px solid var(--ln);background:var(--card);margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.topic{background:var(--c);color:var(--on);border:0;border-radius:20px 20px 20px 4px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;min-width:0;min-height:164px}
+.topic:active{transform:scale(.97)}
+.ext{font:700 clamp(24px,8vw,34px)/1 'JetBrains Mono',monospace;letter-spacing:-.05em;margin-bottom:auto;padding-bottom:18px}
+.topic b{font-size:21px;line-height:1.15}.topic small{font-size:13px;line-height:1.35;margin-top:2px}
+.track{height:5px;border-radius:5px;background:color-mix(in srgb,var(--on) 28%,transparent);margin:10px 0 4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--on)}
+.head{background:var(--c);color:var(--on);border-radius:24px 24px 24px 4px;padding:14px 18px 18px}
+.head h2{font-size:clamp(34px,11vw,48px);line-height:1;letter-spacing:-.03em;margin:22px 0 4px}
+.head p{margin:0}
+.back{background:color-mix(in srgb,var(--on) 16%,transparent);color:var(--on);border:0;border-radius:99px;padding:6px 14px;font-weight:600;cursor:pointer}
+.head .back:focus-visible{outline-color:var(--on)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:16px;margin:10px 0;scroll-margin-top:12px}
+details[open]{border-color:var(--c)}
+summary{list-style:none;cursor:pointer;padding:14px;display:flex;gap:12px;align-items:center;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1;font-size:18px;line-height:1.25;font-weight:800}
+summary::after{content:'+';font-size:24px;color:var(--mu);line-height:1}
+details[open] summary::after{content:'−'}
+summary .n{flex:none;width:32px;height:32px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font:700 14px 'JetBrains Mono',monospace}
+details[open] summary .n{background:var(--c);color:var(--on)}
+details.done summary .n{background:var(--ok);color:var(--card);font-size:0}
+details.done summary .n::after{content:'✓';font-size:16px}
+.body{padding:0 16px 16px}
+.body p{margin:10px 0}.body ul{padding-left:20px;margin:10px 0}.body li::marker{color:var(--mu)}
+:not(pre)>code{background:var(--bg);border-radius:6px;padding:1px 5px;font:.84em 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.code{margin:14px 0;background:#191c38;border-radius:14px;overflow:hidden;border-top:5px solid var(--c)}
+.cbar{display:flex;justify-content:flex-end;padding:8px 8px 0}
+pre{color:#e8eaff;padding:6px 14px 16px;overflow-x:auto;font:13px/1.65 'JetBrains Mono',ui-monospace,monospace;margin:0;tab-size:2}
+.copy{background:#2d3158;color:#e8eaff;border:0;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer}
+.tk-c{color:#8d93bd;font-style:italic}.tk-s{color:#a8e58c}.tk-k{color:#ff9ac1}.tk-n{color:#ffc978}.tk-v{color:#8fd6ff}.tk-t{color:#7fe3d4}
+.tip{background:color-mix(in srgb,var(--c) 13%,var(--card));border-radius:4px 14px 14px 14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.mark{width:100%;margin-top:14px;padding:12px;border-radius:99px;border:2px solid var(--ln);background:transparent;cursor:pointer;font-weight:700}
+details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.hit{width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-left:8px solid var(--c);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;font-weight:700}
+.hit small{display:block;color:var(--mu);font-weight:400}
+.nextbtn{width:100%;margin-top:14px;padding:16px;border:0;border-radius:20px 20px 4px 20px;background:var(--c);color:var(--on);font-weight:700;cursor:pointer}
+</style>
+<main id="app"></main>
+
+<!-- Contenuti: "## " titolo, ``` codice, "- " elenco, "! " consiglio -->
+<script type="text/plain" id="d-html">
+## Struttura di una pagina
+**In parole semplici:** una pagina web è come un documento scritto con delle etichette. Le etichette dicono al browser (Chrome, Safari…) che cosa è ogni pezzo: "questo è un titolo", "questo è un paragrafo", "questa è un'immagine". Il linguaggio di queste etichette si chiama HTML.
+HTML da solo si occupa solo del contenuto. Per fare un paragone con una casa: HTML sono i muri e le stanze, CSS è l'arredamento e la vernice, JavaScript è l'impianto elettrico che fa succedere le cose. Si scrive in un semplice file di testo che finisce con `.html`.
+**Nell'esempio:** la prima riga avvisa il browser che è una pagina moderna. `<html>` racchiude tutto. Dentro `head` ci sono informazioni che non vedi nella pagina (come leggere le lettere accentate, il nome sulla scheda del browser). Dentro `body` c'è quello che vedi: qui un titolo grande con scritto "Ciao mondo".
+```
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La mia pagina</title>
+</head>
+<body>
+  <h1>Ciao mondo</h1>
+</body>
+</html>
+```
+## Tag, elementi e attributi
+**In parole semplici:** un **tag** è un'etichetta scritta tra il segno minore e il segno maggiore. Di solito va in coppia: una apre e l'altra, con la barra `/`, chiude. È come mettere delle parentesi attorno a un testo per dire che cos'è.
+L'insieme di apertura, contenuto e chiusura si chiama **elemento**. Un **attributo** è un'informazione in più scritta dentro il tag di apertura, sempre nella forma nome e valore. Immagina un pacco: il tag dice che è un pacco, gli attributi sono le scritte sopra (destinatario, peso).
+**Nell'esempio:** il primo elemento è un paragrafo (`p`) a cui diamo un nome di gruppo (`class`) e un nome unico (`id`), per ritrovarlo più tardi. Il secondo è un'immagine: non racchiude testo, quindi non ha chiusura. `src` indica quale file mostrare e `alt` è la descrizione scritta.
+```
+<p class="intro" id="primo">Un paragrafo</p>
+<img src="gatto.jpg" alt="Un gatto che dorme">
+```
+! `id` è unico nella pagina, `class` si può riusare su tanti elementi.
+## Testo, link e liste
+**In parole semplici:** sono i mattoni che usi più spesso: titoli, paragrafi, collegamenti e elenchi, proprio come in un documento di testo.
+I titoli vanno da `h1` (il principale) a `h6` (il più piccolo) e funzionano come i capitoli e i sottocapitoli di un libro. Un **link** è il testo che, se toccato, ti porta a un'altra pagina. Gli elenchi possono avere i pallini o i numeri, e ogni riga dell'elenco si scrive con `li`.
+**Nell'esempio:** ci sono un titolo e un sottotitolo; `strong` mette in grassetto una parte importante e `em` la mette in corsivo. Nel link, `href` è l'indirizzo di destinazione e `target="_blank"` dice di aprirlo in una nuova scheda. Sotto trovi un elenco a pallini (`ul`) e uno numerato (`ol`).
+```
+<h1>Titolo principale</h1>
+<h2>Sottotitolo</h2>
+<p>Testo con <strong>importanza</strong> ed <em>enfasi</em>.</p>
+
+<a href="https://example.com" target="_blank">Apri il sito</a>
+
+<ul>
+  <li>Elenco puntato</li>
+</ul>
+<ol>
+  <li>Elenco numerato</li>
+</ol>
+```
+## HTML semantico
+**In parole semplici:** "semantico" significa "che ha un significato". Invece di usare scatole tutte uguali, si usano etichette il cui nome spiega a cosa serve quella zona della pagina.
+Pensa a un giornale: c'è la testata, il menu delle sezioni, gli articoli, un riquadro laterale e le note in fondo. Se il codice le chiama con il loro nome, i motori di ricerca capiscono meglio la pagina, le persone non vedenti possono navigarla con un lettore vocale e tu ti orienti quando rileggi il codice.
+**Nell'esempio:** `header` è la parte in alto, `nav` il menu di navigazione, `main` il contenuto principale, `article` un articolo completo, `section` un suo capitolo, `aside` un riquadro di contorno e `footer` il fondo pagina.
+```
+<header><nav>Menu</nav></header>
+<main>
+  <article>
+    <section>Una sezione</section>
+  </article>
+  <aside>Barra laterale</aside>
+</main>
+<footer>Contatti</footer>
+```
+! Usa `div` solo quando nessun tag semantico va bene.
+## Form e input
+**In parole semplici:** un **form** è un modulo da compilare, come quelli di carta: nome, email, messaggio e poi "Invia". Ogni spazio da riempire si chiama **input**.
+Quando premi il pulsante, il browser raccoglie ciò che hai scritto e lo spedisce a un **server**, cioè un computer su internet che lo riceve e ne fa qualcosa (per esempio salva il messaggio). HTML crea il modulo; a ricevere i dati ci pensa un linguaggio come PHP.
+**Nell'esempio:** `action` è l'indirizzo dove spedire e `method` il modo. Ogni `label` è la scritta accanto a un campo. `type="email"` fa controllare che sembri davvero un'email, `required` obbliga a compilarlo. `textarea` è un campo grande per testi lunghi. `name` è l'etichetta con cui il server riconoscerà il dato.
+```
+<form action="/contatti" method="POST">
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" required>
+
+  <label for="msg">Messaggio</label>
+  <textarea id="msg" name="msg"></textarea>
+
+  <button type="submit">Invia</button>
+</form>
+```
+- `GET`: dati nell'URL, per ricerche e filtri
+- `POST`: dati nel corpo della richiesta, per salvare
+- Tipi utili: `text`, `password`, `number`, `date`, `checkbox`, `radio`
+## Tabelle
+**In parole semplici:** una tabella è una griglia di righe e colonne, come un registro dei voti o un orario dei treni.
+Si costruisce riga per riga: prima apri la riga, poi metti dentro le celle una dopo l'altra. La prima riga di solito contiene i nomi delle colonne. Va usata per dati veri, non per disporre gli elementi nella pagina (per quello c'è il CSS).
+**Nell'esempio:** `table` è la tabella, `thead` la parte con le intestazioni e `tbody` quella con i dati. `tr` vuol dire riga, `th` una cella di titolo (Nome, Voto), `td` una cella normale (Anna, 8).
+```
+<table>
+  <thead>
+    <tr><th>Nome</th><th>Voto</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Anna</td><td>8</td></tr>
+  </tbody>
+</table>
+```
+## Multimedia
+**In parole semplici:** sono immagini, video e suoni inseriti nella pagina.
+HTML non mette il file "dentro" la pagina: scrive solo dove trovarlo, e il browser va a prenderlo. Per questo il file deve esistere all'indirizzo o nella cartella indicata, altrimenti vedrai un riquadro vuoto.
+**Nell'esempio:** `img` mostra una foto e `loading="lazy"` la scarica solo quando stai per arrivarci scorrendo, così la pagina è più veloce. `video` e `audio` mostrano un lettore, e la parola `controls` aggiunge i pulsanti per avviare, fermare e regolare il volume.
+```
+<img src="foto.jpg" alt="Descrizione" loading="lazy">
+<video src="clip.mp4" controls></video>
+<audio src="brano.mp3" controls></audio>
+```
+! Il testo `alt` va sempre messo: descrive l'immagine a chi non la vede.
+## Collegare CSS e JavaScript
+**In parole semplici:** di solito si tengono tre file separati, uno per il contenuto, uno per l'aspetto e uno per le azioni. Nel file HTML bisogna dire dove sono gli altri due.
+È come un ricettario che rimanda a un'altra pagina: "per la salsa vedi pagina 12". Così lo stesso file di stile può servire a dieci pagine diverse, e se cambi un colore lo fai in un posto solo.
+**Nell'esempio:** entrambe le righe stanno nel `head`. `link` collega il file dello stile (`stile.css`) e `script` quello delle azioni (`app.js`).
+```
+<head>
+  <link rel="stylesheet" href="stile.css">
+  <script src="app.js" defer><\/script>
+</head>
+```
+! Con `defer` lo script parte dopo che l'HTML è stato letto tutto.
+</script>
+
+<script type="text/plain" id="d-css">
+## Selettori
+**In parole semplici:** CSS è il linguaggio che "veste" la pagina: colori, grandezze, spazi. Ogni regola dice due cose: **a chi** si applica e **cosa** cambia.
+La parte "a chi" si chiama **selettore**. Poi, tra parentesi graffe, scrivi una o più coppie proprietà e valore, ognuna chiusa dal punto e virgola. È come dare un ordine: "tutti quelli con la maglia rossa: sedetevi".
+**Nell'esempio:** `p` colpisce tutti i paragrafi; il punto davanti (`.card`) tutti gli elementi di un gruppo; il cancelletto (`#logo`) l'unico elemento con quel nome. `nav a` significa "i link dentro il menu". `:hover` vuol dire "mentre ci passi sopra con il mouse".
+```
+p { color: navy; }            /* tutti i p */
+.card { padding: 16px; }      /* classe */
+#logo { width: 120px; }       /* id */
+nav a { text-decoration: none; }  /* a dentro nav */
+ul > li { margin: 0; }        /* figli diretti */
+button:hover { opacity: .8; } /* stato */
+```
+## Cascata e specificità
+**In parole semplici:** a volte due regole dicono cose diverse sullo stesso elemento. Il browser deve scegliere chi vince.
+Vince la regola più **precisa**. Un nome unico (`id`) è più preciso di un gruppo (`class`), che è più preciso di un tipo di elemento (tag). È come ricevere due indicazioni: "tutti in classe" e "tu, Marco, in palestra": Marco segue quella rivolta a lui. Se due regole sono precise allo stesso modo, vince quella scritta più in basso nel file.
+**Nell'esempio:** un paragrafo normale è nero; se appartiene al gruppo `nota` diventa verde; se si chiama `avviso` diventa rosso, anche se è pure una nota.
+```
+p { color: black; }
+.nota { color: green; }   /* vince sul tag */
+#avviso { color: red; }   /* vince sulla classe */
+```
+! Evita `!important`: rende il codice difficile da correggere.
+## Box model
+**In parole semplici:** per il browser ogni cosa nella pagina è una scatola rettangolare, anche una singola parola in un titolo.
+La scatola ha quattro strati. Al centro il **contenuto**. Attorno il `padding`, lo spazio interno (come la carta velina dentro un pacco). Poi il `border`, il bordo della scatola. Fuori il `margin`, la distanza dalle altre scatole.
+**Nell'esempio:** la prima regola, con l'asterisco, vale per tutto e rende i calcoli più intuitivi. Poi la scatola `.box` è larga 300 punti, ha 20 di spazio interno, un bordo grigio scuro spesso 2, e un margine di 10 sopra e sotto, mentre `auto` ai lati la centra.
+```
+* { box-sizing: border-box; }
+
+.box {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #333;
+  margin: 10px auto;  /* centrato */
+}
+```
+! Con `border-box` la larghezza include padding e bordo: la scatola resta di 300px.
+## Unità di misura
+**In parole semplici:** quando dai una grandezza devi dire in che unità, come centimetri o metri.
+Alcune sono **fisse**: `px` (pixel, i puntini dello schermo). Altre sono **relative**, cioè dipendono da qualcos'altro: metà del contenitore, il doppio del testo normale, l'altezza dello schermo. Le relative sono comode perché la pagina si adatta da sola a telefoni e computer, e rispetta chi ha ingrandito i caratteri.
+**Nell'esempio:** `2rem` significa due volte la grandezza del testo base (di solito 16, quindi 32). `100vh` significa "alto quanto tutto lo schermo".
+- `px`: misura fissa
+- `%`: rispetto al contenitore
+- `rem`: rispetto al font della pagina (di solito 16px)
+- `em`: rispetto al font dell'elemento
+- `vw` / `vh`: percentuale dello schermo
+```
+h1 { font-size: 2rem; }      /* 32px */
+.hero { min-height: 100vh; }
+```
+## Flexbox
+**In parole semplici:** è il modo più comodo per mettere gli elementi in fila, uno accanto all'altro, e decidere come distribuirli.
+Si scrive sulla scatola che **contiene** gli elementi, non sui singoli elementi. Immagina dei libri su una mensola: puoi metterli tutti a sinistra, al centro, o distanziati da un capo all'altro, e puoi allinearli in alto o a metà altezza.
+**Nell'esempio:** `display: flex` accende la fila. `justify-content` distribuisce in orizzontale (qui: primo e ultimo ai bordi). `align-items` allinea in verticale (al centro). `gap` è lo spazio tra uno e l'altro. L'elemento `.spazio` si allarga prendendo tutto il posto avanzato.
+```
+.menu {
+  display: flex;
+  justify-content: space-between; /* asse principale */
+  align-items: center;            /* asse trasversale */
+  gap: 12px;
+}
+.menu .spazio { flex: 1; } /* occupa il resto */
+```
+## Grid
+**In parole semplici:** serve a creare una griglia, come una scacchiera o le foto di una galleria sul telefono.
+Mentre Flexbox ragiona su una sola fila, Grid ragiona su **righe e colonne** insieme. Tu dici quante colonne vuoi e quanto sono larghe; gli elementi vanno a riempire le caselle in ordine, andando a capo da soli.
+**Nell'esempio:** la riga lunga si legge così: "ripeti tante colonne quante ce ne stanno (`auto-fit`), ognuna larga almeno 200 punti, e se avanza spazio dividilo in parti uguali (`1fr`)". Sul telefono ne vedrai una, sul computer anche quattro o cinque.
+```
+.galleria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+```
+! Flexbox per menu e gruppi di elementi, Grid per il layout a griglia.
+## Position
+**In parole semplici:** normalmente gli elementi si dispongono uno dopo l'altro, come le parole di un testo. Con `position` puoi spostarne uno fuori da quest'ordine.
+È come attaccare un adesivo: lo metti in un punto preciso senza spostare il resto. Devi solo dire **rispetto a cosa** misuri la posizione, ed è questa la differenza fra i vari valori dell'elenco qui sotto.
+**Nell'esempio:** la card è il punto di riferimento (`relative`). Il bollino `.badge` è `absolute`, quindi si piazza a 8 punti dal bordo alto e da quello destro della card, come l'etichetta "nuovo" sopra un prodotto.
+- `static`: normale (predefinito)
+- `relative`: spostato rispetto a dove starebbe
+- `absolute`: rispetto al primo genitore posizionato
+- `fixed`: fermo sullo schermo
+- `sticky`: scorre e poi si attacca
+```
+.card { position: relative; }
+.badge { position: absolute; top: 8px; right: 8px; }
+```
+## Responsive e media query
+**In parole semplici:** un sito **responsive** è come l'acqua: prende la forma dello schermo, che sia un telefono o un computer.
+Per ottenerlo si usano le **media query**, regole con una condizione: "solo se lo schermo è largo almeno così, fai questo". Conviene disegnare prima per il telefono e poi aggiungere le modifiche per gli schermi grandi.
+**Nell'esempio:** di base i blocchi stanno in una colonna con un po' di spazio tra loro. Quando lo schermo arriva a 768 punti di larghezza (un tablet), la regola dentro `@media` li mette su due colonne uguali.
+```
+.colonne { display: grid; gap: 16px; }
+
+@media (min-width: 768px) {
+  .colonne { grid-template-columns: 1fr 1fr; }
+}
+```
+## Variabili e transizioni
+**In parole semplici:** una **variabile** è un valore a cui dai un nome, per riusarlo. Una **transizione** è un cambiamento morbido invece che a scatto.
+Se il colore del tuo sito compare in venti punti, lo scrivi una volta sola come variabile: il giorno che lo cambi, cambiano tutti e venti. La transizione è come una luce che si accende piano.
+**Nell'esempio:** in `:root` (cioè per tutta la pagina) nasce la variabile `--colore`. Il pulsante la usa con `var()`. Quando ci passi sopra diventa un 5% più grande, in due decimi di secondo.
+```
+:root { --colore: #3b4cca; }
+
+.btn {
+  background: var(--colore);
+  transition: transform .2s ease;
+}
+.btn:hover { transform: scale(1.05); }
+```
+</script>
+
+<script type="text/plain" id="d-js">
+## Variabili e tipi
+**In parole semplici:** una **variabile** è una scatola con un'etichetta: dentro metti un valore e lo riprendi usando il nome.
+JavaScript è il linguaggio che fa "fare cose" alla pagina. Con `const` la scatola è sigillata (non puoi metterci un altro valore), con `let` puoi cambiarne il contenuto. I valori hanno un **tipo**: testo tra virgolette (**stringa**), **numero**, vero o falso (**boolean**), oppure niente.
+**Nell'esempio:** creiamo nome, età e un sì/no. Poi aumentiamo l'età di uno. `console.log` scrive un messaggio nella **console**, un quaderno di servizio che vede chi programma; dentro gli apici rovesciati, `${nome}` viene sostituito dal valore.
+```
+const nome = "Luca";     // stringa
+let eta = 25;            // numero
+const attivo = true;     // boolean
+let x;                   // undefined
+const y = null;          // vuoto voluto
+
+eta = eta + 1;
+console.log(`${nome} ha ${eta} anni`);
+```
+## Operatori e condizioni
+**In parole semplici:** una **condizione** è un bivio: "se piove prendo l'ombrello, altrimenti no".
+Il programma controlla se qualcosa è vero o falso e sceglie quale strada prendere. Per fare i confronti usa dei simboli: maggiore, minore, uguale (`===`), diverso (`!==`). Un solo `=` invece non confronta: assegna un valore.
+**Nell'esempio:** se il voto è almeno 6 scrive "Promosso", altrimenti "Rimandato". La riga con `?` e `:` è la stessa idea scritta in breve. L'ultima dice: prendi il soprannome dell'utente, e se non c'è usa "ospite" (presume che `utente` esista già).
+```
+const voto = 7;
+
+if (voto >= 6) {
+  console.log("Promosso");
+} else {
+  console.log("Rimandato");
+}
+
+const esito = voto >= 6 ? "ok" : "no";
+const nick = utente?.nick ?? "ospite";
+```
+! Usa `===` e `!==`: confrontano anche il tipo. `0 == "0"` è vero, `0 === "0"` è falso.
+## Cicli
+**In parole semplici:** un **ciclo** fa ripetere al computer la stessa azione più volte, senza che tu la riscriva.
+È come dire "apparecchia un piatto per ogni invitato". Puoi ripetere un certo numero di volte, oppure una volta per ogni elemento di una lista. Serve sempre un punto in cui fermarsi, altrimenti il programma gira all'infinito e si blocca.
+**Nell'esempio:** il primo `for` parte da `i = 0`, continua finché `i` è minore di 3 e ogni volta aggiunge 1 (`i++`): stampa 0, 1, 2. I programmatori contano spesso partendo da zero. Il secondo prende i frutti uno alla volta.
+```
+for (let i = 0; i < 3; i++) {
+  console.log(i); // 0 1 2
+}
+
+for (const frutto of ["mela", "pera"]) {
+  console.log(frutto);
+}
+```
+## Funzioni
+**In parole semplici:** una **funzione** è una ricetta a cui dai un nome. La scrivi una volta e la "cucini" ogni volta che vuoi.
+Alla funzione dai degli ingredienti, chiamati **parametri**, e lei ti restituisce un risultato con la parola `return`. Scrivere il nome seguito dalle parentesi significa eseguirla (**chiamarla**). Così eviti di ripetere lo stesso codice.
+**Nell'esempio:** `somma` riceve due numeri e restituisce il totale; se il secondo manca vale 0. `doppio` è scritta nella forma breve con la freccia `=>`. In fondo `somma(2, 3)` dà 5 e `doppio(4)` dà 8 (per vederli usa `console.log`).
+```
+function somma(a, b = 0) {
+  return a + b;
+}
+
+const doppio = (n) => n * 2; // arrow function
+
+somma(2, 3); // 5
+doppio(4);   // 8
+```
+## Array
+**In parole semplici:** un **array** è una lista ordinata, come la lista della spesa: tanti valori sotto un solo nome.
+Ogni elemento ha un numero di posizione (**indice**) che parte da 0. JavaScript offre comandi pronti per lavorare su tutta la lista senza scrivere cicli a mano: trasformarla, filtrarla, cercarci dentro, sommarla.
+**Nell'esempio:** dalla lista 1, 2, 3, 4: `map` moltiplica ogni numero per 10; `filter` tiene solo i pari (il simbolo `%` dà il resto della divisione); `find` trova il primo maggiore di 2; `reduce` li somma tutti, partendo da 0. L'ultima riga fa una copia e aggiunge il 5.
+```
+const numeri = [1, 2, 3, 4];
+
+numeri.map(n => n * 10);        // [10,20,30,40]
+numeri.filter(n => n % 2 === 0); // [2,4]
+numeri.find(n => n > 2);         // 3
+numeri.reduce((tot, n) => tot + n, 0); // 10
+
+const nuovi = [...numeri, 5];    // copia + aggiunta
+```
+## Oggetti e destructuring
+**In parole semplici:** un **oggetto** è una scheda anagrafica: tante informazioni sulla stessa cosa, ognuna con il suo nome.
+Nella lista (array) trovi le cose per numero; nell'oggetto le trovi per nome (**chiave**): `utente.nome`, `utente.eta`. Il **destructuring** è un modo rapido per tirare fuori alcune voci dalla scheda e metterle in variabili separate.
+**Nell'esempio:** creiamo la scheda di Sara; estraiamo nome ed età; facciamo una copia con l'età aggiornata (i tre puntini significano "tutto quello che c'era"). `Object.keys` elenca le voci e `JSON.stringify` trasforma la scheda in testo, utile per spedirla.
+```
+const utente = { nome: "Sara", eta: 30 };
+
+const { nome, eta } = utente;
+const aggiornato = { ...utente, eta: 31 };
+
+Object.keys(utente); // ["nome", "eta"]
+JSON.stringify(utente);
+```
+## Scope e closure
+**In parole semplici:** lo **scope** è la "stanza" in cui una variabile si può vedere. Fuori da quella stanza, non esiste.
+Le stanze sono delimitate dalle parentesi graffe. Una funzione creata dentro una stanza si porta dietro il ricordo delle variabili che c'erano, anche dopo: questa memoria si chiama **closure**. È un concetto più avanzato: se all'inizio sfugge, è normale.
+**Nell'esempio:** `contatore` crea una variabile `n` e restituisce una piccola funzione che la aumenta. `conta` ricorda il suo `n`: la prima volta risponde 1, la seconda 2. Da fuori nessuno può modificare `n` direttamente.
+```
+function contatore() {
+  let n = 0;
+  return () => ++n;
+}
+const conta = contatore();
+conta(); // 1
+conta(); // 2
+```
+## DOM ed eventi
+**In parole semplici:** il **DOM** è la pagina vista da JavaScript: un albero di elementi che il codice può leggere e cambiare. Un **evento** è qualcosa che accade, per esempio un tocco su un pulsante.
+Il programma funziona come un campanello: tu dici "quando qualcuno suona, fai questo". Finché nessuno suona, il codice aspetta.
+**Nell'esempio:** con `querySelector` peschiamo il pulsante e il paragrafo del risultato. `addEventListener` mette in ascolto il "click". Quando arriva, si scrive "Inviato!" nel paragrafo e gli si aggiunge un gruppo di stile. `preventDefault` evita il comportamento automatico del browser.
+```
+const btn = document.querySelector("#invia");
+const out = document.querySelector(".risultato");
+
+btn.addEventListener("click", (event) => {
+  event.preventDefault();
+  out.textContent = "Inviato!";
+  out.classList.add("visibile");
+});
+```
+## Asincrono: Promise e async/await
+**In parole semplici:** alcune operazioni richiedono tempo, come chiedere dati a un computer lontano. **Asincrono** vuol dire che nel frattempo il programma non resta fermo.
+È come ordinare al bar: ti danno uno scontrino (la **Promise**, una promessa) e intanto fai altro; quando il caffè è pronto lo ritiri. `await` significa "aspetta qui il mio ordine" e si usa dentro una funzione segnata con `async`.
+**Nell'esempio:** `fetch` chiede la lista degli utenti al server. Se la risposta non è buona si genera un errore. `res.json()` trasforma la risposta in dati. Con `try` provi, e se qualcosa va storto `catch` se ne occupa e restituisce una lista vuota. L'indirizzo è inventato.
+```
+async function caricaUtenti() {
+  try {
+    const res = await fetch("/api/utenti");
+    if (!res.ok) throw new Error(res.status);
+    return await res.json();
+  } catch (err) {
+    console.error("Errore:", err);
+    return [];
+  }
+}
+```
+! `fetch` non va in errore da solo con un 404 o 500: controlla `res.ok`.
+## Classi e moduli
+**In parole semplici:** una **classe** è uno stampo per biscotti: con lo stesso stampo crei tanti oggetti simili. Un **modulo** è semplicemente un file che presta il suo codice ad altri file.
+La classe descrive quali dati ha l'oggetto e cosa sa fare (i **metodi**, cioè funzioni che gli appartengono). `this` significa "questo oggetto qui". Con `export` un file mette qualcosa a disposizione, con `import` un altro lo prende.
+**Nell'esempio:** nel primo file c'è lo stampo `Animale`, che riceve un nome e sa salutare. Nel secondo, `Gatto` parte da `Animale` (`extends`), riusa il suo saluto con `super` e aggiunge "miao".
+```
+// animale.js
+export class Animale {
+  constructor(nome) { this.nome = nome; }
+  saluta() { return `Sono ${this.nome}`; }
+}
+
+// app.js
+import { Animale } from "./animale.js";
+
+class Gatto extends Animale {
+  saluta() { return super.saluta() + ", miao"; }
+}
+```
+</script>
+
+<script type="text/plain" id="d-ts">
+## Cos'è TypeScript
+**In parole semplici:** è JavaScript con un correttore che ti avvisa degli errori mentre scrivi, come il correttore ortografico del telefono.
+In JavaScript puoi sbagliare e accorgertene solo quando il programma è in funzione. In TypeScript dichiari che tipo di dato ti aspetti (testo, numero…) e se sbagli vieni avvisato subito. Il browser però capisce solo JavaScript, quindi il codice viene prima tradotto: questa traduzione si chiama **compilazione**.
+**Nell'esempio:** sono comandi da scrivere nel **terminale** (la finestra dove si danno ordini al computer): il primo installa TypeScript nel progetto, il secondo prepara il file delle impostazioni, il terzo controlla e traduce.
+```
+npm install -D typescript
+npx tsc --init
+npx tsc
+```
+! I tipi spariscono a esecuzione: non controllano i dati che arrivano da un server.
+## Tipi di base
+**In parole semplici:** il **tipo** è la categoria di un valore: testo, numero, vero o falso. È come le etichette sui contenitori della raccolta differenziata: in quello del vetro non puoi buttare la carta.
+Si scrive dopo il nome, separato dai due punti. Se assegni subito un valore, TypeScript capisce il tipo da solo e non serve scriverlo.
+**Nell'esempio:** `string` è un testo, `number` un numero, `boolean` vero o falso. `number[]` è una lista di numeri. La coppia è una lista con esattamente due posti: prima un testo, poi un numero. L'ultima riga mostra il tipo indovinato da solo.
+```
+let nome: string = "Luca";
+let eta: number = 25;
+let attivo: boolean = true;
+let voti: number[] = [6, 7, 8];
+let coppia: [string, number] = ["x", 1];
+
+let citta = "Roma"; // tipo dedotto: string
+```
+## Funzioni tipizzate
+**In parole semplici:** nella ricetta (la funzione) specifichi che ingredienti accetta e che piatto produce.
+Così nessuno può passare per sbaglio un numero dove serve un nome: l'editor lo sottolinea in rosso prima ancora di eseguire. Il tipo dopo le parentesi indica cosa la funzione restituisce.
+**Nell'esempio:** `saluta` vuole un nome (testo) e, se vuoi, un titolo: il punto di domanda significa "facoltativo". Se il titolo c'è lo mette davanti al nome, altrimenti restituisce solo il nome. `somma` prende due numeri e ne restituisce uno.
+```
+function saluta(nome: string, titolo?: string): string {
+  return titolo ? `${titolo} ${nome}` : nome;
+}
+
+const somma = (a: number, b: number): number => a + b;
+```
+## Interface e type
+**In parole semplici:** sono il modello di un modulo in bianco: elencano quali caselle deve avere un oggetto e cosa va scritto in ciascuna.
+Se dici che un utente ha un numero, un nome e forse un'email, TypeScript controlla che ogni utente rispetti il modello. Se ti dimentichi il nome o lo scrivi male, te lo segnala.
+**Nell'esempio:** `readonly` vuol dire "si legge ma non si cambia"; `?` che l'email può mancare. `Admin` eredita tutte le caselle di `Utente` e ne aggiunge una per i permessi. `ID` è un soprannome per "un numero oppure un testo".
+```
+interface Utente {
+  readonly id: number;
+  nome: string;
+  email?: string;   // facoltativo
+}
+
+interface Admin extends Utente {
+  permessi: string[];
+}
+
+type ID = number | string;
+```
+## Union e narrowing
+**In parole semplici:** la **union** significa "questo oppure quello", scritto con la barra verticale `|`. Il **narrowing** è il controllo che fai per capire quale dei due hai in mano.
+È come ricevere un pacco che può contenere un libro o una bottiglia: prima di usarlo, guardi dentro. TypeScript segue il tuo controllo e sa cosa puoi fare in ogni caso.
+**Nell'esempio:** `id` può essere numero o testo. Se è testo lo scrive in maiuscolo, altrimenti lo stampa senza decimali. L'ultima riga crea un tipo `Stato` che accetta solo tre parole precise: scriverne un'altra è un errore.
+```
+function stampa(id: number | string) {
+  if (typeof id === "string") {
+    console.log(id.toUpperCase());
+  } else {
+    console.log(id.toFixed(0));
+  }
+}
+
+type Stato = "attesa" | "ok" | "errore";
+```
+## Generics
+**In parole semplici:** un **generic** è un posto vuoto per il tipo, che si riempie quando usi il codice. Di solito si chiama `T`.
+Pensa a una scatola con l'etichetta da compilare: la stessa scatola va bene per libri o per scarpe, ma una volta scritto "libri" contiene solo libri. Così scrivi la funzione una volta sola senza perdere i controlli.
+**Nell'esempio:** `primo` restituisce il primo elemento di qualsiasi lista (o `undefined`, cioè niente, se è vuota). Con numeri restituisce un numero, con testi un testo. `Risposta` è un modello la cui parte `dati` cambia a seconda dei casi.
+```
+function primo<T>(lista: T[]): T | undefined {
+  return lista[0];
+}
+primo([1, 2]);     // number | undefined
+primo(["a", "b"]); // string | undefined
+
+interface Risposta<T> { dati: T; ok: boolean; }
+```
+## any, unknown, never
+**In parole semplici:** sono tre tipi speciali per i casi in cui non sai, o non vuoi dire, di che dato si tratta.
+`any` significa "qualunque cosa, non controllare": è come spegnere il correttore, meglio evitarlo. `unknown` significa "non so cos'è": puoi tenerlo, ma devi controllarlo prima di usarlo, come un pacco senza mittente. `never` indica un caso che non può mai capitare.
+**Nell'esempio:** il dato arriva da un testo convertito, quindi non se ne conosce il tipo. Solo dopo aver verificato che è un testo si può usare il comando che lo rende maiuscolo.
+- `any`: spegne i controlli, da evitare
+- `unknown`: tipo sconosciuto, va controllato prima di usarlo
+- `never`: valore che non può esistere
+```
+const dato: unknown = JSON.parse('"ciao"');
+if (typeof dato === "string") dato.toUpperCase();
+```
+## Classi
+**In parole semplici:** come in JavaScript, la classe è uno stampo per creare oggetti. TypeScript aggiunge la possibilità di decidere chi può toccare cosa.
+`private` è come la cassaforte di una banca: il cliente non ci mette le mani, può solo chiedere allo sportello di fare un'operazione. Lo sportello sono i metodi pubblici.
+**Nell'esempio:** il `saldo` parte da 0 ed è privato. `versa` aggiunge soldi (`void` significa che non restituisce nulla). `get totale` permette di leggere il saldo scrivendo `conto.totale`.
+```
+class Conto {
+  private saldo = 0;
+
+  versa(importo: number): void {
+    this.saldo += importo;
+  }
+  get totale(): number { return this.saldo; }
+}
+```
+## Utility types
+**In parole semplici:** sono scorciatoie per creare un nuovo modello partendo da uno che hai già, senza riscriverlo.
+È come fotocopiare un modulo e poi cancellare qualche casella, o renderle tutte facoltative. Il vantaggio: se cambi il modello originale, le copie si aggiornano da sole.
+**Nell'esempio:** partiamo da `Prodotto`. `Partial` rende tutte le voci facoltative (utile quando modifichi solo il prezzo). `Pick` ne sceglie alcune. `Omit` le prende tutte tranne una. `Record` descrive un elenco in cui a ogni nome corrisponde un numero, come le quantità in magazzino.
+```
+interface Prodotto { id: number; nome: string; prezzo: number; }
+
+type Bozza = Partial<Prodotto>;       // tutto facoltativo
+type Card = Pick<Prodotto, "nome" | "prezzo">;
+type Nuovo = Omit<Prodotto, "id">;
+type Magazzino = Record<string, number>;
+```
+</script>
+
+<script type="text/plain" id="d-php">
+## Basi e sintassi
+**In parole semplici:** PHP è un linguaggio che lavora "dietro le quinte", sul **server**, cioè il computer che ospita il sito. Tu chiedi una pagina, lui la prepara e te la manda già pronta.
+È come la cucina di un ristorante: il cliente vede il piatto, non come è stato fatto. Si usa per cose che il browser non può fare da solo: leggere un database, controllare una password, salvare un ordine.
+**Nell'esempio:** `<?php` apre il codice. Le variabili (scatole con un valore) iniziano con il dollaro. `echo` significa "scrivi". Con le virgolette doppie `$nome` viene sostituito da "Anna"; con gli apici singoli resta scritto così. Il punto incolla due pezzi di testo. Ogni istruzione finisce con `;`.
+```
+<?php
+$nome = "Anna";
+$eta = 28;
+
+echo "Ciao $nome, hai $eta anni";
+echo 'Qui $nome non viene sostituito';
+echo "Uniti " . "con il punto";
+```
+## Condizioni e cicli
+**In parole semplici:** con le **condizioni** il programma sceglie cosa fare; con i **cicli** ripete un'azione.
+"Se hai almeno 6 sei promosso" è una condizione. "Stampa uno scontrino per ogni cliente in fila" è un ciclo. Sono i due strumenti con cui si costruisce quasi tutta la logica di un programma.
+**Nell'esempio:** l'`if` scrive "Promosso" perché 7 è maggiore o uguale a 6. `match` è come una tabella: controlla i casi dall'alto e restituisce la prima risposta giusta; `default` vale se nessuno corrisponde. `foreach` prende i numeri 1, 2, 3 uno alla volta.
+```
+$voto = 7;
+if ($voto >= 6) {
+    echo "Promosso";
+}
+
+$testo = match (true) {
+    $voto >= 9 => "Ottimo",
+    $voto >= 6 => "Sufficiente",
+    default    => "Insufficiente",
+};
+
+foreach ([1, 2, 3] as $n) {
+    echo $n;
+}
+```
+## Array
+**In parole semplici:** un **array** è un contenitore con tanti valori. Può essere una lista numerata oppure una rubrica con le voci.
+Nella lista si va per posizione, partendo da zero: il primo colore è il numero 0. Nella rubrica, detta **array associativo**, a ogni nome (**chiave**) corrisponde un valore, con la freccia `=>`.
+**Nell'esempio:** creiamo due colori e ne aggiungiamo un terzo con le quadre vuote. Poi la scheda di Marco, da cui leggiamo il nome. `array_map` raddoppia ogni numero; `array_filter` tiene solo quelli pari, cioè con resto zero nella divisione per 2.
+```
+$colori = ["rosso", "verde"];
+$colori[] = "blu";
+
+$utente = ["nome" => "Marco", "eta" => 40];
+echo $utente["nome"];
+
+$doppi = array_map(fn($n) => $n * 2, [1, 2]);
+$pari  = array_filter([1, 2, 3, 4], fn($n) => $n % 2 === 0);
+```
+## Funzioni e tipi
+**In parole semplici:** una **funzione** è un'azione con un nome che puoi richiamare quando vuoi, come il programma "cotone" della lavatrice.
+Le passi delle informazioni (**parametri**) e lei restituisce un risultato. Indicare il **tipo** (per esempio `float`, un numero con la virgola) aiuta a scoprire gli errori: se le passi la parola "ciao" al posto di un numero, PHP protesta.
+**Nell'esempio:** la prima riga attiva i controlli severi. `area` moltiplica base per altezza; se non dici l'altezza vale 1. Nella chiamata scriviamo i nomi dei valori, così si capisce cosa è cosa: il risultato è 12.
+```
+declare(strict_types=1); // prima riga del file
+
+function area(float $base, float $altezza = 1): float
+{
+    return $base * $altezza;
+}
+
+echo area(base: 3, altezza: 4); // argomenti con nome
+```
+## Classi e oggetti
+**In parole semplici:** la **classe** è il progetto, l'**oggetto** è la cosa costruita da quel progetto. Da un solo progetto di casa puoi costruire tante case.
+L'oggetto ha delle caratteristiche (**proprietà**) e delle cose che sa fare (**metodi**). `public` significa visibile a tutti, `private` riservato all'oggetto stesso. La freccia `->` serve ad "entrare" nell'oggetto.
+**Nell'esempio:** `__construct` è ciò che succede quando nasce un prodotto: riceve nome e prezzo. `$this` significa "questo prodotto". `prezzoIvato` aggiunge il 22% di IVA. Con `new` creiamo un libro da 10 euro e ne stampiamo il nome.
+```
+class Prodotto
+{
+    public function __construct(
+        public readonly string $nome,
+        private float $prezzo,
+    ) {}
+
+    public function prezzoIvato(): float
+    {
+        return $this->prezzo * 1.22;
+    }
+}
+
+$p = new Prodotto("Libro", 10);
+echo $p->nome;
+```
+- `public`: visibile ovunque
+- `protected`: classe e figlie
+- `private`: solo la classe
+## Interfacce, ereditarietà, trait
+**In parole semplici:** sono tre modi per non riscrivere codice e tenere ordine tra le classi.
+L'**ereditarietà** è un figlio che riceve le caratteristiche del genitore. L'**interfaccia** è una promessa, un contratto: "chi firma deve saper fare queste cose", senza dire come. Il **trait** è un accessorio che puoi montare su classi diverse.
+**Nell'esempio:** `Pagabile` promette l'esistenza del metodo `paga`. `Loggabile` offre il metodo `log`, che scrive un messaggio. `Ordine` firma il contratto (`implements`), monta l'accessorio (`use`) e, quando lo paghi, scrive "Pagato".
+```
+interface Pagabile { public function paga(): void; }
+
+trait Loggabile {
+    public function log(string $m): void { echo $m; }
+}
+
+class Ordine implements Pagabile {
+    use Loggabile;
+    public function paga(): void { $this->log("Pagato"); }
+}
+```
+## Form e superglobali
+**In parole semplici:** quando qualcuno compila un modulo sul sito, PHP riceve ciò che ha scritto dentro contenitori speciali sempre disponibili, le **superglobali**.
+Regola d'oro: non fidarti mai di quello che arriva. Qualcuno potrebbe scrivere nel campo del nome del codice malevolo. Perciò si controlla in entrata e si rende innocuo prima di mostrarlo (l'attacco si chiama **XSS**).
+**Nell'esempio:** si va avanti solo se il modulo è stato inviato (POST). `filter_input` controlla che l'email sia valida. `trim` toglie gli spazi all'inizio e alla fine, e `??` usa un testo vuoto se il nome manca. `htmlspecialchars` rende innocuo il testo.
+```
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = filter_input(INPUT_POST, "email", FILTER_VALIDATE_EMAIL);
+    $nome = trim($_POST["nome"] ?? "");
+    echo htmlspecialchars($nome); // contro XSS
+}
+```
+- `$_GET`, `$_POST`: dati inviati
+- `$_SESSION`: dati dell'utente tra le pagine (serve `session_start()`)
+! Non stampare mai dati dell'utente senza `htmlspecialchars`.
+## Database con PDO
+**In parole semplici:** un **database** è un grande archivio organizzato in tabelle, come fogli di calcolo collegati. PDO è il ponte che PHP usa per parlarci.
+Le richieste all'archivio si scrivono in un linguaggio chiamato **SQL**. La **query preparata** lascia degli spazi vuoti al posto dei dati, riempiti in un secondo momento: così un malintenzionato non può infilare comandi (attacco **SQL injection**).
+**Nell'esempio:** `new PDO` apre la connessione (indirizzo, nome dell'archivio, utente, password, che devi definire tu). La query dice "dammi l'utente con questa email", con `?` al posto dell'email. `execute` la riempie e `fetch` prende il risultato.
+```
+$pdo = new PDO("mysql:host=localhost;dbname=negozio", $user, $pass);
+
+$stmt = $pdo->prepare("SELECT * FROM utenti WHERE email = ?");
+$stmt->execute([$email]);
+$utente = $stmt->fetch(PDO::FETCH_ASSOC);
+```
+## Password ed errori
+**In parole semplici:** le password non si scrivono mai così come sono. Si trasformano in un **hash**, un'impronta illeggibile da cui non si torna indietro.
+Quando l'utente accede, si confronta l'impronta di ciò che scrive con quella salvata. Per gli imprevisti ci sono le **eccezioni**: un allarme che il codice può lanciare e raccogliere, invece di rompersi.
+**Nell'esempio:** `password_hash` crea l'impronta, `password_verify` dice se la password corrisponde. Sotto, dentro `try` lanciamo un allarme con `throw`, e `catch` lo raccoglie mostrando il messaggio.
+```
+$hash = password_hash($password, PASSWORD_DEFAULT);
+password_verify($password, $hash); // true / false
+
+try {
+    throw new Exception("Qualcosa è andato storto");
+} catch (Exception $e) {
+    echo $e->getMessage();
+}
+```
+## Novità: pipe e null safe
+**In parole semplici:** sono due scorciatoie che rendono il codice più leggibile.
+Il **pipe** `|>` è una catena di montaggio: il pezzo esce da una stazione ed entra nella successiva. L'operatore `?->` è una domanda prudente: "se questa cosa esiste, aprila; altrimenti fermati senza errori". `null` significa "nessun valore".
+**Nell'esempio:** partiamo da un testo con spazi in più; `trim` li toglie, poi `strtolower` mette tutto in minuscolo. Nella seconda parte si cerca la città dell'indirizzo dell'utente, e se manca qualcosa si usa "n.d." (non disponibile). Il pipe richiede PHP 8.5.
+```
+$slug = "  Ciao Mondo "
+    |> trim(...)
+    |> strtolower(...);   // "ciao mondo"
+
+$citta = $utente?->indirizzo?->citta ?? "n.d.";
+```
+</script>
+
+<script type="text/plain" id="d-laravel">
+## Cos'è e come si inizia
+**In parole semplici:** un **framework** è una casa prefabbricata: muri, impianti e porte ci sono già, tu la personalizzi. Laravel è un framework per creare siti con PHP.
+Organizza il lavoro in tre ruoli, detti **MVC**: il **Model** si occupa dei dati (il magazzino), la **View** di ciò che si vede (la vetrina), il **Controller** fa da intermediario (il commesso che va in magazzino e porta la merce in vetrina).
+**Nell'esempio:** sono comandi da terminale. Il primo crea un progetto nuovo con `composer`, il programma che scarica i pezzi necessari. Poi entri nella cartella e avvii il sito sul tuo computer. Sotto, a cosa servono le cartelle.
+```
+composer create-project laravel/laravel mioprogetto
+cd mioprogetto
+composer run dev
+```
+- `routes/`: le rotte
+- `app/`: controller e model
+- `resources/views/`: le viste
+- `database/migrations/`: struttura del database
+- `.env`: configurazione e password (non va su Git)
+## Rotte
+**In parole semplici:** una **rotta** è un cartello stradale: "se qualcuno visita questo indirizzo, mandalo qui".
+Ogni visita ha un indirizzo e un tipo di richiesta: `get` quando vuoi solo vedere, `post` quando invii dati. La rotta collega la richiesta al codice che deve rispondere.
+**Nell'esempio:** la prima riga dice che la pagina principale mostra la vista di benvenuto. La seconda che `/posts/5` è gestita dal metodo `show`, dove 5 cambia a piacere; `name` le dà un soprannome. `resource` crea in un colpo solo le rotte per elencare, creare, modificare e cancellare.
+```
+// routes/web.php
+use App\Http\Controllers\PostController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', fn () => view('welcome'));
+Route::get('/posts/{post}', [PostController::class, 'show'])
+    ->name('posts.show');
+
+Route::resource('posts', PostController::class)->except('show');
+```
+## Controller
+**In parole semplici:** il **controller** è il cameriere: riceve l'ordine, va a prendere il necessario e porta il piatto.
+È una classe (un contenitore di funzioni) in cui ogni funzione risponde a una richiesta. Così le rotte restano un semplice elenco e la logica sta tutta in un posto ordinato.
+**Nell'esempio:** il commento in alto è il comando che crea il file. `index` prende gli articoli dal più recente, dieci per pagina, e li passa alla vista. `show` riceve l'articolo richiesto: Laravel lo cerca da solo e, se non esiste, mostra "pagina non trovata".
+```
+// php artisan make:controller PostController
+class PostController extends Controller
+{
+    public function index()
+    {
+        $posts = Post::latest()->paginate(10);
+        return view('posts.index', compact('posts'));
+    }
+
+    public function show(Post $post) // trovato in automatico
+    {
+        return view('posts.show', ['post' => $post]);
+    }
+}
+```
+## Blade (le viste)
+**In parole semplici:** **Blade** serve a scrivere pagine HTML con dei "buchi" che vengono riempiti con i dati veri.
+È come una lettera modello: "Gentile ___". Le doppie graffe stampano un valore; i comandi che iniziano con `@` permettono di ripetere o nascondere pezzi di pagina.
+**Nell'esempio:** `x-layout` è la cornice comune a tutte le pagine (un file che crei a parte). `@forelse` ripete il titolo per ogni articolo; se non ce ne sono, mostra il messaggio sotto `@empty`. Il link "Nuovo" dentro `@auth` lo vede solo chi ha fatto l'accesso.
+```
+<x-layout>
+  @forelse ($posts as $post)
+      <h2>{{ $post->titolo }}</h2>
+  @empty
+      <p>Nessun articolo</p>
+  @endforelse
+
+  @auth
+      <a href="/posts/create">Nuovo</a>
+  @endauth
+</x-layout>
+```
+! `{{ }}` protegge da XSS; `{!! !!}` no.
+## Migrazioni
+**In parole semplici:** una **migrazione** è il disegno di una tabella del database scritto in codice.
+Invece di creare le tabelle a mano, scrivi le istruzioni in un file. Chiunque lavori al progetto lancia un comando e ottiene lo stesso identico archivio, come seguendo le stesse istruzioni di montaggio.
+**Nell'esempio:** si crea la tabella `posts` con: un numero identificativo (`id`), il riferimento all'autore (`user_id`; se l'autore viene cancellato spariscono anche i suoi articoli), un testo breve per il titolo, uno lungo per il contenuto e le date. `php artisan migrate` la costruisce davvero.
+```
+// php artisan make:model Post -m
+Schema::create('posts', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+    $table->string('titolo');
+    $table->text('testo');
+    $table->timestamps();
+});
+// php artisan migrate
+```
+## Eloquent (ORM)
+**In parole semplici:** **Eloquent** è un traduttore: tu scrivi in PHP, lui parla con il database al posto tuo.
+Ogni tabella ha un corrispondente **Model**. La tabella è lo schedario, ogni riga è una scheda, e il Model è il modo per prendere, scrivere e buttare le schede. Le quattro operazioni base si chiamano **CRUD**: creare, leggere, aggiornare, cancellare.
+**Nell'esempio:** `fillable` elenca le caselle che si possono riempire. Poi: crea un articolo, cerca il numero 1, ne cambia il titolo, lo cancella e infine cerca tutti quelli con "php" nel titolo.
+```
+class Post extends Model
+{
+    protected $fillable = ['titolo', 'testo'];
+}
+
+Post::create(['titolo' => 'Ciao', 'testo' => '...']); // serve user_id: vedi sotto
+$post = Post::findOrFail(1);
+$post->update(['titolo' => 'Nuovo']);
+$post->delete();
+Post::where('titolo', 'like', '%php%')->get();
+```
+## Relazioni
+**In parole semplici:** nel mondo reale le cose sono collegate: un autore scrive tanti articoli, ogni articolo ha un autore. Le **relazioni** descrivono questi legami.
+"Ha molti" si scrive `hasMany`; "appartiene a" si scrive `belongsTo`. Una volta dichiarate, passi da una cosa all'altra con una riga sola, senza scrivere ricerche complicate.
+**Nell'esempio:** il primo blocco dice che un utente ha molti post e che ogni post appartiene a un utente. Creando un post a partire dall'utente, l'autore viene segnato da solo. `with` prende articoli e autori insieme, invece di tornare nell'archivio per ognuno.
+```
+class User extends Authenticatable {
+    public function posts() { return $this->hasMany(Post::class); }
+}
+class Post extends Model {
+    public function user() { return $this->belongsTo(User::class); }
+}
+
+$user->posts()->create($dati);       // user_id automatico
+Post::with('user')->get();          // evita il problema N+1
+```
+## Validazione e CSRF
+**In parole semplici:** **validare** significa controllare che i dati siano giusti prima di salvarli, come il controllo dei documenti all'ingresso.
+Se manca il titolo o il testo è troppo corto, Laravel rimanda l'utente al modulo spiegando l'errore. Il **CSRF** è un trucco con cui un sito estraneo prova a inviare moduli a tuo nome: Laravel lo blocca con un codice segreto nel modulo.
+**Nell'esempio:** le regole dicono "titolo obbligatorio, al massimo 255 caratteri; testo obbligatorio, almeno 10". Nel modulo, `@csrf` inserisce il codice segreto, `old` rimette ciò che avevi scritto e `@error` mostra il problema.
+```
+public function store(Request $request)
+{
+    $dati = $request->validate([
+        'titolo' => 'required|max:255',
+        'testo'  => 'required|min:10',
+    ]);
+
+    $request->user()->posts()->create($dati);
+
+    return redirect()->route('posts.index')
+        ->with('ok', 'Salvato');
+}
+```
+```
+<form method="POST" action="/posts">
+  @csrf
+  <input name="titolo" value="{{ old('titolo') }}">
+  @error('titolo') <span>{{ $message }}</span> @enderror
+</form>
+```
+## Middleware e autenticazione
+**In parole semplici:** un **middleware** è il buttafuori all'ingresso di un locale: controlla la richiesta prima di farla passare.
+**Autenticazione** significa verificare chi sei (il login). Invece di ripetere il controllo in ogni pagina, lo metti in un punto solo e lo applichi a un gruppo di rotte.
+**Nell'esempio:** tutto ciò che sta dentro il gruppo `auth` è riservato a chi ha fatto l'accesso. Se un visitatore prova ad aprire `/dashboard` senza essere entrato, viene mandato alla pagina di login, che il progetto deve avere.
+```
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', fn () => view('dashboard'));
+});
+```
+! Per login e registrazione pronti usa gli starter kit ufficiali.
+## API e comandi Artisan
+**In parole semplici:** un'**API** è uno sportello per programmi: non restituisce pagine da guardare, ma solo dati, che un'app o un altro sito useranno come vogliono.
+I dati di solito viaggiano in **JSON**, un formato di testo fatto di coppie nome e valore. **Artisan** è l'assistente di Laravel: gli dai un comando nel terminale e lui fa lavori noiosi al posto tuo.
+**Nell'esempio:** la rotta restituisce gli articoli con i loro autori, a pagine. I comandi: mostrare tutte le rotte, ricostruire il database con dati finti, aprire una console per fare prove, creare un file per le regole di controllo.
+```
+// routes/api.php  (prima: php artisan install:api)
+Route::get('/posts', fn () => Post::with('user')->paginate());
+```
+```
+php artisan route:list
+php artisan migrate:fresh --seed
+php artisan tinker
+php artisan make:request StorePostRequest
+```
+! `migrate:fresh` cancella tutte le tabelle: usalo solo in sviluppo.
+</script>
+
+<script type="text/plain" id="d-react">
+## Cos'è e JSX
+**In parole semplici:** React serve a costruire pagine interattive assemblando pezzi, come con i mattoncini. Ogni pezzo si chiama **componente**.
+Tu descrivi come deve apparire la pagina in base ai dati; quando i dati cambiano, React aggiorna lo schermo da solo. **JSX** è un modo di scrivere che sembra HTML ma sta dentro JavaScript.
+**Nell'esempio:** `App` è una funzione che restituisce un pezzo di pagina. `{nome}` tra graffe significa "metti qui il valore della variabile". Le due parentesi vuote `<>` fanno da involucro invisibile.
+```
+function App() {
+  const nome = "Giulia";
+  return (
+    <>
+      <h1 className="titolo">Ciao {nome}</h1>
+    </>
+  );
+}
+```
+! In JSX si scrive `className`, non `class`. Si ritorna un solo elemento radice (`<>...</>`).
+## Componenti e props
+**In parole semplici:** un componente è uno stampo grafico riutilizzabile, per esempio la scheda di un prodotto. Le **props** sono le informazioni che gli passi per personalizzarla.
+Il disegno della scheda è sempre lo stesso, cambiano titolo e prezzo. Il componente che usa è il "genitore", quello usato è il "figlio". Il figlio legge le props ma non le modifica.
+**Nell'esempio:** `Card` riceve titolo, prezzo (0 se non lo dici) e `children`, cioè quello che scrivi tra apertura e chiusura. L'ultima riga la usa per un libro da 12 euro, con la scritta "Disponibile".
+```
+function Card({ titolo, prezzo = 0, children }) {
+  return (
+    <div>
+      <h2>{titolo}</h2>
+      <p>{prezzo} €</p>
+      {children}
+    </div>
+  );
+}
+
+<Card titolo="Libro" prezzo={12}>Disponibile</Card>
+```
+## State (useState)
+**In parole semplici:** lo **state** è la memoria di un componente: il numero di "mi piace", il testo scritto, se un menu è aperto.
+La differenza rispetto a una variabile normale: quando cambi lo state, React lo sa e ridisegna il pezzo di pagina. È come un tabellone segnapunti che si aggiorna da solo.
+**Nell'esempio:** `useState(0)` crea la memoria partendo da zero e restituisce due cose: il valore (`n`) e il comando per cambiarlo (`setN`). Il pulsante mostra il numero e, a ogni tocco (`onClick`), lo aumenta di uno.
+```
+import { useState } from "react";
+
+function Contatore() {
+  const [n, setN] = useState(0);
+  return <button onClick={() => setN(n + 1)}>{n}</button>;
+}
+```
+! Non modificare lo state direttamente: crea una copia, es. `setLista([...lista, nuovo])`.
+## Condizioni e liste
+**In parole semplici:** spesso vuoi mostrare qualcosa solo in certi casi, oppure ripetere lo stesso pezzo per ogni elemento di una lista.
+Per la ripetizione si usa `map`, che prende la lista e produce un pezzo di pagina per ogni voce. A ogni pezzo si dà una `key`, un'etichetta unica, come il numero sul biglietto del guardaroba: serve a React per non confondere gli elementi.
+**Nell'esempio:** se non ci sono utenti compare "Vuoto". Altrimenti una riga per ciascuno con il nome; la scritta "admin" appare solo se l'utente lo è, grazie a `&&`.
+```
+function Lista({ utenti }) {
+  if (utenti.length === 0) return <p>Vuoto</p>;
+
+  return (
+    <ul>
+      {utenti.map(u => (
+        <li key={u.id}>
+          {u.nome} {u.admin && <b>admin</b>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+! `key` deve essere stabile e unica: meglio un id che l'indice.
+## Form controllati
+**In parole semplici:** è un campo di testo di cui React tiene sempre una copia nella sua memoria.
+Ogni lettera che scrivi aggiorna lo state, e il campo mostra lo state. In questo modo il programma sa in ogni istante cosa c'è scritto e può controllarlo, filtrare una lista mentre digiti o attivare un pulsante.
+**Nell'esempio:** `testo` parte vuoto. `onChange` scatta a ogni tasto e salva il nuovo contenuto (`e.target.value`). Quando premi Invio, `invia` impedisce alla pagina di ricaricarsi e scrive il testo nella console.
+```
+function Ricerca() {
+  const [testo, setTesto] = useState("");
+
+  function invia(e) {
+    e.preventDefault();
+    console.log(testo);
+  }
+
+  return (
+    <form onSubmit={invia}>
+      <input value={testo} onChange={e => setTesto(e.target.value)} />
+    </form>
+  );
+}
+```
+## useEffect
+**In parole semplici:** serve a fare qualcosa **dopo** che il componente è apparso: avviare un timer, chiedere dati a un server, ascoltare la tastiera.
+Sono azioni che riguardano il mondo fuori dal disegno della pagina. Alla fine bisogna anche spegnerle, come chiudere il rubinetto quando esci. Le parentesi quadre finali dicono quando ripetere l'azione.
+**Nell'esempio:** parte un orologio che ogni 1000 millisecondi (un secondo) aumenta il contatore dei secondi. La riga `return` lo ferma quando il componente viene tolto. È un frammento: `setSec` va creato con `useState`.
+```
+useEffect(() => {
+  const id = setInterval(() => setSec(s => s + 1), 1000);
+  return () => clearInterval(id); // pulizia
+}, []); // [] = solo al montaggio
+```
+! Se un valore si può calcolare da props o state, non serve un effect.
+## useRef e useContext
+**In parole semplici:** `useRef` è un segnalibro per ritrovare un elemento; il **context** è un altoparlante che diffonde un'informazione a tutti i componenti interni.
+Il primo serve, per esempio, a mettere il cursore in un campo; cambiarlo non ridisegna la pagina. Il secondo evita di passare lo stesso dato di mano in mano attraverso tanti componenti, per esempio il tema chiaro o scuro.
+**Nell'esempio:** sono frammenti. Si collega il segnalibro all'input e lo si mette a fuoco; poi si crea il tema, lo si "trasmette" con il valore "scuro" e un componente interno lo "riceve".
+```
+const inputRef = useRef(null);
+<input ref={inputRef} />
+inputRef.current.focus(); // in un evento
+
+const Tema = createContext("chiaro");
+<Tema value="scuro"><App /></Tema>
+const tema = useContext(Tema); // dentro un figlio
+```
+## Hook personalizzati
+**In parole semplici:** gli **hook** sono i comandi di React che iniziano con `use`. Puoi inventarne di tuoi per non copiare la stessa logica in più componenti.
+È come salvare una sequenza di gesti e darle un nome. Devono stare all'inizio del componente, sempre nello stesso ordine, perché React li riconosce proprio dall'ordine.
+**Nell'esempio:** `useToggle` è un interruttore: tiene memoria di acceso o spento e offre il comando per invertirlo (il punto esclamativo significa "il contrario di"). Lo potrai usare per menu, finestre e pannelli.
+```
+function useToggle(iniziale = false) {
+  const [on, setOn] = useState(iniziale);
+  const toggle = () => setOn(v => !v);
+  return [on, toggle];
+}
+```
+! Gli hook si chiamano solo in cima al componente, mai dentro `if` o cicli.
+## Novità di React 19
+**In parole semplici:** inviare un modulo richiede di gestire l'attesa, il risultato e gli errori. React 19 offre strumenti che lo fanno quasi da soli.
+Un'**Action** è la funzione che parte quando invii il modulo. Mentre lavora, React sa che è "in corso", così puoi disattivare il pulsante ed evitare doppi invii.
+**Nell'esempio:** `useActionState` dà tre cose: il risultato (qui chiamato `errore`), l'azione da collegare al modulo e un sì/no `inCorso`. La funzione legge il campo `nome` e lo salva con `salva`, una funzione che devi scrivere tu.
+- **Actions** e `useActionState` per i form con stato di invio
+- `useOptimistic` per aggiornare subito l'interfaccia
+- `ref` si passa come una normale prop
+```
+const [errore, azione, inCorso] = useActionState(
+  async (prima, formData) => await salva(formData.get("nome")),
+  null
+);
+
+<form action={azione}>
+  <input name="nome" />
+  <button disabled={inCorso}>Salva</button>
+</form>
+```
+</script>
+
+<script type="text/plain" id="d-angular">
+## Cos'è e come si inizia
+**In parole semplici:** Angular è una cassetta degli attrezzi completa, creata da Google, per costruire applicazioni web grandi e ordinate.
+Si scrive in TypeScript. Include già ciò che serve: cambiare pagina, gestire moduli, chiedere dati a un server. La **CLI** è un programma da terminale che crea i file al posto tuo.
+**Nell'esempio:** il primo comando installa la CLI sul computer, il secondo crea un progetto chiamato `mia-app`, il terzo lo avvia così lo vedi nel browser, il quarto genera un nuovo componente chiamato `card`.
+```
+npm install -g @angular/cli
+ng new mia-app
+ng serve
+ng generate component card
+```
+## Componenti
+**In parole semplici:** un **componente** è un mattoncino dell'interfaccia: un menu, una scheda, un pulsante speciale.
+Ha tre parti: la logica (cosa sa e cosa fa), il **template** (l'HTML che mostra) e lo stile. L'etichetta `@Component`, detta **decoratore**, dice ad Angular che quella classe è un componente.
+**Nell'esempio:** `selector` è il nome del nuovo tag che potrai scrivere nelle pagine. Il template mostra "Ciao" seguito dal valore di `nome`. Lo stile colora il titolo di rosso. La classe `Saluto` contiene il nome "Paolo".
+```
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-saluto",
+  template: `<h1>Ciao {{ nome }}</h1>`,
+  styles: `h1 { color: crimson; }`,
+})
+export class Saluto {
+  nome = "Paolo";
+}
+```
+## Binding nel template
+**In parole semplici:** il **binding** è un filo che collega il codice alla pagina: se cambia da una parte, si aggiorna dall'altra.
+Il tipo di parentesi indica la direzione. Doppie graffe: mostra un valore. Quadre: passa un valore a un elemento. Tonde: la pagina avvisa il codice che è successo qualcosa. Quadre e tonde insieme: avanti e indietro.
+**Nell'esempio:** il titolo viene scritto nella pagina; l'immagine riceve l'indirizzo del file; toccando il pulsante si esegue `salva`; il campo di testo e la variabile `nome` restano sempre uguali.
+```
+<h2>{{ titolo }}</h2>               <!- interpolazione ->
+<img [src]="foto">                  <!- proprietà ->
+<button (click)="salva()">OK</button> <!- evento ->
+<input [(ngModel)]="nome">          <!- due direzioni ->
+```
+! Per `ngModel` importa `FormsModule` nel componente.
+## Signals
+**In parole semplici:** un **signal** è un valore con un campanello: quando cambia, avvisa chi lo sta usando.
+Così Angular aggiorna solo le parti di pagina interessate. Per leggerlo si mettono le parentesi, come per chiamare una funzione; per cambiarlo si usa `set` (nuovo valore) o `update` (calcolato dal precedente).
+**Nell'esempio:** `quantita` parte da 1. `totale` è un valore calcolato: sempre quantità per 10, come una formula di un foglio di calcolo. `aggiungi` aumenta la quantità, e il totale si aggiorna da solo.
+```
+import { signal, computed } from "@angular/core";
+
+export class Carrello {
+  quantita = signal(1);
+  totale = computed(() => this.quantita() * 10);
+
+  aggiungi() {
+    this.quantita.update(q => q + 1);
+  }
+}
+// nel template: {{ totale() }}
+```
+## Controllo di flusso
+**In parole semplici:** sono le istruzioni dentro la pagina per dire "mostra solo se" e "ripeti per ognuno".
+`@if` e `@else` scelgono tra due blocchi, `@for` ripete un blocco per ogni elemento di una lista, `@switch` sceglie tra diversi casi. `track` indica come riconoscere ogni elemento, per esempio dal suo numero identificativo.
+**Nell'esempio:** se la lista degli utenti ha almeno un elemento, si scrive una riga per ciascuno; altrimenti "Nessun utente". Sotto, se il ruolo è "admin" compare "Admin", in tutti gli altri casi "Utente".
+```
+@if (utenti().length) {
+  @for (u of utenti(); track u.id) {
+    <li>{{ u.nome }}</li>
+  }
+} @else {
+  <p>Nessun utente</p>
+}
+
+@switch (ruolo) {
+  @case ("admin") { <b>Admin</b> }
+  @default { <span>Utente</span> }
+}
+```
+## Input e output
+**In parole semplici:** sono il modo in cui due componenti si parlano. L'**input** è ciò che il genitore dà al figlio; l'**output** è il messaggio che il figlio manda indietro.
+Come in una famiglia: il genitore consegna la lista della spesa, il figlio telefona per dire "fatto".
+**Nell'esempio:** la `Card` pretende un titolo (`required`) e sa lanciare il segnale `scelto`. Quando chiami `scegli`, `emit` spedisce il titolo. Nel secondo blocco il genitore le passa "Libro" e, quando riceve il segnale, esegue `apri` con il valore ricevuto (`$event`).
+```
+export class Card {
+  titolo = input.required<string>();
+  scelto = output<string>();
+
+  scegli() { this.scelto.emit(this.titolo()); }
+}
+```
+```
+<app-card titolo="Libro" (scelto)="apri($event)" />
+```
+! Nel genitore aggiungi `Card` all'elenco `imports`.
+## Servizi e dependency injection
+**In parole semplici:** un **servizio** è un ufficio a disposizione di tutti: fa un lavoro (per esempio procurare i dati) che diversi componenti possono chiedere.
+La **dependency injection** significa che non costruisci tu l'ufficio: dici "mi serve" con `inject` e Angular te lo mette a disposizione. Così i componenti si occupano solo di ciò che si vede.
+**Nell'esempio:** `providedIn: "root"` crea un unico servizio per tutta l'app. Al suo interno usa `HttpClient`, lo strumento per parlare con i server, e offre il metodo `lista` che chiede gli utenti.
+```
+@Injectable({ providedIn: "root" })
+export class UtentiService {
+  private http = inject(HttpClient);
+
+  lista() {
+    return this.http.get<Utente[]>("/api/utenti");
+  }
+}
+```
+## Observable e HTTP
+**In parole semplici:** un **Observable** è come un abbonamento: i dati arrivano quando sono pronti, ma solo se ti sei iscritto.
+**HTTP** è il modo in cui il browser e il server si scambiano richieste e risposte. Con `subscribe` ti iscrivi e spieghi cosa fare quando arrivano i dati e cosa fare se qualcosa va storto.
+**Nell'esempio:** la lista `utenti` parte vuota. `ngOnInit` è il momento in cui il componente nasce: lì chiediamo i dati al servizio. Se arrivano (`next`) li mettiamo nella lista; se c'è un problema (`error`) lo scriviamo nella console.
+```
+private servizio = inject(UtentiService);
+utenti = signal<Utente[]>([]);
+
+ngOnInit() {
+  this.servizio.lista().subscribe({
+    next: dati => this.utenti.set(dati),
+    error: err => console.error(err),
+  });
+}
+```
+## Routing
+**In parole semplici:** il **routing** è il navigatore dell'app: in base all'indirizzo decide quale schermata mostrare.
+La pagina non viene ricaricata da zero: cambia solo la parte centrale, come in un'app del telefono. Si prepara un elenco di coppie indirizzo e componente.
+**Nell'esempio:** l'indirizzo vuoto apre la Home; `utente/:id` apre il dettaglio, dove `:id` è un numero variabile; i due asterischi raccolgono qualsiasi altro indirizzo. `routerLink` è il link e `router-outlet` è il riquadro dove appare la schermata.
+```
+export const routes: Routes = [
+  { path: "", component: Home },
+  { path: "utente/:id", component: Dettaglio },
+  { path: "**", component: NonTrovato },
+];
+```
+```
+<a routerLink="/">Home</a>
+<router-outlet />
+```
+## Reactive Forms
+**In parole semplici:** è un modo di costruire i moduli in cui le regole stanno nel codice e non sparse nella pagina.
+Ogni campo è un `FormControl`, e l'insieme dei campi è un `FormGroup`. A ogni campo assegni dei controlli automatici, detti **validatori**, e puoi sempre chiedere al modulo se è compilato bene.
+**Nell'esempio:** il modulo ha un solo campo, l'email, che è obbligatoria e deve avere la forma giusta. All'invio, i valori vengono stampati solo se `valid` è vero. Nell'HTML, `formControlName` collega la casella al campo.
+```
+form = new FormGroup({
+  email: new FormControl("", [Validators.required, Validators.email]),
+});
+
+invia() {
+  if (this.form.valid) console.log(this.form.value);
+}
+```
+```
+<form [formGroup]="form" (ngSubmit)="invia()">
+  <input formControlName="email">
+</form>
+```
+! Importa `ReactiveFormsModule`. Nelle versioni recenti esistono anche i Signal Forms.
+</script>
+
+<style>
+.openEd{width:100%;margin-top:14px;padding:14px;border-radius:14px;border:0;background:#1e1e1e;color:#fff;font:700 15px 'JetBrains Mono',monospace;cursor:pointer;border-left:6px solid #007acc;text-align:left}
+.try{background:#007acc;color:#fff;border:0;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer;margin-right:6px}
+.vs{background:#1e1e1e;color:#d4d4d4;border-radius:12px;overflow:hidden;margin-top:10px}
+.vtabs{display:flex;background:#252526;overflow-x:auto}
+.vtabs button{background:#2d2d2d;color:#a0a0a0;border:0;border-top:2px solid transparent;padding:9px 14px;font:13px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap}
+.vtabs button.on{background:#1e1e1e;color:#fff;border-top-color:#007acc}
+.area{display:flex;height:min(46vh,380px);min-height:240px}
+.gut{padding:10px 8px;text-align:right;color:#858585;overflow:hidden;min-width:38px}
+.gut,.area pre,.area textarea{font:16px/24px 'JetBrains Mono',ui-monospace,monospace;font-variant-ligatures:none;white-space:pre;letter-spacing:0}
+.stack{position:relative;flex:1;min-width:0}
+.stack pre,.stack textarea{position:absolute;inset:0;margin:0;padding:10px;border:0;overflow:auto;tab-size:2}
+.stack pre{pointer-events:none;overflow:hidden;color:#d4d4d4;border-radius:0}
+.stack textarea{width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:#fff;outline:0}
+.keys{display:flex;gap:4px;overflow-x:auto;background:#252526;padding:6px}
+.keys button{flex:none;min-width:36px;padding:7px;background:#3c3c3c;color:#fff;border:0;border-radius:6px;font:15px 'JetBrains Mono',monospace}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#007acc;color:#fff;padding:6px 10px;font-size:13px}
+.status button{background:#fff;color:#005a99;border:0;border-radius:6px;padding:6px 16px;font-weight:700;cursor:pointer}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tools button,.tools a{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none}
+.out h3{margin:16px 0 6px;font-size:15px}
+.out iframe{width:100%;height:280px;border:1px solid var(--ln);border-radius:12px;background:#fff}
+#log{background:#1e1e1e;color:#d4d4d4;border-radius:12px;padding:10px 12px;min-height:60px;font:13px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .err{color:#f48771}#log .hint{color:#8d93bd}
+</style>
+<script>
+(()=>{
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+const MODES={web:{n:'HTML · CSS · JS',f:['index.html','style.css','script.js'],run:1},ts:{n:'TypeScript',f:['script.ts'],run:1},react:{n:'React',f:['App.jsx'],run:1},
+php:{n:'PHP e Laravel',f:['index.php'],link:['https://3v4l.org','Apri 3v4l.org per eseguire PHP']},angular:{n:'Angular',f:['app.component.ts'],link:['https://stackblitz.com','Apri StackBlitz per eseguire Angular']}};
+const DEF={'index.html':'<h1>Ciao mondo</h1>\n<button id="invia">Cliccami</button>\n<p class="risultato"></p>\n','style.css':'body { font-family: sans-serif; padding: 16px; }\nh1 { color: #2456c9; }\n',
+'script.js':'document.querySelector("#invia")?.addEventListener("click", () => {\n  console.log("Hai cliccato!");\n});\n',
+'script.ts':'const saluta = (nome: string): string => `Ciao ${nome}`;\nconsole.log(saluta("Anna"));\n',
+'App.jsx':'function App() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>Click: {n}</button>;\n}\n',
+'index.php':'<?php\necho "Ciao mondo";\n','app.component.ts':'// Incolla qui il tuo componente Angular\n'};
+const DEMO='<h1>Titolo di prova</h1>\n<nav><a href="#">Link</a></nav>\n<ul class="menu"><li>Home</li><li class="spazio">Corsi</li><li>Esci</li></ul>\n<p class="nota" id="avviso">Un paragrafo</p>\n<div class="card">Card <span class="badge">new</span></div>\n<div class="box">Box model</div>\n<div class="galleria"><div class="card">1</div><div class="card">2</div><div class="card">3</div></div>\n<div class="colonne"><div class="card">A</div><div class="card">B</div></div>\n<button class="btn">Pulsante</button>\n';
+let st={mode:'web',file:'index.html',code:{...DEF},back:null};
+try{const v=JSON.parse(localStorage.getItem('codice-editor'));if(v&&MODES[v.mode])st={...st,...v,code:{...DEF,...v.code}}}catch(e){}
+const keep=()=>{try{localStorage.setItem('codice-editor',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+let frameToken=0;
+
+window.tryCode=(topic,src)=>{
+  const map={html:['web','index.html'],css:['web','style.css'],js:['web','script.js'],ts:['ts','script.ts'],react:['react','App.jsx'],php:['php','index.php'],laravel:['php','index.php'],angular:['angular','app.component.ts']};
+  const [mode,file]=map[topic];
+  st.back={...st.code};st.mode=mode;st.file=file;
+  if(mode==='web'){
+    st.code['index.html']=topic==='html'?src:topic==='css'?DEMO:DEF['index.html'];
+    st.code['style.css']=topic==='css'?src:'';
+    st.code['script.js']=topic==='js'?src:'';
+  } else st.code[file]=src;
+  keep();location.hash='editor';
+};
+
+window.showEditor=()=>{
+  const app=$('app');app.removeAttribute('style');
+  app.innerHTML=`<div style="display:flex;gap:12px;align-items:center"><button class="try" data-home style="font-size:14px;padding:7px 14px">← Indietro</button><h2 style="margin:0">Editor</h2></div>
+  <div class="vs"><div class="vtabs" id="modes"></div><div class="vtabs" id="files"></div>
+  <div class="area"><div class="gut" id="gut"></div><div class="stack"><pre aria-hidden="true" id="paint"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Codice"></textarea></div></div>
+  <div class="keys" id="keys"></div><div class="status"><span id="pos"></span><button id="run">▶ Esegui</button></div></div>
+  <div class="tools" id="tools"></div><div class="out" id="out"></div>`;
+  const src=$('src'),paint=$('paint'),gut=$('gut'),M=()=>MODES[st.mode];
+  const sync=()=>{paint.scrollTop=src.scrollTop;paint.scrollLeft=src.scrollLeft;gut.scrollTop=src.scrollTop};
+  const draw=()=>{paint.innerHTML=hlCode(src.value)+'\n\n';gut.textContent=src.value.split('\n').map((_,i)=>i+1).join('\n')+'\n\n';sync()};
+  const pos=()=>{const a=src.value.slice(0,src.selectionStart).split('\n');$('pos').textContent=`Riga ${a.length}, col ${a.at(-1).length+1}`};
+  const changed=()=>{st.code[st.file]=src.value;keep();draw();pos()};
+  const insert=(t,back=0)=>{src.setRangeText(t,src.selectionStart,src.selectionEnd,'end');if(back)src.selectionStart=src.selectionEnd=src.selectionEnd-back;changed()};
+  const load=()=>{
+    if(!M().f.includes(st.file))st.file=M().f[0];
+    $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button data-m="${k}" class="${k===st.mode?'on':''}">${m.n}</button>`).join('');
+    $('files').innerHTML=M().f.map(f=>`<button data-f="${f}" class="${f===st.file?'on':''}">${f}</button>`).join('');
+    $('run').hidden=!M().run;src.value=st.code[st.file]??'';src.scrollTop=src.scrollLeft=0;draw();pos();
+    $('tools').innerHTML='<button id="cp">Copia</button><button id="clr">Svuota</button>'+(st.back?'<button id="undo">Ripristina il codice di prima</button>':'')+(M().link?`<a href="${M().link[0]}" target="_blank" rel="noopener">${M().link[1]}</a>`:'');
+    $('out').innerHTML=M().run?'':'<p class="mu">Questo linguaggio ha bisogno di un server o di un progetto: qui puoi scrivere e leggere il codice, per eseguirlo copialo nel sito indicato sopra.</p>';
+  };
+  src.oninput=changed;src.onscroll=sync;src.onkeyup=src.onclick=pos;
+  src.onkeydown=e=>{
+    if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();insert('  ')}
+    else if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const line=src.value.slice(0,src.selectionStart).split('\n').at(-1);insert('\n'+line.match(/^ */)[0]+(/[{(\[]$/.test(line)?'  ':''))}
+    else if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();run()}
+  };
+  $('keys').innerHTML=['Tab','{ }','( )','[ ]','< >','/','=','"','\'','`',';',':','$','.','!','=>'].map(k=>`<button data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  $('keys').onpointerdown=e=>e.preventDefault();
+  $('keys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='Tab')insert('  ');else if(k.length===3&&k[1]===' ')insert(k[0]+k[2],1);else insert(k)};
+  $('modes').onclick=e=>{const m=e.target.dataset.m;if(m){st.mode=m;keep();load()}};
+  $('files').onclick=e=>{const f=e.target.dataset.f;if(f){st.file=f;keep();load()}};
+  $('tools').onclick=e=>{const b=e.target;
+    if(b.id==='cp'){const f=()=>{src.select();b.textContent='Selezionato'};try{navigator.clipboard.writeText(src.value).then(()=>b.textContent='Copiato ✓',f)}catch(x){f()}}
+    else if(b.id==='clr'){st.back={...st.code};st.code[st.file]='';keep();load()}
+    else if(b.id==='undo'){st.code=st.back;st.back=null;keep();load()}
+  };
+  $('run').onclick=run;load();
+};
+
+function run(){
+  const out=$('out'),c=st.code,mode=st.mode;if(!MODES[mode].run)return;
+  out.innerHTML='<h3>Anteprima</h3><iframe sandbox="allow-scripts" title="Anteprima"></iframe><h3>Console</h3><div id="log"><span class="hint">Qui compare ciò che stampi con console.log()</span></div>';
+  const token=String(++frameToken),safe=s=>s.replace(/<\/script/gi,'<\\/script');
+  const S='<scr'+'ipt',E='<\/scr'+'ipt>';
+  const bridge=S+`>(()=>{const send=(t,a)=>parent.postMessage({ct:"${token}",t,m:a.map(x=>{if(x instanceof Error)return x.name+": "+x.message;if(typeof x==="object"&&x!==null){try{return JSON.stringify(x)}catch(e){}}return String(x)}).join(" ")},"*");for(const k of["log","info","warn","error"])console[k]=(...a)=>send(k,a);onerror=(m)=>send("error",[m]);onunhandledrejection=e=>send("error",[e.reason])})()`+E;
+  const lib=u=>S+` src="${CDN+u}" onerror="console.error('Non riesco a scaricare la libreria: controlla la connessione')">`+E;
+  let body='';
+  if(mode==='web'){
+    const js=c['script.js'],isMod=/^\s*(import|export)\s|^\s*await\s|=\s*await\s/m.test(js);
+    body='<style>'+c['style.css']+'</style>'+c['index.html']+S+(isMod?' type="module"':'')+'>'+safe(js)+'\n'+E;
+  } else {
+    const code=safe(JSON.stringify(c[mode==='ts'?'script.ts':'App.jsx']));
+    if(mode==='ts') body=lib('typescript/5.4.5/typescript.min.js')+S+`>try{const r=ts.transpileModule(${code},{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},reportDiagnostics:true});if(r.diagnostics.length)r.diagnostics.forEach(d=>console.error(ts.flattenDiagnosticMessageText(d.messageText," ")));else{const s=document.createElement("script");s.type="module";s.textContent=r.outputText;document.body.append(s)}}catch(e){console.error(e)}`+E;
+    else body='<div id="root"></div>'+lib('react/18.3.1/umd/react.development.js')+lib('react-dom/18.3.1/umd/react-dom.development.js')+lib('babel-standalone/7.23.5/babel.min.js')+S+`>try{let code=${code}.replace(/^\\s*import[^\\n]*$/gm,"").replace(/^\\s*export\\s+(default\\s+)?/gm,"");const names=[...code.matchAll(/function\\s+([A-Z]\\w*)/g)].map(m=>m[1]);const name=names.includes("App")?"App":names.pop();const js=Babel.transform(code,{presets:["react"]}).code;const C=new Function("React","const {useState,useEffect,useRef,useContext,createContext}=React;"+js+"\\nreturn "+(name||"null"))(React);if(C)ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(C));else console.error("Scrivi un componente, per esempio: function App() { ... }")}catch(e){console.error(e)}`+E;
+  }
+  out.querySelector('iframe').srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body>'+bridge+body;
+  out.scrollIntoView({block:'nearest'});
+}
+addEventListener('message',e=>{
+  const d=e.data,log=$('log'),f=document.querySelector('.out iframe');
+  if(!log||!f||e.source!==f.contentWindow||d?.ct!==String(frameToken))return;
+  log.querySelector('.hint:only-child')?.remove();
+  const line=document.createElement('div');line.textContent=String(d.m);if(d.t==='error')line.className='err';log.append(line);
+  if(/is not defined/.test(d.m)){const h=document.createElement('div');h.className='hint';h.textContent='Suggerimento: molti esempi sono pezzi di codice. Dichiara prima la variabile che manca e riprova.';log.append(h)}
+});
+})();
+</script>
+<script>
+(()=>{
+const T=[['html','HTML','HTML','#d9532c','La struttura delle pagine'],['css','CSS','CSS','#2a6fd6','Stile e layout'],['js','JavaScript','JS','#9a7b00','La logica nel browser'],['ts','TypeScript','TS','#2f74c0','JavaScript con i tipi'],['php','PHP','PHP','#66699f','Il linguaggio lato server'],['laravel','Laravel','LA','#e0392b','Framework PHP'],['react','React','RE','#10809c','Interfacce a componenti'],['angular','Angular','NG','#b8175c','Framework completo']];
+const COL={html:['#c2461f','#fff'],css:['#2456c9','#fff'],js:['#f4cd3f','#1d1a05'],ts:['#1d6c9e','#fff'],php:['#5d50a8','#fff'],laravel:['#c22d29','#fff'],react:['#0b7486','#fff'],angular:['#a8175a','#fff']};
+const EXT={html:'.html',css:'.css',js:'.js',ts:'.ts',php:'.php',laravel:'php⚙',react:'.jsx',angular:'ng'};
+EXT.laravel='::';EXT.angular='@()';
+const sty=id=>`--c:${COL[id][0]};--on:${COL[id][1]}`;
+// colorazione del codice: cambia solo l'aspetto, il testo copiato resta identico
+const TK=/(\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<![:\\])\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(<\/?[A-Za-z][\w-]*|(?<![=\->\s])\/?>(?!=)|\/>)|(\$\w+)|(\b(?:const|let|var|function|return|if|else|for|foreach|of|class|extends|implements|new|import|export|from|async|await|try|catch|throw|public|private|protected|readonly|interface|type|use|echo|match|default|fn|this|true|false|null)\b|@\w+)|(\b\d+(?:\.\d+)?(?:px|rem|vh|s|fr)?\b)/g;
+function hl(src){let out='',last=0,m;TK.lastIndex=0;while((m=TK.exec(src))){const k='cstvkn'[m.slice(1).findIndex(x=>x!==undefined)];out+=esc(src.slice(last,m.index))+`<span class="tk-${k}">${esc(m[0])}</span>`;last=TK.lastIndex}return out+esc(src.slice(last))}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*<>]+)\*/g,(m,a)=>'<i>'+a+'</i>');
+// testo fuori dal codice: il markup inline non tocca ciò che sta tra backtick
+const fmt=s=>s.split(/(`[^`]+`)/).map(p=>p[0]==='`'?'<code>'+esc(p.slice(1,-1))+'</code>':inl(p)).join('');
+function parse(id){
+  const raw=document.getElementById('d-'+id).textContent.replace(/<\\\//g,'</').replace(/<!-( .*? )->/g,'<!--$1-->');
+  const out=[];let c=null,code=null,list=false;
+  const close=()=>{if(list){c.html+='</ul>';list=false}};
+  for(const l of raw.split('\n')){
+    if(code!==null){ if(l==='```'){c.html+='<div class="code"><div class="cbar"><button class="try">Prova</button><button class="copy">Copia</button></div><pre><code>'+hl(code.join('\n'))+'</code></pre></div>';code=null}else code.push(l);continue}
+    if(l.startsWith('## ')){if(c)close();c={t:l.slice(3),html:'',raw:''};out.push(c);continue}
+    if(!c)continue;
+    c.raw+=l+'\n';
+    if(l==='```'){close();code=[]}
+    else if(l.startsWith('- ')){if(!list){c.html+='<ul>';list=true}c.html+='<li>'+fmt(l.slice(2))+'</li>'}
+    else if(l.startsWith('! ')){close();c.html+='<div class="tip">💡 '+fmt(l.slice(2))+'</div>'}
+    else if(l.trim()){close();c.html+='<p>'+fmt(l)+'</p>'}
+  }
+  if(c)close();
+  return out;
+}
+window.hlCode=hl;window.esc=esc;
+const D={};T.forEach(t=>D[t[0]]=parse(t[0]));
+let done={};try{done=JSON.parse(localStorage.getItem('codice-done'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('codice-done',JSON.stringify(done))}catch(e){}};
+const key=(id,c)=>id+'|'+c.t;
+const count=id=>D[id].filter(c=>done[key(id,c)]).length;
+const app=document.getElementById('app');
+let openIdx=null,query='';
+
+function home(){
+  const tot=T.reduce((a,t)=>a+D[t[0]].length,0),fatti=T.reduce((a,t)=>a+count(t[0]),0);
+  app.removeAttribute('style');
+  app.innerHTML=`<header class="hero"><h1>Codice<br>Tascabile</h1><div class="meter" aria-hidden="true">${T.map(([id])=>{const p=100*count(id)/D[id].length;return `<i style="flex:${D[id].length};${sty(id)}"><b style="width:${p}%" ${p?'data-on':''}></b></i>`}).join('')}</div><p>${fatti} di ${tot} concetti studiati</p><button class="openEd" data-go="editor">&lt;/&gt; Apri l'editor</button></header>
+  <input type="search" id="q" placeholder="Cerca: flexbox, array, rotte…" aria-label="Cerca un concetto"><div id="res"></div>`;
+  const q=document.getElementById('q'),res=document.getElementById('res');
+  const draw=()=>{
+    query=q.value;const s=query.trim().toLowerCase();
+    if(!s){res.innerHTML='<div class="grid">'+T.map(([id,n,b,col,d])=>`<button class="topic" data-go="${id}" style="${sty(id)}"><span class="ext" aria-hidden="true">${EXT[id]}</span><b>${n}</b><small>${d}</small><span class="track"><i style="display:block;width:${100*count(id)/D[id].length}%"></i></span><small>${count(id)} di ${D[id].length}</small></button>`).join('')+'</div>';return}
+    const hits=[];T.forEach(([id,n])=>D[id].forEach((c,i)=>{if((c.t+' '+c.raw).toLowerCase().includes(s))hits.push(`<button class="hit" style="${sty(id)}" data-go="${id}" data-i="${i}">${esc(c.t)}<small>${n}</small></button>`)}));
+    res.innerHTML=hits.join('')||'<p class="mu">Nessun risultato.</p>';
+  };
+  q.value=query;q.oninput=draw;draw();
+}
+function topic(id){
+  const i=T.findIndex(t=>t[0]===id),nx=T[(i+1)%T.length];
+  app.style.cssText=sty(id);
+  app.innerHTML=`<header class="head"><button class="back" data-home>← Indietro</button><h2>${T[i][1]}</h2><p>${T[i][4]}. <span id="cnt">${count(id)}/${D[id].length}</span> studiati</p></header>`+
+  D[id].map((c,k)=>`<details data-k="${k}" class="${done[key(id,c)]?'done':''}"><summary><span class="n">${k+1}</span><span class="t">${esc(c.t)}</span></summary><div class="body">${c.html}<button class="mark">${done[key(id,c)]?'✓ Studiato':'Segna come studiato'}</button></div></details>`).join('')+
+  `<button class="nextbtn" style="${sty(nx[0])}" data-go="${nx[0]}">Prossimo argomento: ${nx[1]}</button>`;
+  app.dataset.id=id;
+}
+function route(){
+  const id=location.hash.slice(1);
+  if(id==='editor'){showEditor();scrollTo(0,0)}
+  else if(D[id]){topic(id);scrollTo(0,0);if(openIdx!==null){const d=app.querySelector(`details[data-k="${openIdx}"]`);if(d){d.open=true;d.scrollIntoView()}openIdx=null}}
+  else{home();scrollTo(0,0)}
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){openIdx=b.dataset.i??null;location.hash=b.dataset.go}
+  else if(b.hasAttribute('data-home'))location.hash='';
+  else if(b.classList.contains('try')&&b.closest('.code'))tryCode(app.dataset.id,b.closest('.code').querySelector('pre').textContent);
+  else if(b.classList.contains('copy')){
+    const txt=b.closest('.code').querySelector('pre').textContent;
+    const fail=()=>{const r=document.createRange();r.selectNodeContents(b.closest('.code').querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selezionato'};
+    try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copiato ✓';setTimeout(()=>b.textContent='Copia',1500)},fail)}catch(x){fail()}
+  }
+  else if(b.classList.contains('mark')){
+    const d=b.closest('details'),id=app.dataset.id,k=key(id,D[id][d.dataset.k]);
+    done[k]=!done[k];save();d.classList.toggle('done',done[k]);
+    b.textContent=done[k]?'✓ Studiato':'Segna come studiato';
+    document.getElementById('cnt').textContent=count(id)+'/'+D[id].length;
+  }
+});
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
