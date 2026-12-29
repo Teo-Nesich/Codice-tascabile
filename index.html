@@ -81,7 +81,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:02</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:08</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -1504,6 +1504,234 @@ A| Invece di creare un servizio con `new`, il componente lo richiede, per esempi
 Q| Perché una chiamata con `HttpClient` non parte?
 C| this.http.get("/api/utenti");
 A| Perché restituisce un Observable: la richiesta parte solo quando qualcuno si iscrive con `subscribe`.
+## html
+Q| A cosa serve `<!DOCTYPE html>`?
+A| Dice al browser che la pagina usa l'HTML moderno, così la interpreta secondo le regole standard.
+Q| Che differenza c'è tra `head` e `body`?
+A| `head` contiene informazioni sulla pagina, come titolo, codifica e file collegati. `body` contiene ciò che l'utente vede.
+Q| Che differenza c'è tra un elemento di blocco e uno in linea?
+A| Quello di blocco, come `div` o `p`, va a capo e occupa la larghezza disponibile. Quello in linea, come `span` o `a`, sta dentro il testo.
+Q| Perché è importante il `label` in un form?
+A| Collega il testo al campo: toccandolo si attiva il campo e il lettore di schermo sa cosa chiede.
+F| Come li colleghi?
+R| Con `for` nel label uguale all'`id` del campo, oppure mettendo il campo dentro il label.
+Q| Che differenza c'è tra `strong` e `b`?
+A| Entrambi mostrano il grassetto, ma `strong` indica che il testo è importante, `b` è solo grafico.
+Q| A cosa serve il meta `viewport`?
+A| Dice al telefono di usare la larghezza reale dello schermo, senza rimpicciolire la pagina come se fosse un computer.
+Q| Come apri un link in una nuova scheda?
+A| Con l'attributo `target="_blank"` sul tag `a`.
+Q| Quando usi una lista `ul` e quando `ol`?
+A| `ul` quando l'ordine non conta, `ol` quando conta, per esempio i passi di una ricetta.
+Q| Quando è corretto usare una tabella?
+A| Per dati che hanno righe e colonne. Non per disporre gli elementi della pagina: per quello c'è il CSS.
+Q| Cosa fa l'attributo `required`?
+A| Impedisce di inviare il form se il campo è vuoto.
+F| Basta per essere sicuri dei dati?
+R| No, si può aggirare: il server deve controllare di nuovo.
+Q| A cosa serve `defer` nel tag `script`?
+A| Scarica lo script senza fermare la lettura della pagina e lo esegue quando l'HTML è stato letto tutto.
+Q| Come puoi rendere una pagina più accessibile?
+A| Tag semantici, testi `alt`, label nei form, titoli in ordine, buon contrasto e uso possibile da tastiera.
+## css
+Q| In quali modi puoi collegare il CSS a una pagina?
+A| Con un file esterno tramite `link`, con un tag `style` nella pagina o con l'attributo `style` sul singolo elemento. Il file esterno è il più ordinato.
+Q| Che differenza c'è tra `margin` e `padding`?
+A| `padding` è lo spazio dentro il bordo, `margin` quello fuori, tra un elemento e gli altri.
+Q| Che differenza c'è tra `.card p` e `.card > p`?
+A| Il primo prende tutti i paragrafi dentro la card, a qualsiasi livello. Il secondo solo i figli diretti.
+Q| Che differenza c'è tra `display: none` e `visibility: hidden`?
+A| Con `none` l'elemento sparisce e non occupa spazio. Con `hidden` non si vede ma il suo spazio resta.
+Q| In Flexbox, cosa fanno `justify-content` e `align-items`?
+A| Il primo distribuisce gli elementi lungo l'asse principale, il secondo li allinea sull'asse trasversale.
+F| E con `flex-direction: column`?
+R| L'asse principale diventa verticale, quindi i due si scambiano i ruoli visivi.
+Q| Cosa significa `1fr` in Grid?
+A| Una parte dello spazio libero. Con `1fr 2fr` la seconda colonna riceve il doppio della prima.
+Q| Che differenza c'è tra `fixed` e `sticky`?
+A| `fixed` resta sempre fermo rispetto allo schermo. `sticky` scorre con la pagina finché raggiunge un punto, poi si aggancia.
+Q| Cos'è una pseudo-classe?
+A| Uno stato o una posizione dell'elemento, come `:hover`, `:focus` o `:first-child`.
+Q| Cos'è l'approccio mobile first?
+A| Scrivo prima gli stili per il telefono e poi aggiungo con `min-width` quelli per schermi più grandi.
+Q| A cosa servono le variabili CSS?
+A| A definire un valore una volta e riusarlo, per esempio i colori del sito: lo cambio in un punto solo.
+Q| Cosa fa `z-index`?
+A| Decide quale elemento sta sopra quando si sovrappongono. Funziona sugli elementi posizionati e sugli elementi di flex e grid.
+Q| Che differenza c'è tra una `transition` e una `animation`?
+A| La transition rende graduale il passaggio tra due stati. L'animation segue dei passaggi definiti con `@keyframes` e può partire da sola.
+## js
+Q| Quali sono i tipi principali in JavaScript?
+A| Stringa, numero, boolean, `null`, `undefined`, bigint e symbol sono i primitivi. Poi ci sono gli oggetti, compresi array e funzioni.
+Q| Che differenza c'è tra `null` e `undefined`?
+A| `undefined` vuol dire che un valore non è stato assegnato. `null` è un vuoto messo di proposito.
+Q| Cosa stampa questo codice?
+C| console.log("5" + 2);
+C| console.log("5" - 2);
+A| `52` e `3`. Il `+` con una stringa concatena, il `-` converte la stringa in numero.
+Q| Cosa stampa questo codice?
+C| const a = [1, 2];
+C| const b = a;
+C| b.push(3);
+C| console.log(a.length);
+A| 3: `a` e `b` indicano lo stesso array.
+F| Come ne fai una copia?
+R| Con lo spread: `const b = [...a];`
+Q| Cos'è il DOM?
+A| La rappresentazione della pagina come albero di oggetti che JavaScript può leggere e modificare.
+Q| Come reagisci al click di un pulsante?
+A| Lo seleziono con `querySelector` e uso `addEventListener("click", ...)`.
+Q| A cosa serve `preventDefault()`?
+A| Blocca il comportamento automatico del browser, per esempio il ricaricamento quando invio un form.
+Q| Che differenza c'è tra una arrow function e una funzione normale?
+A| La arrow è più corta e non ha un proprio `this`: usa quello del contesto in cui è scritta.
+Q| Cosa sono destructuring e spread?
+A| Il destructuring estrae valori da array o oggetti in variabili. Lo spread `...` li espande, per copiare o unire.
+Q| Cos'è una Promise e che stati ha?
+A| Un risultato che arriverà in futuro. Può essere in attesa, risolta o rifiutata.
+Q| Che differenza c'è tra `reduce` e `map`?
+A| `map` restituisce un array lungo quanto l'originale. `reduce` accumula gli elementi in un unico risultato, per esempio una somma.
+Q| Come trasformi un oggetto in JSON e viceversa?
+A| Con `JSON.stringify` ottengo il testo, con `JSON.parse` torno all'oggetto.
+## ts
+Q| Il browser esegue direttamente TypeScript?
+A| No, il codice viene prima convertito in JavaScript.
+Q| Cos'è l'inferenza dei tipi?
+A| TypeScript capisce il tipo dal valore, senza che io lo scriva.
+Q| Come rendi facoltativa una proprietà?
+A| Con il punto di domanda: `email?: string`.
+Q| Cosa fa `readonly`?
+A| Impedisce di riassegnare la proprietà dopo la creazione. È un controllo fatto in compilazione.
+Q| Cos'è il narrowing?
+A| Restringere un tipo con un controllo, come `typeof`, per poter usare i metodi giusti.
+Q| Che differenza c'è tra un array e una tupla?
+A| L'array ha un numero libero di elementi dello stesso tipo. La tupla ha lunghezza fissa e un tipo per ogni posizione.
+Q| Cosa significa il tipo `void`?
+A| Che la funzione non restituisce un valore utile.
+F| E `never`?
+R| Che non si arriva mai a restituire, per esempio una funzione che lancia sempre un errore.
+Q| A cosa serve `Partial<T>`?
+A| Crea un tipo con tutte le proprietà di `T` facoltative, utile per gli aggiornamenti.
+Q| Che differenza c'è tra `Pick` e `Omit`?
+A| `Pick` tiene solo le proprietà che indico, `Omit` le tiene tutte tranne quelle.
+Q| Come limiti una variabile a pochi valori precisi?
+A| Con una union di letterali: `type Stato = "attesa" | "ok" | "errore";`
+Q| Questo codice è corretto?
+C| function saluta(nome: string) {}
+C| saluta(42);
+A| No: la funzione vuole una stringa e riceve un numero.
+Q| Che differenza c'è tra `public` e `private` in una classe?
+A| `public` è accessibile da fuori, `private` solo dentro la classe.
+## php
+Q| Che differenza c'è tra `==` e `===` in PHP?
+A| `==` confronta il valore dopo eventuali conversioni, `===` richiede stesso valore e stesso tipo.
+Q| Che differenza c'è tra virgolette singole e doppie?
+A| Tra doppie le variabili vengono sostituite col valore, tra singole no.
+Q| Cos'è un array associativo?
+A| Un array che usa chiavi con un nome invece degli indici numerici.
+Q| Cosa sono `$_GET` e `$_POST`?
+A| Superglobali con i dati ricevuti: dall'indirizzo la prima, dal corpo della richiesta la seconda.
+Q| Come mantieni i dati di un utente tra una pagina e l'altra?
+A| Con le sessioni: `session_start()` e l'array `$_SESSION`.
+Q| Che differenza c'è tra `include` e `require`?
+A| Se il file manca, `include` dà un avviso e continua, `require` si ferma con un errore.
+Q| Cos'è un costruttore?
+A| Il metodo `__construct`, eseguito quando creo un oggetto con `new`, per prepararne i dati.
+Q| Cosa significa ereditarietà?
+A| Una classe riceve proprietà e metodi di un'altra con `extends`. In PHP il genitore è uno solo.
+Q| A cosa servono `try` e `catch`?
+A| A gestire le eccezioni: provo un'operazione e, se lancia un errore, lo intercetto senza bloccare tutto.
+Q| Cos'è PDO?
+A| L'interfaccia di PHP per lavorare con diversi database nello stesso modo, con le query preparate.
+Q| Che differenza c'è tra `match` e `switch`?
+A| `match` restituisce un valore, confronta in modo stretto e non ha bisogno di `break`.
+Q| Cosa fa `declare(strict_types=1)`?
+A| Impedisce le conversioni automatiche dei tipi scalari nelle chiamate fatte da quel file: un tipo sbagliato dà errore.
+## laravel
+Q| Cos'è Artisan?
+A| Lo strumento da terminale di Laravel: crea file, esegue migrazioni, elenca le rotte.
+Q| Dove definisci le rotte?
+A| Nella cartella `routes`: `web.php` per le pagine, `api.php` per le API.
+Q| A cosa serve il file `.env`?
+A| Contiene la configurazione dell'ambiente, come i dati del database. Non va caricato su Git.
+Q| Cos'è Eloquent?
+A| L'ORM di Laravel: ogni Model corrisponde a una tabella e lavoro con oggetti invece che con SQL.
+Q| A cosa serve `$fillable`?
+A| Elenca i campi compilabili in massa, così un utente non può modificare campi non previsti.
+Q| Che differenza c'è tra `hasMany` e `belongsTo`?
+A| `hasMany` sta nel model che ha tanti elementi, `belongsTo` in quello che contiene la chiave esterna.
+F| E per molti a molti?
+R| `belongsToMany`, con una tabella pivot.
+Q| Che differenza c'è tra `{{ }}` e `{!! !!}` in Blade?
+A| `{{ }}` rende innocuo il contenuto, `{!! !!}` lo stampa così com'è: rischioso con dati degli utenti.
+Q| Cos'è il route model binding?
+A| Laravel trova da solo il model partendo dal parametro della rotta e risponde 404 se non esiste.
+Q| Cosa fa `Route::resource`?
+A| Crea in una riga le rotte CRUD collegate ai metodi di un controller.
+Q| Come mostri gli errori di validazione in una vista?
+A| Con `@error('campo')` e la variabile `$message`, e con `old()` rimetto i valori inseriti.
+Q| Cosa fa `php artisan migrate:fresh`?
+A| Cancella tutte le tabelle e riesegue le migrazioni. Si usa solo in sviluppo.
+Q| Cos'è un'API e in che formato risponde di solito?
+A| Un punto di accesso ai dati per altri programmi, che di solito risponde in JSON.
+## react
+Q| Cos'è un componente?
+A| Un pezzo riutilizzabile di interfaccia: in React è una funzione con nome maiuscolo che restituisce JSX.
+Q| Cos'è JSX?
+A| Una sintassi simile a HTML dentro JavaScript, che viene convertita in chiamate JavaScript.
+Q| Perché in JSX scrivi `className`?
+A| Perché `class` è una parola riservata di JavaScript e JSX usa i nomi delle proprietà del DOM.
+Q| Come aggiungi un elemento a una lista nello state?
+A| Creo un nuovo array: `setLista([...lista, nuovo])`. Non uso `push` sullo state.
+Q| Cosa stampa a schermo dopo un click?
+C| const [n, setN] = useState(0);
+C| function click() { setN(n + 1); setN(n + 1); }
+A| 1: entrambe le chiamate usano lo stesso valore `n` di quel render.
+F| Come arrivi a 2?
+R| Con la forma funzionale: `setN(v => v + 1)` due volte.
+Q| Cosa significa l'array di dipendenze di `useEffect`?
+A| Dice quando rieseguire l'effect: vuoto solo al montaggio, con valori quando cambiano, assente a ogni render.
+Q| Cos'è un form controllato?
+A| Un form in cui il valore dei campi è tenuto nello state e aggiornato con `onChange`.
+Q| Cos'è `children`?
+A| La prop con il contenuto scritto tra l'apertura e la chiusura di un componente.
+Q| A cosa serve `useRef`?
+A| A conservare un valore tra i render senza ridisegnare, spesso per accedere a un elemento del DOM.
+Q| Che problema risolve il context?
+A| Passare dati a componenti lontani senza farli attraversare da tutti quelli intermedi.
+Q| Cos'è un custom hook?
+A| Una funzione che inizia con `use` e racchiude logica con hook, da riusare in più componenti.
+Q| Come mostri un elemento solo a una condizione?
+A| Con `&&`, con l'operatore ternario o con un `return` anticipato.
+## angular
+Q| Cos'è Angular CLI?
+A| Lo strumento da terminale per creare progetti, avviare il server e generare componenti e servizi.
+Q| Cos'è un componente standalone?
+A| Un componente che dichiara da sé ciò che importa, senza bisogno di un `NgModule`.
+Q| Come ripeti un elemento per ogni voce di una lista?
+A| Con `@for`, indicando `track` per riconoscere ogni elemento.
+F| A cosa serve `track`?
+R| Ad aggiornare solo gli elementi cambiati invece di ricreare tutta la lista.
+Q| Come mostri qualcosa solo a una condizione?
+A| Con `@if` e, se serve, `@else`.
+Q| Come passa un dato dal genitore al figlio?
+A| Il figlio dichiara un `input()` e il genitore lo valorizza con il binding delle proprietà.
+Q| E dal figlio al genitore?
+A| Il figlio dichiara un `output()` e chiama `emit`, il genitore ascolta con le parentesi tonde.
+Q| A cosa serve un servizio?
+A| A tenere logica e dati condivisi fuori dai componenti, per esempio le chiamate HTTP.
+Q| Cosa significa `providedIn: "root"`?
+A| Che esiste una sola istanza del servizio, condivisa da tutta l'applicazione.
+Q| Come definisci una rotta con un parametro?
+A| Con i due punti nel percorso, per esempio `utente/:id`.
+F| Come gestisci una pagina non trovata?
+R| Con la rotta `**` in fondo all'elenco.
+Q| Cos'è `ngOnInit`?
+A| Un metodo del ciclo di vita, chiamato quando il componente è inizializzato: utile per caricare i dati.
+Q| Cosa sono i Reactive Forms?
+A| Form definiti nel TypeScript con `FormGroup` e `FormControl`, con le regole di validazione nel codice.
+Q| Che differenza c'è tra un signal e un Observable?
+A| Il signal ha sempre un valore corrente che leggo subito. L'Observable emette valori nel tempo a chi si iscrive.
 </script>
 <script>
 (()=>{
@@ -1516,16 +1744,20 @@ for(const l of document.getElementById('d-quiz').textContent.split('\n')){
   if(k==='Q|'){q={t,q:v,c:[],a:'',f:'',r:''};Q.push(q)}
   else if(k==='C|')q.c.push(v);else if(k==='A|')q.a=v;else if(k==='F|')q.f=v;else if(k==='R|')q.r=v;
 }
-let S=null,len=10;
-try{const v=JSON.parse(localStorage.getItem('codice-colloquio'));if(v&&v.ids.every(i=>Q[i]))S=v}catch(e){}
-const keep=()=>{try{localStorage.setItem('codice-colloquio',JSON.stringify(S))}catch(e){}};
+let S=null,len=10,seen={};
+try{seen=JSON.parse(localStorage.getItem('codice-viste'))||{}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('codice-colloquio'));if(v&&v.qs){v.ids=v.qs.map(t=>Q.findIndex(x=>x.q===t));if(v.ids.every(i=>i>=0))S=v}}catch(e){}
+const keep=()=>{if(S)S.qs=S.ids.map(i=>Q[i].q);try{localStorage.setItem('codice-colloquio',JSON.stringify(S))}catch(e){}};
 const fmt=s=>s.split(/(`[^`]+`)/).map(p=>p[0]==='`'?'<code>'+esc(p.slice(1,-1))+'</code>':esc(p)).join('');
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function start(keys){
-  // a turno da ogni argomento, così il colloquio li tocca tutti
-  const pools=mix(keys.map(k=>mix(Q.map((x,i)=>i).filter(i=>Q[i].t===k)))),ids=[];
+  // a turno da ogni argomento; prima le domande mai viste o viste da più tempo, in ordine casuale
+  const age=i=>seen[Q[i].q]||0;
+  const pools=mix(keys.map(k=>mix(Q.map((x,i)=>i).filter(i=>Q[i].t===k)).sort((a,b)=>age(b)-age(a)))),ids=[];
   while(ids.length<len&&pools.some(p=>p.length))for(const p of pools)if(p.length&&ids.length<len)ids.push(p.pop());
-  begin(ids);
+  const now=Date.now();ids.forEach(i=>seen[Q[i].q]=now);
+  try{localStorage.setItem('codice-viste',JSON.stringify(seen))}catch(e){}
+  begin(mix(ids));
 }
 function begin(ids){S={ids,n:0,votes:[],shown:false,deep:false,draft:''};keep();draw();scrollTo(0,0)}
 function draw(){
@@ -1533,7 +1765,7 @@ function draw(){
   const top='<div style="display:flex;gap:12px;align-items:center"><button class="try" data-home style="font-size:14px;padding:7px 14px">← Indietro</button><h2 style="margin:0">Colloquio</h2></div><div class="iv">';
   if(!S){
     app.innerHTML=top+`<div class="bub boss"><small>Esaminatore</small>Buongiorno! Per quale posizione si candida? Risponda come in un colloquio vero, meglio se ad alta voce.</div>
-    <div class="pick" role="group" aria-label="Numero di domande">${[5,10,15].map(n=>`<button data-len="${n}" aria-pressed="${n===len}">${n} domande</button>`).join('')}</div>
+    <div class="pick" role="group" aria-label="Numero di domande">${[5,10,15,20].map(n=>`<button data-len="${n}" aria-pressed="${n===len}">${n} domande</button>`).join('')}</div>
     ${ROLES.map(r=>`<button class="big" data-role="${r[0]}">${r[1]}<small>${r[2]}</small></button>`).join('')}
     <h3>Oppure un solo argomento</h3><div class="pick">${Object.entries(NAMES).map(([k,n])=>`<button data-one="${k}">${n}</button>`).join('')}</div></div>`;return;
   }
