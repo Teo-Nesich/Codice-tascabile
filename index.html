@@ -80,7 +80,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:55</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 17:05</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -1212,6 +1212,48 @@ invia() {
 ! Importa `ReactiveFormsModule`. Nelle versioni recenti esistono anche i Signal Forms.
 </script>
 
+<script>
+// Protezione dai cicli infiniti: aggiunge un controllo del tempo dentro for e while
+window.__guardRun=()=>{let s=0;window.__g=()=>{if(!s){s=Date.now();setTimeout(()=>{s=0})}if(Date.now()-s>1500)throw new Error('Ciclo infinito fermato: controlla la condizione del for o del while');return true}};
+window.guardLoops=code=>{
+  const live=new Array(code.length).fill(false);
+  let i=0,last='';
+  const quoted=q=>{i++;while(i<code.length&&code[i]!==q&&code[i]!=='\n'){if(code[i]==='\\')i++;i++}i++};
+  const template=()=>{i++;while(i<code.length&&code[i]!=='`'){if(code[i]==='\\')i+=2;else if(code[i]==='$'&&code[i+1]==='{'){i+=2;scan(true)}else i++}i++};
+  function scan(inner){
+    let depth=0;
+    while(i<code.length){
+      const c=code[i],n=code[i+1];
+      if(c==='/'&&n==='/'){while(i<code.length&&code[i]!=='\n')i++}
+      else if(c==='/'&&n==='*'){const e=code.indexOf('*/',i+2);i=e<0?code.length:e+2}
+      else if(c==='"'||c==="'"){quoted(c);last='a'}
+      else if(c==='`'){template();last='a'}
+      else if(c==='/'&&(!last||'(,=:[!&|?{};+-*%<>~^'.includes(last)||/\breturn\s*$/.test(code.slice(Math.max(0,i-12),i)))){
+        let set=false;i++;while(i<code.length&&code[i]!=='\n'&&(set||code[i]!=='/')){if(code[i]==='\\')i++;else if(code[i]==='[')set=true;else if(code[i]===']')set=false;i++}i++;last='a'}
+      else{
+        if(inner){if(c==='{')depth++;else if(c==='}'){if(!depth){i++;return}depth--}}
+        live[i]=true;if(!/\s/.test(c))last=c;i++}
+    }
+  }
+  scan(false);
+  const ins=[],re=/\b(for|while)\b(\s+await)?\s*\(/g;let m;
+  while((m=re.exec(code))){
+    if(!live[m.index]||code[m.index-1]==='.'||code[m.index-1]==='$')continue;
+    const open=m.index+m[0].length-1,semi=[];let d=0,close=-1;
+    for(let k=open;k<code.length;k++){
+      if(!live[k])continue;const c=code[k];
+      if('([{'.includes(c))d++;else if(')]}'.includes(c)){if(!--d){close=k;break}}else if(c===';'&&d===1)semi.push(k);
+    }
+    if(close<0)continue;
+    if(m[1]==='while')ins.push([open+1,'__g()&&('],[close,')']);
+    else if(semi.length===2){const empty=!code.slice(semi[0]+1,semi[1]).trim();ins.push([semi[0]+1,empty?'__g()':' __g()&&('],...(empty?[]:[[semi[1],')']]))}
+    else{const b=/^\s*\{/.exec(code.slice(close+1));if(b)ins.push([close+1+b[0].length,'__g();'])}
+  }
+  return ins.sort((a,b)=>b[0]-a[0]).reduce((s,[at,t])=>s.slice(0,at)+t+s.slice(at),code);
+};
+// testo dello script da mettere dentro le anteprime
+window.guardScript=()=>'<scr'+'ipt>window.__guardRun='+window.__guardRun.toString()+';__guardRun();window.guardLoops='+window.guardLoops.toString()+'<\/scr'+'ipt>';
+</script>
 <style>
 .openEd{width:100%;margin-top:14px;padding:14px;border-radius:14px;border:0;background:#24203f;color:#fff;font:700 15px 'JetBrains Mono',monospace;cursor:pointer;border-left:6px solid #F0C38E;text-align:left}
 .try{background:#F0C38E;color:#312C51;border:0;border-radius:99px;padding:3px 12px;font-size:12px;cursor:pointer;margin-right:6px}
@@ -1311,16 +1353,17 @@ function run(){
   out.innerHTML='<h3>Anteprima</h3><iframe sandbox="allow-scripts" title="Anteprima"></iframe><h3>Console</h3><div id="log"><span class="hint">Qui compare ciò che stampi con console.log()</span></div>';
   const token=String(++frameToken),safe=s=>s.replace(/<\/script/gi,'<\\/script');
   const S='<scr'+'ipt',E='<\/scr'+'ipt>';
-  const bridge=S+`>(()=>{const send=(t,a)=>parent.postMessage({ct:"${token}",t,m:a.map(x=>{if(x instanceof Error)return x.name+": "+x.message;if(typeof x==="object"&&x!==null){try{return JSON.stringify(x)}catch(e){}}return String(x)}).join(" ")},"*");for(const k of["log","info","warn","error"])console[k]=(...a)=>send(k,a);onerror=(m)=>send("error",[m]);onunhandledrejection=e=>send("error",[e.reason])})()`+E;
+  const bridge=S+`>(()=>{let sent=0;const send=(t,a)=>++sent<=300&&parent.postMessage({ct:"${token}",t,m:a.map(x=>{if(x instanceof Error)return x.name+": "+x.message;if(typeof x==="object"&&x!==null){try{return JSON.stringify(x)}catch(e){}}return String(x)}).join(" ")},"*");for(const k of["log","info","warn","error"])console[k]=(...a)=>send(k,a);onerror=(m)=>send("error",[m]);onunhandledrejection=e=>send("error",[e.reason])})()`+E+guardScript();
   const lib=u=>S+` src="${CDN+u}" onerror="console.error('Non riesco a scaricare la libreria: controlla la connessione')">`+E;
   let body='';
   if(mode==='web'){
     const js=c['script.js'],isMod=/^\s*(import|export)\s|^\s*await\s|=\s*await\s/m.test(js);
-    body='<style>'+c['style.css']+'</style>'+c['index.html']+S+(isMod?' type="module"':'')+'>'+safe(js)+'\n'+E;
+    const page=c['index.html'].replace(/(<script(?![^>]*(?:src=|json))[^>]*>)([\s\S]*?)(<\/script>)/gi,(x,a,b,z)=>a+guardLoops(b)+z);
+    body='<style>'+c['style.css']+'</style>'+page+S+(isMod?' type="module"':'')+'>'+safe(guardLoops(js))+'\n'+E;
   } else {
     const code=safe(JSON.stringify(c[mode==='ts'?'script.ts':'App.jsx']));
-    if(mode==='ts') body=lib('typescript/5.4.5/typescript.min.js')+S+`>try{const r=ts.transpileModule(${code},{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},reportDiagnostics:true});if(r.diagnostics.length)r.diagnostics.forEach(d=>console.error(ts.flattenDiagnosticMessageText(d.messageText," ")));else{const s=document.createElement("script");s.type="module";s.textContent=r.outputText;document.body.append(s)}}catch(e){console.error(e)}`+E;
-    else body='<div id="root"></div>'+lib('react/18.3.1/umd/react.development.js')+lib('react-dom/18.3.1/umd/react-dom.development.js')+lib('babel-standalone/7.23.5/babel.min.js')+S+`>try{let code=${code}.replace(/^\\s*import[^\\n]*$/gm,"").replace(/^\\s*export\\s+(default\\s+)?/gm,"");const names=[...code.matchAll(/function\\s+([A-Z]\\w*)/g)].map(m=>m[1]);const name=names.includes("App")?"App":names.pop();const js=Babel.transform(code,{presets:["react"]}).code;const C=new Function("React","const {useState,useEffect,useRef,useContext,createContext}=React;"+js+"\\nreturn "+(name||"null"))(React);if(C)ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(C));else console.error("Scrivi un componente, per esempio: function App() { ... }")}catch(e){console.error(e)}`+E;
+    if(mode==='ts') body=lib('typescript/5.4.5/typescript.min.js')+S+`>try{const r=ts.transpileModule(${code},{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},reportDiagnostics:true});if(r.diagnostics.length)r.diagnostics.forEach(d=>console.error(ts.flattenDiagnosticMessageText(d.messageText," ")));else{const s=document.createElement("script");s.type="module";s.textContent=guardLoops(r.outputText);document.body.append(s)}}catch(e){console.error(e)}`+E;
+    else body='<div id="root"></div>'+lib('react/18.3.1/umd/react.development.js')+lib('react-dom/18.3.1/umd/react-dom.development.js')+lib('babel-standalone/7.23.5/babel.min.js')+S+`>try{let code=${code}.replace(/^\\s*import[^\\n]*$/gm,"").replace(/^\\s*export\\s+(default\\s+)?/gm,"");const names=[...code.matchAll(/function\\s+([A-Z]\\w*)/g)].map(m=>m[1]);const name=names.includes("App")?"App":names.pop();const js=Babel.transform(code,{presets:["react"]}).code;const C=new Function("React","const {useState,useEffect,useRef,useContext,createContext}=React;"+guardLoops(js)+"\\nreturn "+(name||"null"))(React);if(C)ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(C));else console.error("Scrivi un componente, per esempio: function App() { ... }")}catch(e){console.error(e)}`+E;
   }
   out.querySelector('iframe').srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body>'+bridge+body;
   out.scrollIntoView({block:'nearest'});
@@ -2213,7 +2256,7 @@ function play(c){
 function show(results,error,c,next){
   const ok=!error&&results.length&&results.every(r=>r[1]);
   if(ok){done[c.id]=true;store()}
-  $('result').innerHTML=`<div class="res ${ok?'ok':''}"><b>${ok?'🎉 Corretto! Sfida superata.':'❌ Non ancora. Guarda cosa manca:'}</b><ul>${results.map(r=>`<li>${r[1]?'✅':'❌'} ${esc(r[0])}</li>`).join('')}</ul>${error?`<p>Errore nel codice: <code>${esc(error)}</code><br>Controlla parentesi e virgolette.</p>`:''}${ok&&next?`<button class="toBest" data-go="sfida-${next.id}">Prossima sfida: ${esc(next.title)}</button>`:ok?'<button class="toBest" data-go="sfide">Torna alle sfide</button>':'<p>Correggi e controlla di nuovo, oppure chiedi un suggerimento.</p>'}</div>`;
+  $('result').innerHTML=`<div class="res ${ok?'ok':''}"><b>${ok?'🎉 Corretto! Sfida superata.':'❌ Non ancora. Guarda cosa manca:'}</b><ul>${results.map(r=>`<li>${r[1]?'✅':'❌'} ${esc(r[0])}</li>`).join('')}</ul>${error?`<p>Errore nel codice: <code>${esc(error)}</code>${/Ciclo infinito/.test(error)?'':'<br>Controlla parentesi e virgolette.'}</p>`:''}${ok&&next?`<button class="toBest" data-go="sfida-${next.id}">Prossima sfida: ${esc(next.title)}</button>`:ok?'<button class="toBest" data-go="sfide">Torna alle sfide</button>':'<p>Correggi e controlla di nuovo, oppure chiedi un suggerimento.</p>'}</div>`;
   $('result').scrollIntoView({block:'nearest'});
 }
 function run(c,code,next){
@@ -2228,17 +2271,17 @@ function run(c,code,next){
   stage.innerHTML='<iframe sandbox="allow-scripts" title="Anteprima"></iframe>';
   const O='<scr'+'ipt>',E='<\/scr'+'ipt>';
   let fn=c.test.toString();
-  const harness=O+`(()=>{const L=[];let err="";console.log=(...a)=>L.push(a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" "));onerror=m=>{err=err||String(m)};addEventListener("load",()=>setTimeout(()=>{let r=[];try{r=(${fn})(document,L,s=>getComputedStyle(document.querySelector(s)))}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")},30))})()`+E;
+  const harness=O+`(()=>{const L=[];let err="";console.log=(...a)=>L.length<500&&L.push(a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" "));onerror=m=>{err=err||String(m)};addEventListener("load",()=>setTimeout(()=>{let r=[];try{r=(${fn})(document,L,s=>getComputedStyle(document.querySelector(s)))}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")},30))})()`+E;
   const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
   const lib=u=>'<scr'+'ipt src="'+CDN+u+'" onerror="parent.postMessage({sfida:\''+t+'\',r:[],err:\'non riesco a scaricare la libreria, controlla la connessione\'},\'*\')">'+E;
   const lit=JSON.stringify(code).replace(/</g,'\\u003c');
   // TypeScript e React: traduzione, esecuzione e controllo dopo il caricamento delle librerie
   const boot=body=>O+`(()=>{let err="";onerror=m=>{err=err||String(m)};const wait=()=>new Promise(r=>setTimeout(r,40));addEventListener("load",async()=>{let r=[];const code=${lit};try{${body}}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")})})()`+E;
-  const special=c.lang==='ts'?lib('typescript/5.4.5/typescript.min.js')+boot(`const out=ts.transpileModule(code.replace(/^\\s*export\\s+/gm,""),{compilerOptions:{target:ts.ScriptTarget.ES2022},reportDiagnostics:true});if(out.diagnostics.length)throw new Error(ts.flattenDiagnosticMessageText(out.diagnostics[0].messageText," "));const run=document.createElement("script");run.textContent=out.outputText;document.body.append(run);r=(${fn})(code)`)
-   :c.lang==='react'?lib('react/18.3.1/umd/react.development.js')+lib('react-dom/18.3.1/umd/react-dom.development.js')+lib('babel-standalone/7.23.5/babel.min.js')+'<div id="root"></div>'+boot(`const src=code.replace(/^\\s*import[^\\n]*$/gm,"").replace(/^\\s*export\\s+(default\\s+)?/gm,"");const js=Babel.transform(src,{presets:["react"]}).code;const App=new Function("React","const {useState,useEffect,useRef}=React;"+js+"\\nreturn App")(React);const root=document.getElementById("root");ReactDOM.createRoot(root).render(React.createElement(App));await wait();await wait();r=await (${fn})(root,wait,code)`)
+  const special=c.lang==='ts'?lib('typescript/5.4.5/typescript.min.js')+boot(`const out=ts.transpileModule(code.replace(/^\\s*export\\s+/gm,""),{compilerOptions:{target:ts.ScriptTarget.ES2022},reportDiagnostics:true});if(out.diagnostics.length)throw new Error(ts.flattenDiagnosticMessageText(out.diagnostics[0].messageText," "));const run=document.createElement("script");run.textContent=guardLoops(out.outputText);document.body.append(run);r=(${fn})(code)`)
+   :c.lang==='react'?lib('react/18.3.1/umd/react.development.js')+lib('react-dom/18.3.1/umd/react-dom.development.js')+lib('babel-standalone/7.23.5/babel.min.js')+'<div id="root"></div>'+boot(`const src=code.replace(/^\\s*import[^\\n]*$/gm,"").replace(/^\\s*export\\s+(default\\s+)?/gm,"");const js=Babel.transform(src,{presets:["react"]}).code;const App=new Function("React","const {useState,useEffect,useRef}=React;"+guardLoops(js)+"\\nreturn App")(React);const root=document.getElementById("root");ReactDOM.createRoot(root).render(React.createElement(App));await wait();await wait();r=await (${fn})(root,wait,code)`)
    :'';
-  const user=c.lang==='html'?code:c.lang==='css'?(c.html||'')+'<style>'+code+'</style>':(c.html||'')+O+code.replace(/<\/script/gi,'<\\/script')+'\n'+E;
-  stage.firstChild.srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif">'+(special||harness+user);
+  const user=c.lang==='html'?code:c.lang==='css'?(c.html||'')+'<style>'+code+'</style>':(c.html||'')+O+guardLoops(code).replace(/<\/script/gi,'<\\/script')+'\n'+E;
+  stage.firstChild.srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif">'+guardScript()+(special||harness+user);
   stage.firstChild.dataset.t=t;
   onResult=d=>{clearTimeout(timer);show(d.r,d.err,c,next)};
   timer=setTimeout(()=>{if($('stage')===stage)show([],'il codice non risponde',c,next)},special?20000:4000);
@@ -2315,6 +2358,12 @@ function topic(id){
   D[id].map((c,k)=>`<details data-k="${k}" class="${done[key(id,c)]?'done':''}"><summary><span class="n">${k+1}</span><span class="t">${esc(c.t)}</span></summary><div class="body">${c.html}<button class="mark">${done[key(id,c)]?'✓ Studiato':'Segna come studiato'}</button></div></details>`).join('')+
   `<button class="nextbtn" style="${sty(nx[0])}" data-go="${nx[0]}">Prossimo argomento: ${nx[1]}</button>`;
   app.dataset.id=id;
+  const sf=(window.CHALLENGES||[]).filter(c=>c.lang===id);
+  if(sf.length){
+    let ok={};try{ok=JSON.parse(localStorage.getItem('codice-sfide'))||{}}catch(e){}
+    const n=sf.filter(c=>ok[c.id]).length,go=sf.find(c=>!ok[c.id])||sf[0];
+    app.querySelector('.nextbtn').insertAdjacentHTML('beforebegin',`<section class="study prova">Hai letto la teoria? Ora scrivi tu<b>${n} / ${sf.length} sfide</b><button data-go="sfida-${go.id}">🎯 ${n===sf.length?'Rifai le sfide':'Mettiti alla prova'}</button></section>`);
+  }
   app.querySelector('.head').insertAdjacentHTML('afterend',`<button class="toBest" data-go="pratiche-${id}">★ Buone pratiche di ${T[i][1]}</button>`);
   try{localStorage.setItem('codice-ultimo',id)}catch(e){}
 }
