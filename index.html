@@ -80,7 +80,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 17:15</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 17:25</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -1888,7 +1888,7 @@ input::placeholder,textarea::placeholder{color:var(--mu);opacity:.8}
 .bp :not(pre)>code{background:#312C51}
 </style>
 <nav class="tabbar" id="tabbar" aria-label="Sezioni">
-<a href="#" data-tab=""><i aria-hidden="true">⌂</i>Home</a><a href="#editor" data-tab="editor"><i aria-hidden="true">&lt;/&gt;</i>Editor</a><a href="#sfide" data-tab="sfide"><i aria-hidden="true">🎯</i>Sfide</a><a href="#colloquio" data-tab="colloquio"><i aria-hidden="true">💼</i>Colloquio</a><a href="#pratiche" data-tab="pratiche"><i aria-hidden="true">★</i>Pratiche</a>
+<a href="#" data-tab=""><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></i>Home</a><a href="#editor" data-tab="editor"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i>Editor</a><a href="#sfide" data-tab="sfide"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i>Sfide</a><a href="#colloquio" data-tab="colloquio"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg></i>Colloquio</a><a href="#pratiche" data-tab="pratiche"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></i>Pratiche</a>
 </nav>
 <script type="text/plain" id="d-best">
 ## html
@@ -2254,9 +2254,16 @@ function play(c){
   $('reset').onclick=()=>{src.value=c.start;changed();$('result').innerHTML=$('stage').innerHTML=''};
   $('check').onclick=()=>run(c,src.value,next);
 }
+function party(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=document.createElement('div');box.className='party';box.setAttribute('aria-hidden','true');
+  const col=['#F0C38E','#F1AA9B','#9fd8a8','#fff7ef'];
+  for(let k=0;k<40;k++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${col[k%4]};animation-delay:${Math.random()*.3}s;--x:${Math.random()*120-60}px`;box.append(p)}
+  document.body.append(box);setTimeout(()=>box.remove(),2000);
+}
 function show(results,error,c,next){
   const ok=!error&&results.length&&results.every(r=>r[1]);
-  if(ok){done[c.id]=true;store()}
+  if(ok){done[c.id]=true;store();party()}
   $('result').innerHTML=`<div class="res ${ok?'ok':''}"><b>${ok?'🎉 Corretto! Sfida superata.':'❌ Non ancora. Guarda cosa manca:'}</b><ul>${results.map(r=>`<li>${r[1]?'✅':'❌'} ${esc(r[0])}</li>`).join('')}</ul>${error?`<p>Errore nel codice: <code>${esc(error)}</code>${/Ciclo infinito/.test(error)?'':'<br>Controlla parentesi e virgolette.'}</p>`:''}${ok&&next?`<button class="toBest" data-go="sfida-${next.id}">Prossima sfida: ${esc(next.title)}</button>`:ok?'<button class="toBest" data-go="sfide">Torna alle sfide</button>':'<p>Correggi e controlla di nuovo, oppure chiedi un suggerimento.</p>'}</div>`;
   $('result').scrollIntoView({block:'nearest'});
 }
@@ -2366,7 +2373,7 @@ function topic(id){
   if(sf.length){
     let ok={};try{ok=JSON.parse(localStorage.getItem('codice-sfide'))||{}}catch(e){}
     const n=sf.filter(c=>ok[c.id]).length,go=sf.find(c=>!ok[c.id])||sf[0];
-    app.querySelector('.nextbtn').insertAdjacentHTML('beforebegin',`<section class="study prova">Hai letto la teoria? Ora scrivi tu<b>${n} / ${sf.length} sfide</b><button data-go="sfida-${go.id}">🎯 ${n===sf.length?'Rifai le sfide':'Mettiti alla prova'}</button></section>`);
+    app.querySelector('.nextbtn').insertAdjacentHTML('beforebegin',`<section class="prova"><div><b>Ora scrivi tu</b><small>${n} di ${sf.length} sfide superate</small></div><button data-go="sfida-${go.id}">${n===sf.length?'Rifai':'Mettiti alla prova'}</button></section>`);
   }
   app.querySelector('.head').insertAdjacentHTML('afterend',`<button class="toBest" data-go="pratiche-${id}">★ Buone pratiche di ${T[i][1]}</button>`);
   try{localStorage.setItem('codice-ultimo',id)}catch(e){}
@@ -2401,5 +2408,24 @@ app.addEventListener('click',e=>{
 addEventListener('hashchange',route);route();
 })();
 </script>
+<style>
+.tabbar a i{height:24px;display:grid;place-items:center}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.study{background:var(--card);color:var(--tx)}
+.study .line{background:#312C51}.study .line i{background:var(--ac)}
+.study button{background:var(--ac);color:#312C51}
+.nextbtn{background:transparent!important;color:var(--tx)!important;border:2px solid var(--ln)!important}
+.upd button{border:1px solid var(--ln);color:var(--mu)}
+.try[data-go="sfide"],.try[data-home]{background:var(--card);color:var(--tx)}
+.status{background:#2c2749;color:var(--mu)}
+.status button{background:var(--ac);color:#312C51;padding:9px 20px}
+.res.ok .toBest{background:var(--ac);border-color:var(--ac);color:#312C51}
+.prova{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;margin-top:14px}
+.prova b,.prova small{display:block}.prova small{color:var(--mu)}
+.prova button{flex:none;background:var(--ac);color:#312C51;border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.party i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(540deg);opacity:.3}}
+</style>
 </body>
 </html>
