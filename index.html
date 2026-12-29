@@ -80,7 +80,7 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .upd button:disabled{opacity:.6}
 .upd small{display:block;margin-top:6px;color:var(--mu)}
 </style>
-<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:45</small></footer>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 16:55</small></footer>
 <script>
 document.getElementById('upd').onclick=async function(){
   const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
@@ -2085,7 +2085,9 @@ window.markTab=id=>{const cur=id.startsWith('sfid')?'sfide':id.startsWith('prati
 <script>
 (()=>{
 const S=(id,lang,title,task,start,hints,sol,test,html)=>({id,lang,title,task,start,hints,sol,test,html});
-const LANG={html:'HTML',css:'CSS',js:'JavaScript'};
+const LANG={html:'HTML',css:'CSS',js:'JavaScript',ts:'TypeScript',react:'React',angular:'Angular',php:'PHP',laravel:'Laravel'};
+const FILE={html:'index.html',css:'style.css',js:'script.js',ts:'script.ts',react:'App.jsx',angular:'app.component.ts',php:'index.php',laravel:'codice.php'};
+const STATIC=['angular','php','laravel'];
 const P='<h1>Il mio sito</h1>';
 const C=[
 S('h1','html','Il tuo primo titolo','Crea un titolo grande con scritto Ciao.','',['Il titolo più grande è il tag h1.','Un tag si apre con <nome> e si chiude con </nome>.','Scrivi <h1>, poi la parola, poi </h1>.'],'<h1>Ciao</h1>',
@@ -2125,7 +2127,50 @@ S('j5','js','Il pulsante risponde','Quando si tocca il pulsante, il testo deve d
 S('j6','js','Il contapunti','Ogni tocco sul pulsante deve aumentare di 1 il numero.','const bottone = document.querySelector("#bottone");\nconst numero = document.querySelector("#numero");\nlet punti = 0;\n\n',['Ascolta il click come nella sfida precedente.','A ogni click aumenta la variabile con punti++.','Poi mostra il valore: numero.textContent = punti;'],'const bottone = document.querySelector("#bottone");\nconst numero = document.querySelector("#numero");\nlet punti = 0;\n\nbottone.addEventListener("click", () => {\n  punti++;\n  numero.textContent = punti;\n});',
  d=>{const b=d.querySelector('#bottone'),n=d.querySelector('#numero');b.click();const a=n.textContent;b.click();b.click();return [['Dopo un tocco mostra 1',a==='1'],['Dopo tre tocchi mostra 3',n.textContent==='3']]},'<button id="bottone">+1</button><p id="numero">0</p>'),
 S('j7','js','Il più grande','Completa la funzione: deve restituire il numero più grande della lista.','function massimo(lista) {\n  \n}\n',['Puoi scorrere la lista tenendo da parte il più grande visto finora.','Oppure usa Math.max, che vuole i numeri separati.','Lo spread li separa: return Math.max(...lista);'],'function massimo(lista) {\n  return Math.max(...lista);\n}',
- ()=>[['massimo([3, 9, 2]) dà 9',typeof massimo==='function'&&massimo([3,9,2])===9],['Funziona anche con numeri negativi',typeof massimo==='function'&&massimo([-8,-2,-5])===-2]])
+ ()=>[['massimo([3, 9, 2]) dà 9',typeof massimo==='function'&&massimo([3,9,2])===9],['Funziona anche con numeri negativi',typeof massimo==='function'&&massimo([-8,-2,-5])===-2]]),
+// ---- TypeScript: il codice viene tradotto ed eseguito; i tipi si controllano sul testo
+S('t1','ts','Dai un tipo alle variabili','Crea la variabile nome (un testo) e la variabile eta (un numero), scrivendo il tipo.','',['Il tipo si scrive dopo i due punti.','I tipi sono string e number.','let nome: string = "Anna";'],'let nome: string = "Anna";\nlet eta: number = 20;',
+ (code)=>[['nome ha il tipo string',/\bnome\s*:\s*string\b/.test(code)],['eta ha il tipo number',/\beta\s*:\s*number\b/.test(code)],['nome contiene un testo',typeof nome==='string'],['eta contiene un numero',typeof eta==='number']]),
+S('t2','ts','Funzione con i tipi','Completa raddoppia: riceve un numero e restituisce il doppio. Aggiungi i tipi.','function raddoppia(n) {\n  \n}\n',['Il parametro diventa n: number.','Dopo le parentesi si scrive il tipo restituito.','function raddoppia(n: number): number { return n * 2; }'],'function raddoppia(n: number): number {\n  return n * 2;\n}',
+ (code)=>[['Il parametro n è un number',/\(\s*n\s*:\s*number\s*\)/.test(code)],['La funzione dichiara di restituire number',/\)\s*:\s*number/.test(code)],['raddoppia(4) dà 8',typeof raddoppia==='function'&&raddoppia(4)===8]]),
+S('t3','ts','Il tuo primo interface','Crea un interface Libro con titolo (testo) e pagine (numero), poi un oggetto chiamato libro.','',['interface Libro { ... }','Dentro scrivi titolo: string; e pagine: number;','const libro: Libro = { titolo: "Dune", pagine: 600 };'],'interface Libro {\n  titolo: string;\n  pagine: number;\n}\n\nconst libro: Libro = { titolo: "Dune", pagine: 600 };',
+ (code)=>[['C\'è l\'interface Libro',/interface\s+Libro/.test(code)],['libro è dichiarato di tipo Libro',/\blibro\s*:\s*Libro\b/.test(code)],['libro ha titolo e pagine',typeof libro==='object'&&typeof libro.titolo==='string'&&typeof libro.pagine==='number']]),
+S('t4','ts','Questo o quello','Crea il tipo Taglia che accetta solo "S", "M" o "L", e una variabile taglia di quel tipo.','',['Si usa type con la barra verticale.','type Taglia = "S" | ... ;','let taglia: Taglia = "M";'],'type Taglia = "S" | "M" | "L";\nlet taglia: Taglia = "M";',
+ (code)=>[['Il tipo Taglia elenca S, M e L',/type\s+Taglia\s*=\s*\|?\s*["'][SML]["']\s*\|\s*["'][SML]["']\s*\|\s*["'][SML]["']/.test(code)],['taglia è di tipo Taglia',/\btaglia\s*:\s*Taglia\b/.test(code)],['Il valore è S, M o L',['S','M','L'].includes(typeof taglia==='string'?taglia:'')]]),
+// ---- React: il componente viene disegnato e provato
+S('r1','react','Il primo componente','Fai in modo che App mostri un titolo h1 con scritto Ciao React.','function App() {\n  return (\n    \n  );\n}\n',['Dentro return scrivi qualcosa che sembra HTML.','Ti serve il tag h1.','return <h1>Ciao React</h1>;'],'function App() {\n  return <h1>Ciao React</h1>;\n}',
+ async(root)=>[['C\'è un h1',!!root.querySelector('h1')],['Dice "Ciao React"',root.querySelector('h1')?.textContent.trim()==='Ciao React']]),
+S('r2','react','Mostra una variabile','Mostra dentro un paragrafo il valore della variabile nome.','function App() {\n  const nome = "Sara";\n  return <p></p>;\n}\n',['In JSX le variabili si scrivono tra parentesi graffe.','Va messa dentro il paragrafo.','<p>{nome}</p>'],'function App() {\n  const nome = "Sara";\n  return <p>{nome}</p>;\n}',
+ async(root,wait,code)=>[['Il paragrafo mostra Sara',root.querySelector('p')?.textContent.includes('Sara')],['Hai usato {nome}',/\{\s*nome\s*\}/.test(code)]]),
+S('r3','react','Il bottone dei like','Ogni tocco sul pulsante deve aumentare il numero mostrato (parte da 0).','function App() {\n  const [like, setLike] = useState(0);\n  return <button>{like}</button>;\n}\n',['Al pulsante manca la reazione al tocco.','Si usa la prop onClick.','onClick={() => setLike(like + 1)}'],'function App() {\n  const [like, setLike] = useState(0);\n  return <button onClick={() => setLike(like + 1)}>{like}</button>;\n}',
+ async(root,wait)=>{const t=()=>root.querySelector('button')?.textContent.trim();const a=t();root.querySelector('button')?.click();await wait();root.querySelector('button')?.click();await wait();return [['All\'inizio mostra 0',a==='0'],['Dopo due tocchi mostra 2',t()==='2']]}),
+S('r4','react','Una lista con map','Mostra ogni frutto in un elemento li, usando map.','function App() {\n  const frutti = ["mela", "pera", "kiwi"];\n  return (\n    <ul>\n      \n    </ul>\n  );\n}\n',['Tra graffe puoi scrivere frutti.map(...).','Per ogni frutto restituisci un li con una key.','{frutti.map(f => <li key={f}>{f}</li>)}'],'function App() {\n  const frutti = ["mela", "pera", "kiwi"];\n  return (\n    <ul>\n      {frutti.map(f => <li key={f}>{f}</li>)}\n    </ul>\n  );\n}',
+ async(root,wait,code)=>[['Ci sono 3 elementi li',root.querySelectorAll('li').length===3],['Mostrano mela, pera e kiwi',[...root.querySelectorAll('li')].map(x=>x.textContent.trim()).join()==='mela,pera,kiwi'],['Hai usato map',/\.map\s*\(/.test(code)],['Ogni li ha una key',/key\s*=/.test(code)]]),
+// ---- Angular, PHP, Laravel: controllo sul testo
+S('a1','angular','Mostra il nome','Nel template, mostra la proprietà nome dentro un h1.','@Component({\n  selector: "app-saluto",\n  template: ``,\n})\nexport class Saluto {\n  nome = "Leo";\n}\n',['Il template va tra gli apici rovesciati.','Per mostrare un valore si usano le doppie graffe.','template: `<h1>{{ nome }}</h1>`,'],'@Component({\n  selector: "app-saluto",\n  template: `<h1>{{ nome }}</h1>`,\n})\nexport class Saluto {\n  nome = "Leo";\n}',
+ [['Il template ha un h1',/<h1[^>]*>[\s\S]*<\/h1>/],['Mostra nome con le doppie graffe',/<h1[^>]*>[^<]*\{\{\s*nome\s*\}\}/]]),
+S('a2','angular','Il click','Scrivi un pulsante che al tocco chiama il metodo saluta().','<button>Saluta</button>\n',['Gli eventi si scrivono tra parentesi tonde.','L\'evento è click.','<button (click)="saluta()">Saluta</button>'],'<button (click)="saluta()">Saluta</button>',
+ [['C\'è un pulsante',/<button[\s\S]*<\/button>/],['Al click chiama saluta()',/\(click\)\s*=\s*["']saluta\(\)["']/]]),
+S('a3','angular','Il tuo primo signal','Nella classe crea un signal chiamato conta che parte da 0.','export class Contatore {\n  \n}\n',['La funzione si chiama signal.','Il valore iniziale va tra le parentesi.','conta = signal(0);'],'export class Contatore {\n  conta = signal(0);\n}',
+ [['C\'è la classe Contatore',/class\s+Contatore\s*\{/],['conta è un signal che parte da 0',/\bconta\s*=\s*signal(<number>)?\(\s*0\s*\)/]]),
+S('a4','angular','Ripeti con @for','Mostra ogni elemento di citta in un li, usando @for.','<ul>\n  \n</ul>\n',['La sintassi è @for (... ; track ...) { }','Scrivi: c of citta; track c','@for (c of citta; track c) { <li>{{ c }}</li> }'],'<ul>\n  @for (c of citta; track c) {\n    <li>{{ c }}</li>\n  }\n</ul>',
+ [['Usi @for su citta',/@for\s*\(\s*\w+\s+of\s+citta(\(\))?\s*;/],['Hai indicato track',/;\s*track\s+[\w$.]+/],['Mostri l\'elemento in un li',/<li[^>]*>\s*\{\{[^}]+\}\}\s*<\/li>/]]),
+S('p1','php','Stampa un saluto','Fai stampare a PHP la frase Ciao mondo.','<?php\n',['Per scrivere si usa echo.','Il testo va tra virgolette e la riga finisce con ;','echo "Ciao mondo";'],'<?php\necho "Ciao mondo";',
+ [['Il codice inizia con <?php',/^\s*<\?php/],['Stampa "Ciao mondo"',/echo\s*\(?\s*["']Ciao mondo!?["']/],['L\'istruzione finisce con ;',/["']\s*\)?\s*;/]]),
+S('p2','php','Variabile nel testo','Crea la variabile $nome e stampala dentro la frase: Ciao, seguita dal nome.','<?php\n',['Le variabili iniziano con $.','Tra virgolette doppie la variabile viene sostituita.','$nome = "Ada"; poi echo "Ciao $nome";'],'<?php\n$nome = "Ada";\necho "Ciao $nome";',
+ [['Crei la variabile $nome',/\$nome\s*=\s*["'][^"']+["']\s*;/],['La stampi insieme a Ciao',/echo\s+("Ciao,? \{?\$nome\}?[^"]*"|["']Ciao,? ["']\s*\.\s*\$nome)\s*.*;/]]),
+S('p3','php','Maggiorenne?','Se $eta è almeno 18 stampa adulto, altrimenti minorenne.','<?php\n$eta = 20;\n',['Ti servono if ed else.','La condizione è $eta >= 18.','if ($eta >= 18) { echo "adulto"; } else { echo "minorenne"; }'],'<?php\n$eta = 20;\nif ($eta >= 18) {\n  echo "adulto";\n} else {\n  echo "minorenne";\n}',
+ [['Controlli se $eta è almeno 18',/if\s*\(\s*(\$eta\s*>=\s*18|18\s*<=\s*\$eta)\s*\)/],['Nel primo caso stampi adulto',/if[^{]*\{\s*echo\s+["']adulto["']\s*;/],['Altrimenti stampi minorenne',/else\s*\{\s*echo\s+["']minorenne["']\s*;/]]),
+S('p4','php','Scorri un array','Con foreach stampa ogni colore della lista.','<?php\n$colori = ["rosso", "verde", "blu"];\n',['Il ciclo per gli array è foreach.','foreach ($colori as $colore) { }','Dentro: echo $colore;'],'<?php\n$colori = ["rosso", "verde", "blu"];\nforeach ($colori as $colore) {\n  echo $colore;\n}',
+ [['Usi foreach su $colori',/foreach\s*\(\s*\$colori\s+as\s+\$\w+\s*\)/],['Stampi l\'elemento corrente',/as\s+\$(\w+)\s*\)\s*\{?\s*echo\s[^;]*\$\1\b[^;]*;/]]),
+S('l1','laravel','La prima rotta','Scrivi una rotta GET per /ciao che restituisce il testo Ciao.','',['Si usa Route::get.','Servono l\'indirizzo e una funzione.','Route::get(\'/ciao\', fn () => \'Ciao\');'],'Route::get(\'/ciao\', fn () => \'Ciao\');',
+ [['Usi Route::get su /ciao',/Route::get\s*\(\s*["']\/?ciao["']\s*,/],['Restituisce "Ciao"',/(=>|return)\s*["']Ciao["']/]]),
+S('l2','laravel','Stampa in Blade','In una vista, mostra il titolo del post dentro un h1.','<h1></h1>\n',['In Blade si stampa con le doppie graffe.','La variabile è $post, il campo titolo.','<h1>{{ $post->titolo }}</h1>'],'<h1>{{ $post->titolo }}</h1>',
+ [['Il titolo è in un h1',/<h1[^>]*>[\s\S]*<\/h1>/],['Stampi $post->titolo in modo sicuro',/\{\{\s*\$post->titolo\s*\}\}/]]),
+S('l3','laravel','Prendi i dati','Nel controller prendi tutti i post e passali alla vista posts.','public function index()\n{\n  \n}\n',['Il Model si chiama Post.','Post::all() li prende tutti.','return view(\'posts\', [\'posts\' => Post::all()]);'],'public function index()\n{\n  $posts = Post::all();\n  return view(\'posts\', compact(\'posts\'));\n}',
+ [['Leggi i post dal Model',/Post::(all|latest|get|query|paginate)\b/],['Restituisci la vista posts',/return\s+view\s*\(\s*["']posts["']/],['Passi i dati alla vista',/compact\s*\(\s*["']posts["']\s*\)|["']posts["']\s*=>|->with\s*\(\s*["']posts["']/]]),
+S('l4','laravel','Controlla il form','Valida il campo titolo: obbligatorio e lungo al massimo 255.','$request->validate([\n  \n]);\n',['Ogni campo ha le sue regole.','Le regole sono required e max:255.','\'titolo\' => \'required|max:255\','],'$request->validate([\n  \'titolo\' => \'required|max:255\',\n]);',
+ [['Validi il campo titolo',/["']titolo["']\s*=>/],['È obbligatorio',/["']titolo["']\s*=>[^\n]*required/],['Al massimo 255 caratteri',/["']titolo["']\s*=>[^\n]*max:255/]])
 ];
 window.CHALLENGES=C;
 const $=id=>document.getElementById(id);
@@ -2143,18 +2188,18 @@ function play(c){
   $('app').innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><button class="try" data-go="sfide" style="font-size:14px;padding:7px 14px">← Sfide</button><b>${LANG[c.lang]}</b></div>
   <div class="ch"><div class="task"><h2 style="margin:0">${esc(c.title)}</h2><p>${esc(c.task)}</p></div>
   ${c.html&&c.lang!=='html'?`<details class="given" style="background:none;border:0"><summary style="padding:8px 0">Vedi l'HTML già pronto</summary><pre><code>${hlCode(c.html.replace(/<style>.*<\/style>/,'').replace(/></g,'>\n<'))}</code></pre></details>`:''}
-  <div class="vs"><div class="vtabs"><button class="on">${{html:'index.html',css:'style.css',js:'script.js'}[c.lang]}</button></div>
+  <div class="vs"><div class="vtabs"><button class="on">${FILE[c.lang]}</button></div>
   <div class="area"><div class="gut" id="cgut"></div><div class="stack"><pre aria-hidden="true" id="cpaint"></pre><textarea id="csrc" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Il tuo codice"></textarea></div></div>
   <div class="keys" id="ckeys"></div><div class="status"><span>Scrivi e poi controlla</span><button id="check">✓ Controlla</button></div></div>
   <div class="tools"><button id="help">💡 Suggerimento (${c.hints.length})</button><button id="reset">Ricomincia</button></div>
-  <div id="hints"></div><div id="result" role="status"></div><div id="stage"></div></div>`;
+  ${STATIC.includes(c.lang)?'<p class="mu" style="font-size:13.5px">Qui il codice non viene eseguito: il controllo guarda cosa hai scritto.</p>':''}<div id="hints"></div><div id="result" role="status"></div><div id="stage"></div></div>`;
   const src=$('csrc'),sync=()=>{$('cpaint').scrollTop=src.scrollTop;$('cpaint').scrollLeft=src.scrollLeft;$('cgut').scrollTop=src.scrollTop};
   const draw=()=>{$('cpaint').innerHTML=hlCode(src.value)+'\n\n';$('cgut').textContent=src.value.split('\n').map((_,i)=>i+1).join('\n')+'\n\n';sync()};
   const changed=()=>{codes[c.id]=src.value;store();draw()};
   const insert=(t,back=0)=>{src.setRangeText(t,src.selectionStart,src.selectionEnd,'end');if(back)src.selectionStart=src.selectionEnd=src.selectionEnd-back;changed()};
   src.value=codes[c.id]??c.start;draw();src.oninput=changed;src.onscroll=sync;
   src.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();insert('  ')}};
-  $('ckeys').innerHTML=['Tab','< >','/','{ }','( )','=','"',';',':','.','#','%','+','=>'].map(k=>`<button data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  $('ckeys').innerHTML=['Tab','< >','/','{ }','( )','[ ]','=','"','\'','`',';',':','.','$','@','|','#','%','+','->','=>'].map(k=>`<button data-k="${esc(k)}">${esc(k)}</button>`).join('');
   $('ckeys').onpointerdown=e=>e.preventDefault();
   $('ckeys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='Tab')insert('  ');else if(k.length===3&&k[1]===' ')insert(k[0]+k[2],1);else insert(k)};
   $('help').onclick=()=>{
@@ -2173,15 +2218,30 @@ function show(results,error,c,next){
 }
 function run(c,code,next){
   const t=String(++token),stage=$('stage');clearTimeout(timer);
+  if(STATIC.includes(c.lang)){
+    stage.innerHTML='';
+    const clean=code.replace(/\/\*[\s\S]*?\*\/|\{\{--[\s\S]*?--\}\}|<!-{2}[\s\S]*?-->|(^|\s)\/\/[^\n]*/g,'$1');
+    const bare=clean.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'');
+    const balanced=['{}','()','[]'].every(p=>bare.split(p[0]).length===bare.split(p[1]).length);
+    show([...c.test.map(([label,re])=>[label,re.test(clean)]),['Parentesi aperte e chiuse tutte',balanced]],'',c,next);return;
+  }
   stage.innerHTML='<iframe sandbox="allow-scripts" title="Anteprima"></iframe>';
   const O='<scr'+'ipt>',E='<\/scr'+'ipt>';
   let fn=c.test.toString();
   const harness=O+`(()=>{const L=[];let err="";console.log=(...a)=>L.push(a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" "));onerror=m=>{err=err||String(m)};addEventListener("load",()=>setTimeout(()=>{let r=[];try{r=(${fn})(document,L,s=>getComputedStyle(document.querySelector(s)))}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")},30))})()`+E;
+  const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+  const lib=u=>'<scr'+'ipt src="'+CDN+u+'" onerror="parent.postMessage({sfida:\''+t+'\',r:[],err:\'non riesco a scaricare la libreria, controlla la connessione\'},\'*\')">'+E;
+  const lit=JSON.stringify(code).replace(/</g,'\\u003c');
+  // TypeScript e React: traduzione, esecuzione e controllo dopo il caricamento delle librerie
+  const boot=body=>O+`(()=>{let err="";onerror=m=>{err=err||String(m)};const wait=()=>new Promise(r=>setTimeout(r,40));addEventListener("load",async()=>{let r=[];const code=${lit};try{${body}}catch(e){err=err||e.message}parent.postMessage({sfida:"${t}",r,err},"*")})})()`+E;
+  const special=c.lang==='ts'?lib('typescript/5.4.5/typescript.min.js')+boot(`const out=ts.transpileModule(code.replace(/^\\s*export\\s+/gm,""),{compilerOptions:{target:ts.ScriptTarget.ES2022},reportDiagnostics:true});if(out.diagnostics.length)throw new Error(ts.flattenDiagnosticMessageText(out.diagnostics[0].messageText," "));const run=document.createElement("script");run.textContent=out.outputText;document.body.append(run);r=(${fn})(code)`)
+   :c.lang==='react'?lib('react/18.3.1/umd/react.development.js')+lib('react-dom/18.3.1/umd/react-dom.development.js')+lib('babel-standalone/7.23.5/babel.min.js')+'<div id="root"></div>'+boot(`const src=code.replace(/^\\s*import[^\\n]*$/gm,"").replace(/^\\s*export\\s+(default\\s+)?/gm,"");const js=Babel.transform(src,{presets:["react"]}).code;const App=new Function("React","const {useState,useEffect,useRef}=React;"+js+"\\nreturn App")(React);const root=document.getElementById("root");ReactDOM.createRoot(root).render(React.createElement(App));await wait();await wait();r=await (${fn})(root,wait,code)`)
+   :'';
   const user=c.lang==='html'?code:c.lang==='css'?(c.html||'')+'<style>'+code+'</style>':(c.html||'')+O+code.replace(/<\/script/gi,'<\\/script')+'\n'+E;
-  stage.firstChild.srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif">'+harness+user;
+  stage.firstChild.srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif">'+(special||harness+user);
   stage.firstChild.dataset.t=t;
   onResult=d=>{clearTimeout(timer);show(d.r,d.err,c,next)};
-  timer=setTimeout(()=>{if($('stage')===stage)show([],'il codice non risponde',c,next)},4000);
+  timer=setTimeout(()=>{if($('stage')===stage)show([],'il codice non risponde',c,next)},special?20000:4000);
 }
 let onResult=null;
 addEventListener('message',e=>{const f=document.querySelector('#stage iframe');if(f&&e.source===f.contentWindow&&e.data?.sfida===f.dataset.t&&onResult)onResult(e.data)});
