@@ -75,6 +75,27 @@ details.done .mark{background:var(--ok);border-color:var(--ok);color:var(--card)
 .nextbtn{width:100%;margin-top:14px;padding:16px;border:0;border-radius:20px 20px 4px 20px;background:var(--c);color:var(--on);font-weight:700;cursor:pointer}
 </style>
 <main id="app"></main>
+<style>
+.upd{max-width:720px;margin:0 auto;padding:8px 16px 16px;text-align:center}
+.upd button{width:100%;padding:14px;border-radius:99px;border:2px solid var(--ac);background:transparent;color:var(--ac);font-weight:700;cursor:pointer}
+.upd button:disabled{opacity:.6}
+.upd small{display:block;margin-top:6px;color:var(--mu)}
+</style>
+<footer class="upd"><button id="upd" type="button">↻ Aggiorna</button><small id="updmsg" role="status">Versione del 29/12/2026, 15:50</small></footer>
+<script>
+document.getElementById('upd').onclick=async function(){
+  const msg=document.getElementById('updmsg');this.disabled=true;msg.textContent='Scarico le novità…';
+  try{
+    // scarica di nuovo i file saltando le copie vecchie del browser
+    const files=['./','index.html','manifest.webmanifest','sw.js'];
+    const got=await Promise.all(files.map(async f=>{const r=await fetch(f,{cache:'reload'});if(!r.ok)throw 0;return [f,r]}));
+    const c=await caches.open('codice-v1');
+    await Promise.all(got.map(([f,r])=>c.put(f,r)));
+    const reg=await navigator.serviceWorker?.getRegistration();await reg?.update();
+    location.reload();
+  }catch(e){msg.textContent='Non riesco ad aggiornare: controlla la connessione e riprova.';this.disabled=false}
+};
+</script>
 
 <!-- Contenuti: "## " titolo, ``` codice, "- " elenco, "! " consiglio -->
 <script type="text/plain" id="d-html">
